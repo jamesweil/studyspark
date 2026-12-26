@@ -1,0 +1,13 @@
+{
+  "name": "studyspark",
+  "version": "1.0.0",
+  "description": "StudySpark — Middle School Study Hub (Grades 6–8) web service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

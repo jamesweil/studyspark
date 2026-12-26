@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySpark — Middle School Study Hub (Grades 6–8)</title>
+  <meta name="description" content="Interactive middle school study website for Grades 6–8 with illustrated lessons, flashcards, practice quizzes, a focus timer, and a homework planner." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d64e8'/%3E%3Cpath d='M16 5l2.8 6.8L26 14l-5.6 4.5L22.2 26 16 22.1 9.8 26l1.8-7.5L6 14l7.2-2.2L16 5z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta property="og:title" content="StudySpark — Middle School Study Hub (Grades 6–8)" />
+  <meta property="og:description" content="Interactive middle school study hub with illustrated lessons, flashcards, practice quizzes, focus timer, and homework planner." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('studyspark_theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = saved || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="brand-home-btn" class="flex items-center gap-2.5 text-left shrink-0 rounded-lg py-1" aria-label="StudySpark Home">
+        <span class="w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l2.2 5.4L20 10l-4.5 3.6L17 19l-5-3-5 3 1.5-5.4L4 10l5.8-1.6L12 3z" />
+          </svg>
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-bold text-sm tracking-tight text-[var(--foreground)]">StudySpark</span>
+          <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">Grades 6–8 Study Hub</span>
+        </span>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1">
+        <button data-nav="home" class="nav-pill active px-3 py-1.5 rounded-lg text-sm">Home</button>
+        <button data-nav="lessons" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Lessons</button>
+        <button data-nav="flashcards" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Flashcards</button>
+        <button data-nav="quiz" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Quiz</button>
+        <button data-nav="planner" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Timer &amp; Tasks</button>
+      </nav>
+
+      <!-- Right compact status + grade switcher -->
+      <div class="flex items-center gap-2 shrink-0">
+        <label for="global-grade-select" class="sr-only">Filter by grade level</label>
+        <select id="global-grade-select" class="soft-input rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer">
+          <option value="all">All Grades</option>
+          <option value="6">Grade 6</option>
+          <option value="7">Grade 7</option>
+          <option value="8">Grade 8</option>
+        </select>
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg tint-warning text-xs font-semibold tabular-nums" title="Total XP earned from lessons, flashcards, quizzes, and tasks">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13 2L4 14h7l-1 8 10-12h-7l1-8z" />
+          </svg>
+          <span id="header-xp">0 XP</span>
+        </div>
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <svg id="theme-icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Scrollable Nav Strip -->
+    <nav aria-label="Mobile navigation" class="md:hidden border-t border-[var(--card-border)] px-3 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <button data-nav="home" class="nav-pill active px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Home</button>
+      <button data-nav="lessons" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Lessons</button>
+      <button data-nav="flashcards" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Flashcards</button>
+      <button data-nav="quiz" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Quiz</button>
+      <button data-nav="planner" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Timer &amp; Tasks</button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="app-main" class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view-enter space-y-6">
+      <!-- Hero / Welcome -->
+      <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
+            Your calm, clear workspace for middle school study.
+          </h1>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
+            Review core topics in Math, Science, English, and Social Studies with visual guides, flip flashcards, practice quizzes, and a built-in focus timer.
+          </p>
+          <!-- Search jump bar -->
+          <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1 max-w-md">
+              <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--placeholder)] pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="home-search-input" type="search" placeholder="Search lessons, like Pythagorean, cells, or thesis…" class="soft-input w-full rounded-xl pl-9 pr-3 py-2 text-sm" />
+            </div>
+            <button id="home-start-quiz-btn" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold shrink-0">
+              Take a Quick Quiz
+            </button>
+          </div>
+          <div id="home-search-results" class="hidden pt-1 space-y-1.5 max-w-md"></div>
+        </div>
+
+        <!-- Compact progress readout -->
+        <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 lg:w-56 shrink-0 pt-2 lg:pt-0 lg:border-l lg:border-[var(--card-border)] lg:pl-6">
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Lessons Done</div>
+            <div id="stat-lessons" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 16</div>
+          </div>
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Cards Mastered</div>
+            <div id="stat-cards" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 24</div>
+          </div>
+          <div>
+            <div class="text-xs text-[var(--muted-foreground)]">Quiz Accuracy</div>
+            <div id="stat-accuracy" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subject Cards -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-lg font-semibold text-[var(--foreground)]">Explore Subjects</h2>
+          <span id="home-grade-label" class="text-xs text-[var(--muted-foreground)]">Showing all grades (6–8)</span>
+        </div>
+        <div id="subject-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+
+      <!-- Quick Study Actions + Daily Tip -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="surface-card rounded-2xl p-5 lg:col-span-2 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-semibold text-[var(--foreground)]">Pick Up a Lesson</h2>
+            <button id="view-all-lessons-btn" class="text-xs font-medium text-[var(--link)] hover:underline">View all →</button>
+          </div>
+          <div id="home-featured-lessons" class="divide-y divide-[var(--card-border)]"></div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--primary)]">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
+              </svg>
+              Study Tip of the Day
+            </div>
+            <p id="daily-study-tip" class="text-sm text-[var(--foreground)] leading-relaxed"></p>
+          </div>
+          <div class="space-y-2.5 pt-3 border-t border-[var(--card-border)]">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">Daily Goal: 100 XP</span>
+              <span id="daily-goal-text" class="font-semibold tabular-nums text-[var(--foreground)]">0%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+              <div id="daily-goal-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button data-jump="flashcards" class="btn-secondary flex-1 rounded-lg px-3 py-1.5 text-xs font-medium">Flashcards</button>
+              <button data-jump="planner" class="btn-secondary flex-1 rounded-lg px-3 py-1.5 text-xs font-medium">Focus Timer</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: LESSONS ==================== -->
+    <section id="view-lessons" class="hidden view-enter space-y-5">
+      <!-- Lesson List Container -->
+      <div id="lessons-list-pane" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Study Lessons</h2>
+            <p class="text-sm text-[var(--muted-foreground)]">Illustrated guides with worked examples, quick checks, and personal notes.</p>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--placeholder)] pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="lesson-search-input" type="search" placeholder="Filter lessons…" class="soft-input w-full rounded-xl pl-9 pr-3 py-1.5 text-sm" />
+          </div>
+        </div>
+
+        <!-- Subject Filter Strip -->
+        <div id="lesson-subject-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Cards Grid -->
+        <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Lesson Detail Container -->
+      <div id="lesson-detail-pane" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="lesson-back-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            All Lessons
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="lesson-practice-flashcards-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">
+              Practice Subject Cards
+            </button>
+            <button id="lesson-complete-btn" class="btn-primary rounded-lg px-3.5 py-1.5 text-xs font-semibold">
+              Mark Complete (+20 XP)
+            </button>
+          </div>
+        </div>
+
+        <article id="lesson-detail-content" class="surface-card rounded-2xl p-5 sm:p-8 space-y-6"></article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="hidden view-enter space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Flashcards</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Click a card or press Space to flip. Mark cards you know to build your mastery score.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+            <input id="fc-review-only-toggle" type="checkbox" class="accent-[var(--primary)]" />
+            Needs Review Only
+          </label>
+          <button id="fc-shuffle-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">Shuffle</button>
+          <button id="fc-reset-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">Reset Progress</button>
+        </div>
+      </div>
+
+      <!-- Deck Subject Tabs -->
+      <div id="fc-subject-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Deck Progress -->
+      <div class="max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span id="fc-counter" class="font-medium tabular-nums">Card 1 of 24</span>
+          <span id="fc-mastery-readout" class="tabular-nums">0 mastered</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+          <div id="fc-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Card Stage -->
+        <div id="fc-stage" class="flip-scene">
+          <div id="fc-card" class="flip-card" role="button" tabindex="0" aria-label="Flashcard — press Space or Enter to flip">
+            <div class="flip-face flip-front">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-front-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full tint-primary">Math</span>
+                <span id="fc-front-status" class="text-xs text-[var(--muted-foreground)]"></span>
+              </div>
+              <div class="my-auto py-6 text-center space-y-2">
+                <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Term / Question</div>
+                <div id="fc-front-text" class="text-xl sm:text-2xl font-bold text-[var(--foreground)] leading-snug"></div>
+              </div>
+              <div class="text-center text-xs text-[var(--muted-foreground)]">Click card or press Space to reveal answer</div>
+            </div>
+
+            <div class="flip-face flip-back">
+              <div class="flex items-center justify-between gap-2">
+                <span id="fc-back-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full tint-success">Answer</span>
+                <span id="fc-back-grade" class="text-xs text-[var(--muted-foreground)]"></span>
+              </div>
+              <div class="my-auto py-4 text-center space-y-3">
+                <div id="fc-back-text" class="text-base sm:text-lg font-medium text-[var(--foreground)] leading-relaxed"></div>
+                <div id="fc-back-example" class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] rounded-xl px-3.5 py-2 border border-[var(--card-border)] inline-block text-left max-w-full"></div>
+              </div>
+              <div class="text-center text-xs text-[var(--muted-foreground)]">How well did you know this?</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fc-empty-state" class="hidden surface-card rounded-2xl p-8 text-center space-y-3">
+          <div class="text-lg font-semibold text-[var(--foreground)]">All caught up!</div>
+          <p class="text-sm text-[var(--muted-foreground)]">You have no cards marked for review in this subject.</p>
+          <button id="fc-show-all-btn" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Show All Cards</button>
+        </div>
+
+        <!-- Card Controls -->
+        <div id="fc-controls" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
+          <div class="flex items-center gap-2">
+            <button id="fc-prev-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-medium">← Prev</button>
+            <button id="fc-flip-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-4 py-2 text-xs font-semibold">Flip Card</button>
+            <button id="fc-next-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-medium">Next →</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="fc-needs-review-btn" class="flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-semibold tint-error border border-[var(--border)] hover:opacity-90">
+              Practice Again (1)
+            </button>
+            <button id="fc-got-it-btn" class="flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-semibold tint-success border border-[var(--border)] hover:opacity-90">
+              Got It! (2)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: QUIZ ==================== -->
+    <section id="view-quiz" class="hidden view-enter space-y-5">
+      <!-- Quiz Setup -->
+      <div id="quiz-setup-pane" class="max-w-2xl mx-auto space-y-5">
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Practice Quiz</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Build a quick session with instant feedback and step-by-step explanations.</p>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-5">
+          <div class="space-y-2">
+            <label class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Subject</label>
+            <div id="quiz-subject-picker" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label for="quiz-grade-select" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Grade Level</label>
+              <select id="quiz-grade-select" class="soft-input w-full rounded-xl px-3 py-2 text-sm">
+                <option value="all">All Grades (6–8)</option>
+                <option value="6">Grade 6</option>
+                <option value="7">Grade 7</option>
+                <option value="8">Grade 8</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label for="quiz-length-select" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Quiz Length</label>
+              <select id="quiz-length-select" class="soft-input w-full rounded-xl px-3 py-2 text-sm">
+                <option value="5">5 Questions (Quick)</option>
+                <option value="8" selected>8 Questions (Standard)</option>
+                <option value="12">12 Questions (Challenge)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--card-border)]">
+            <span id="quiz-available-count" class="text-xs text-[var(--muted-foreground)]">24 matching questions available</span>
+            <button id="quiz-start-btn" class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">Start Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Quiz -->
+      <div id="quiz-active-pane" class="hidden max-w-2xl mx-auto space-y-4">
+        <div class="flex items-center justify-between gap-3 text-xs">
+          <button id="quiz-quit-btn" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">← End Quiz</button>
+          <div class="flex items-center gap-3 tabular-nums">
+            <span id="quiz-q-counter" class="font-semibold text-[var(--foreground)]">Question 1 of 8</span>
+            <span id="quiz-score-live" class="px-2 py-0.5 rounded-full tint-success font-semibold">0 correct</span>
+          </div>
+        </div>
+
+        <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+          <div id="quiz-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span id="quiz-q-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full tint-primary">Math</span>
+            <span id="quiz-q-grade" class="text-xs text-[var(--muted-foreground)]">Grade 7</span>
+          </div>
+
+          <h3 id="quiz-q-text" class="text-lg sm:text-xl font-semibold text-[var(--foreground)] leading-snug"></h3>
+
+          <div id="quiz-options" class="space-y-2.5"></div>
+
+          <div id="quiz-explanation" class="hidden rounded-xl p-4 text-sm space-y-1 border border-[var(--card-border)] bg-[var(--content)]">
+            <div id="quiz-explanation-title" class="font-semibold"></div>
+            <p id="quiz-explanation-body" class="text-[var(--muted-foreground)]"></p>
+          </div>
+
+          <div class="flex justify-end pt-1">
+            <button id="quiz-next-btn" class="hidden btn-primary rounded-xl px-5 py-2 text-sm font-semibold">Next Question →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Summary -->
+      <div id="quiz-summary-pane" class="hidden max-w-2xl mx-auto space-y-5">
+        <div class="surface-card rounded-2xl p-6 sm:p-8 text-center space-y-4">
+          <div id="quiz-summary-badge" class="inline-flex px-3 py-1 rounded-full text-xs font-semibold tint-success">Quiz Complete</div>
+          <h3 id="quiz-summary-heading" class="text-2xl font-bold text-[var(--foreground)]"></h3>
+          <p id="quiz-summary-sub" class="text-sm text-[var(--muted-foreground)]"></p>
+
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Score</div>
+              <div id="quiz-sum-score" class="text-xl font-bold tabular-nums text-[var(--foreground)]">0/0</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Accuracy</div>
+              <div id="quiz-sum-acc" class="text-xl font-bold tabular-nums text-[var(--foreground)]">0%</div>
+            </div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">XP Earned</div>
+              <div id="quiz-sum-xp" class="text-xl font-bold tabular-nums text-[var(--primary)]">+0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+            <button id="quiz-retry-missed-btn" class="hidden btn-secondary rounded-xl px-4 py-2 text-sm font-medium">Retry Missed Questions</button>
+            <button id="quiz-new-btn" class="btn-primary rounded-xl px-5 py-2 text-sm font-semibold">New Quiz</button>
+          </div>
+        </div>
+
+        <div id="quiz-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: PLANNER & TIMER ==================== -->
+    <section id="view-planner" class="hidden view-enter space-y-5">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Focus Timer &amp; Study Tasks</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">Stay on track with timed study sprints and a simple homework checklist saved in your browser.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+        <!-- Timer Card -->
+        <div class="surface-card rounded-2xl p-6 lg:col-span-2 flex flex-col items-center justify-between gap-5">
+          <div class="flex items-center gap-1.5 bg-[var(--content)] p-1 rounded-xl border border-[var(--card-border)] w-full justify-center">
+            <button data-timer-preset="15" class="timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]">15m Sprint</button>
+            <button data-timer-preset="25" class="timer-preset-btn active flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">25m Focus</button>
+            <button data-timer-preset="5" class="timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]">5m Break</button>
+          </div>
+
+          <div class="relative w-52 h-52 flex items-center justify-center">
+            <svg width="208" height="208" viewBox="0 0 208 208" class="-rotate-90" aria-hidden="true">
+              <circle cx="104" cy="104" r="92" fill="none" stroke="var(--card-border)" stroke-width="10"></circle>
+              <circle id="timer-ring" cx="104" cy="104" r="92" fill="none" stroke="var(--primary)" stroke-width="10" stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="0" style="transition: stroke-dashoffset 0.5s linear;"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <div id="timer-display" class="text-4xl font-bold font-mono tabular-nums text-[var(--foreground)]">25:00</div>
+              <div id="timer-label" class="text-xs text-[var(--muted-foreground)] mt-1">Ready to focus</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 w-full">
+            <button id="timer-toggle-btn" class="btn-primary flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold">Start</button>
+            <button id="timer-reset-btn" class="btn-secondary rounded-xl px-4 py-2.5 text-sm font-medium">Reset</button>
+          </div>
+
+          <div class="w-full pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="timer-sound-toggle" type="checkbox" checked class="accent-[var(--primary)]" />
+              Chime when done
+            </label>
+            <span id="timer-sessions-count" class="tabular-nums">0 sprints today</span>
+          </div>
+        </div>
+
+        <!-- Homework & Study Tasks Card -->
+        <div class="surface-card rounded-2xl p-6 lg:col-span-3 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base font-semibold text-[var(--foreground)]">Homework &amp; Study Checklist</h3>
+            <span id="tasks-progress-label" class="text-xs text-[var(--muted-foreground)] tabular-nums">0 of 0 done</span>
+          </div>
+
+          <form id="task-form" class="flex flex-col sm:flex-row gap-2">
+            <input id="task-title-input" type="text" placeholder="Add an assignment, e.g. Read Ch. 4 notes…" class="soft-input flex-1 rounded-xl px-3 py-2 text-sm" required />
+            <select id="task-subject-select" class="soft-input rounded-xl px-2.5 py-2 text-xs sm:w-32">
+              <option value="math">Math</option>
+              <option value="science">Science</option>
+              <option value="ela">ELA</option>
+              <option value="social">Social Studies</option>
+            </select>
+            <button type="submit" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold shrink-0">Add</button>
+          </form>
+
+          <div class="flex items-center gap-2">
+            <button data-task-filter="all" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold tint-primary">All</button>
+            <button data-task-filter="active" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--content)]">Active</button>
+            <button data-task-filter="done" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--content)]">Done</button>
+          </div>
+
+          <ul id="task-list" class="divide-y divide-[var(--card-border)] flex-1"></ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-[var(--card-border)] py-4 px-4 sm:px-6 text-center text-xs text-[var(--muted-foreground)]">
+    StudySpark — Built for curious Grades 6–8 learners. Your progress, notes, and tasks are saved privately on this device.
+  </footer>
+
+  <!-- Toast notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 toast px-4 py-2 rounded-xl text-xs font-semibold bg-[var(--foreground)] text-[var(--background)] shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // DATA: Subjects, Lessons, Inline SVG Diagrams, Flashcards, Quiz Bank
+    // =========================================================================
+    const SUBJECTS = {
+      math: {
+        id: 'math',
+        name: 'Math',
+        short: 'Math',
+        desc: 'Ratios, equations, geometry & probability',
+        tintClass: 'tint-chart-1',
+        colorVar: 'var(--chart-1)',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>'
+      },
+      science: {
+        id: 'science',
+        name: 'Science',
+        short: 'Science',
+        desc: 'Cells, motion, weather & atoms',
+        tintClass: 'tint-chart-2',
+        colorVar: 'var(--chart-2)',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"></path></svg>'
+      },
+      ela: {
+        id: 'ela',
+        name: 'English (ELA)',
+        short: 'ELA',
+        desc: 'Thesis writing, plot, figurative language & evidence',
+        tintClass: 'tint-chart-3',
+        colorVar: 'var(--chart-3)',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>'
+      },
+      social: {
+        id: 'social',
+        name: 'Social Studies',
+        short: 'Social Studies',
+        desc: 'Ancient civilizations, government, maps & economics',
+        tintClass: 'tint-chart-4',
+        colorVar: 'var(--chart-4)',
+        icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>'
+      }
+    };
+
+    const STUDY_TIPS = [
+      'Try the "teach it back" trick: explain one idea out loud in simple words. If you get stuck, you found what to review next!',
+      'Short, focused 25-minute study sprints with 5-minute breaks help your brain store new facts better than long cramming sessions.',
+      'Test yourself with flashcards before re-reading notes. Active recall strengthens memory way faster than passive reading.',
+      'Write down the "why" next to math steps. Knowing why you divide both sides keeps you from forgetting the rule on test day.',
+      'Color-code or group related vocabulary words together—like putting all energy terms or figurative language tools in one spot.'
+    ];
+
+    const LESSONS = [
+      // --- MATH ---
+      {
+        id: 'math-ratios',
+        subject: 'math',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Ratios, Rates & Unit Price',
+        summary: 'Compare two quantities cleanly and find the best deal using unit rates.',
+        concepts: [
+          'A ratio compares two quantities, written as a:b, "a to b", or a/b.',
+          'Equivalent ratios stay balanced when you multiply or divide both numbers by the same nonzero amount.',
+          'A unit rate compares a quantity to exactly 1 unit (such as miles per 1 hour, or dollars per 1 ounce).'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 110" class="w-full max-w-md mx-auto" role="img" aria-label="Tape diagram showing a 2 to 3 ratio">
+            <text x="16" y="24" font-size="12" font-weight="600" fill="var(--foreground)">Ratio 2 : 3 (Blueberries to Strawberries)</text>
+            <text x="16" y="54" font-size="12" fill="var(--muted-foreground)">Blue (2)</text>
+            <rect x="96" y="38" width="90" height="24" rx="5" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <rect x="192" y="38" width="90" height="24" rx="5" fill="var(--chart-1)" fill-opacity="0.25" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="141" y="54" text-anchor="middle" font-size="12" fill="var(--foreground)">4</text>
+            <text x="237" y="54" text-anchor="middle" font-size="12" fill="var(--foreground)">4</text>
+            <text x="16" y="90" font-size="12" fill="var(--muted-foreground)">Straw (3)</text>
+            <rect x="96" y="74" width="90" height="24" rx="5" fill="var(--chart-3)" fill-opacity="0.22" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <rect x="192" y="74" width="90" height="24" rx="5" fill="var(--chart-3)" fill-opacity="0.22" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <rect x="288" y="74" width="90" height="24" rx="5" fill="var(--chart-3)" fill-opacity="0.22" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="141" y="90" text-anchor="middle" font-size="12" fill="var(--foreground)">4</text>
+            <text x="237" y="90" text-anchor="middle" font-size="12" fill="var(--foreground)">4</text>
+            <text x="333" y="90" text-anchor="middle" font-size="12" fill="var(--foreground)">4</text>
+          </svg>`,
+        example: {
+          prompt: 'Pack A has 4 notebooks for $6.00. Pack B has 6 notebooks for $8.40. Which pack is the better deal?',
+          steps: [
+            'Find the unit price of Pack A: $6.00 ÷ 4 = $1.50 per notebook.',
+            'Find the unit price of Pack B: $8.40 ÷ 6 = $1.40 per notebook.',
+            'Compare: $1.40 < $1.50, so Pack B saves $0.10 per notebook.'
+          ]
+        },
+        quickCheck: {
+          q: 'A car travels 180 miles in 3 hours. What is the unit rate?',
+          options: ['45 miles per hour', '60 miles per hour', '90 miles per hour'],
+          correct: 1,
+          note: '180 miles ÷ 3 hours = 60 miles per 1 hour.'
+        }
+      },
+      {
+        id: 'math-equations',
+        subject: 'math',
+        grade: 7,
+        duration: '6 min read',
+        title: 'Solving Two-Step Equations',
+        summary: 'Use inverse operations to keep equations balanced and isolate the variable.',
+        concepts: [
+          'Think of an equation as a balanced scale: whatever you do to one side, do to the exact same extent on the other side.',
+          'Undo addition or subtraction first, then undo multiplication or division.',
+          'Always plug your answer back into the original equation to verify.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 120" class="w-full max-w-md mx-auto" role="img" aria-label="Balanced scale representing 2x + 3 = 11">
+            <line x1="210" y1="98" x2="210" y2="38" stroke="var(--muted-foreground)" stroke-width="3"/>
+            <polygon points="182,108 238,108 210,92" fill="var(--card-border)"/>
+            <line x1="80" y1="42" x2="340" y2="42" stroke="var(--foreground)" stroke-width="3" stroke-linecap="round"/>
+            <rect x="65" y="18" width="90" height="24" rx="6" fill="var(--chart-1)" fill-opacity="0.2" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="110" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2x + 3</text>
+            <rect x="265" y="18" width="90" height="24" rx="6" fill="var(--chart-2)" fill-opacity="0.2" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="310" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">11</text>
+            <text x="210" y="80" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Subtract 3 from both sides → 2x = 8 → x = 4</text>
+          </svg>`,
+        example: {
+          prompt: 'Solve for x: 3x − 5 = 16',
+          steps: [
+            'Add 5 to both sides: 3x − 5 + 5 = 16 + 5 → 3x = 21.',
+            'Divide both sides by 3: 3x ÷ 3 = 21 ÷ 3 → x = 7.',
+            'Check: 3(7) − 5 = 21 − 5 = 16. Correct!'
+          ]
+        },
+        quickCheck: {
+          q: 'What is the value of x in 2x + 4 = 14?',
+          options: ['x = 5', 'x = 7', 'x = 9'],
+          correct: 0,
+          note: 'Subtract 4 to get 2x = 10, then divide by 2 to get x = 5.'
+        }
+      },
+      {
+        id: 'math-pythagorean',
+        subject: 'math',
+        grade: 8,
+        duration: '6 min read',
+        title: 'Pythagorean Theorem',
+        summary: 'Find any missing side of a right triangle using a² + b² = c².',
+        concepts: [
+          'Only works on right triangles (triangles with one 90° angle).',
+          'The two shorter sides meeting at the 90° angle are the legs (a and b).',
+          'The longest side, directly across from the 90° angle, is the hypotenuse (c).'
+        ],
+        diagram: `
+          <svg viewBox="0 0 360 155" class="w-full max-w-sm mx-auto" role="img" aria-label="Right triangle with legs a=3, b=4, hypotenuse c=5">
+            <polygon points="80,125 250,125 80,25" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--chart-1)" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="80" y="109" width="16" height="16" fill="none" stroke="var(--foreground)" stroke-width="1.5"/>
+            <text x="58" y="80" text-anchor="end" font-size="13" font-weight="600" fill="var(--foreground)">a = 3</text>
+            <text x="165" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">b = 4</text>
+            <text x="180" y="64" font-size="13" font-weight="700" fill="var(--chart-1)">c = 5 (hypotenuse)</text>
+            <text x="275" y="105" font-size="12" fill="var(--muted-foreground)">3² + 4² = 5²</text>
+            <text x="275" y="122" font-size="12" fill="var(--muted-foreground)">9 + 16 = 25</text>
+          </svg>`,
+        example: {
+          prompt: 'A right triangle has legs of 6 cm and 8 cm. How long is the hypotenuse c?',
+          steps: [
+            'Write the formula: a² + b² = c².',
+            'Plug in legs: 6² + 8² = c² → 36 + 64 = c² → 100 = c².',
+            'Take the square root of both sides: c = √100 = 10 cm.'
+          ]
+        },
+        quickCheck: {
+          q: 'If c = 13 and a = 5 in a right triangle, what is b?',
+          options: ['8', '12', '14'],
+          correct: 1,
+          note: '25 + b² = 169 → b² = 144 → b = 12.'
+        }
+      },
+      {
+        id: 'math-probability',
+        subject: 'math',
+        grade: 7,
+        duration: '5 min read',
+        title: 'Probability & Compound Events',
+        summary: 'Measure how likely an event is from 0 (impossible) to 1 (certain).',
+        concepts: [
+          'Theoretical probability = (favorable outcomes) ÷ (total equally likely outcomes).',
+          'Probability can be written as a fraction, decimal, or percent.',
+          'For two independent events (like flipping a coin and rolling a die), multiply their probabilities: P(A and B) = P(A) × P(B).'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 90" class="w-full max-w-md mx-auto" role="img" aria-label="Probability scale from 0 impossible to 1 certain">
+            <line x1="36" y1="45" x2="384" y2="45" stroke="var(--foreground)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="36" cy="45" r="5" fill="var(--error)"/>
+            <circle cx="123" cy="45" r="5" fill="var(--warning)"/>
+            <circle cx="210" cy="45" r="5" fill="var(--chart-1)"/>
+            <circle cx="297" cy="45" r="5" fill="var(--chart-2)"/>
+            <circle cx="384" cy="45" r="5" fill="var(--success)"/>
+            <text x="36" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">0</text>
+            <text x="210" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">0.5 (50%)</text>
+            <text x="384" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1</text>
+            <text x="36" y="70" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Impossible</text>
+            <text x="210" y="70" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Equally Likely</text>
+            <text x="384" y="70" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Certain</text>
+          </svg>`,
+        example: {
+          prompt: 'You flip a fair coin and roll a 6-sided die. What is the probability of getting Heads AND a 6?',
+          steps: [
+            'P(Heads) = 1/2.',
+            'P(rolling 6) = 1/6.',
+            'Multiply: (1/2) × (1/6) = 1/12 (about 8.3%).'
+          ]
+        },
+        quickCheck: {
+          q: 'A bag has 3 red, 2 blue, and 5 green marbles. What is P(green)?',
+          options: ['1/5', '1/2', '3/10'],
+          correct: 1,
+          note: 'Total marbles = 10. 5 green ÷ 10 total = 1/2 (50%).'
+        }
+      },
+
+      // --- SCIENCE ---
+      {
+        id: 'sci-cells',
+        subject: 'science',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Plant vs. Animal Cells',
+        summary: 'Identify the main organelles and spot the three features unique to plant cells.',
+        concepts: [
+          'The nucleus is the control center that stores DNA.',
+          'Mitochondria turn food energy into usable energy (ATP) for both plant and animal cells.',
+          'Plant cells have a rigid cell wall, chloroplasts (for photosynthesis), and a large central vacuole.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 135" class="w-full max-w-md mx-auto" role="img" aria-label="Comparison diagram of plant and animal cells">
+            <rect x="20" y="24" width="160" height="96" rx="14" fill="var(--chart-2)" fill-opacity="0.16" stroke="var(--chart-2)" stroke-width="2.5"/>
+            <rect x="30" y="34" width="140" height="76" rx="10" fill="none" stroke="var(--chart-2)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <circle cx="66" cy="68" r="15" fill="var(--chart-1)" fill-opacity="0.3" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <rect x="92" y="48" width="60" height="44" rx="10" fill="var(--chart-4)" fill-opacity="0.22" stroke="var(--chart-4)" stroke-width="1.2"/>
+            <ellipse cx="56" cy="95" rx="10" ry="5" fill="var(--success)"/>
+            <ellipse cx="140" cy="101" rx="10" ry="5" fill="var(--success)"/>
+            <text x="100" y="16" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Plant Cell (Wall + Chloroplasts)</text>
+
+            <ellipse cx="320" cy="72" rx="74" ry="48" fill="var(--chart-3)" fill-opacity="0.14" stroke="var(--chart-3)" stroke-width="2"/>
+            <circle cx="305" cy="68" r="15" fill="var(--chart-1)" fill-opacity="0.3" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <ellipse cx="348" cy="58" rx="12" ry="6" fill="var(--warning)" fill-opacity="0.55" stroke="var(--warning)" stroke-width="1.2"/>
+            <ellipse cx="338" cy="94" rx="9" ry="5" fill="var(--chart-4)" fill-opacity="0.25" stroke="var(--chart-4)" stroke-width="1.2"/>
+            <text x="320" y="16" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Animal Cell (Flexible Membrane)</text>
+          </svg>`,
+        example: {
+          prompt: 'A student sees a cell under a microscope with a thick boxy border and green oval structures. Is it a plant or animal cell?',
+          steps: [
+            'The thick boxy border is a cell wall.',
+            'The green oval structures are chloroplasts containing chlorophyll.',
+            'Only plant cells (and some algae) have both—so it is a plant cell.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which organelle makes food using sunlight inside a plant cell?',
+          options: ['Nucleus', 'Chloroplast', 'Cell membrane'],
+          correct: 1,
+          note: 'Chloroplasts carry out photosynthesis using sunlight, water, and CO₂.'
+        }
+      },
+      {
+        id: 'sci-newton',
+        subject: 'science',
+        grade: 8,
+        duration: '6 min read',
+        title: "Newton's Laws of Motion",
+        summary: 'Understand inertia, F = ma, and equal-and-opposite action–reaction forces.',
+        concepts: [
+          '1st Law (Inertia): An object at rest stays at rest, and a moving object keeps moving, unless an unbalanced force acts on it.',
+          '2nd Law (F = m × a): More force means more acceleration; more mass means less acceleration for the same push.',
+          '3rd Law: For every action force, there is an equal and opposite reaction force.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 100" class="w-full max-w-md mx-auto" role="img" aria-label="Force arrow acting on a box demonstrating F equals m a">
+            <rect x="135" y="34" width="64" height="44" rx="6" fill="var(--chart-2)" fill-opacity="0.2" stroke="var(--chart-2)" stroke-width="2"/>
+            <text x="167" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">2 kg</text>
+            <line x1="60" y1="56" x2="128" y2="56" stroke="var(--primary)" stroke-width="3.5" stroke-linecap="round"/>
+            <polygon points="122,49 134,56 122,63" fill="var(--primary)"/>
+            <text x="92" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">10 N push</text>
+            <text x="235" y="52" font-size="12" font-weight="600" fill="var(--foreground)">a = F ÷ m = 10 ÷ 2</text>
+            <text x="235" y="70" font-size="12" fill="var(--muted-foreground)">Acceleration = 5 m/s² →</text>
+          </svg>`,
+        example: {
+          prompt: 'How much net force is needed to accelerate a 4 kg soccer bag at 3 m/s²?',
+          steps: [
+            'Use Newton’s 2nd Law: F = m × a.',
+            'Substitute: F = 4 kg × 3 m/s².',
+            'Solve: F = 12 Newtons (12 N).'
+          ]
+        },
+        quickCheck: {
+          q: 'When you jump off a skateboard, the board rolls backward. Which law best explains this?',
+          options: ["Newton's 1st Law", "Newton's 2nd Law", "Newton's 3rd Law"],
+          correct: 2,
+          note: 'Your foot pushes the board backward (action), and the board pushes you forward (equal, opposite reaction).'
+        }
+      },
+      {
+        id: 'sci-water-cycle',
+        subject: 'science',
+        grade: 6,
+        duration: '5 min read',
+        title: 'The Water Cycle & Weather',
+        summary: 'Follow water as it evaporates, condenses into clouds, falls, and flows back.',
+        concepts: [
+          'Evaporation: Heat from the Sun turns liquid surface water into invisible water vapor.',
+          'Condensation: Rising vapor cools and forms tiny liquid droplets, creating clouds.',
+          'Precipitation: When cloud droplets grow too heavy, gravity pulls them down as rain, snow, sleet, or hail.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 118" class="w-full max-w-md mx-auto" role="img" aria-label="Simplified water cycle diagram">
+            <circle cx="62" cy="30" r="16" fill="var(--warning)" fill-opacity="0.7"/>
+            <path d="M235 42 a16 16 0 0 1 30 -4 a14 14 0 0 1 26 8 a12 12 0 0 1 -6 22 h-46 a14 14 0 0 1 -4 -26z" fill="var(--chart-1)" fill-opacity="0.28" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <rect x="20" y="92" width="160" height="18" rx="4" fill="var(--chart-1)" fill-opacity="0.35"/>
+            <path d="M200 100 Q260 72 395 100" fill="var(--chart-2)" fill-opacity="0.28" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <line x1="120" y1="86" x2="178" y2="48" stroke="var(--primary)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="115" y="64" font-size="12" fill="var(--foreground)">Evaporation ↑</text>
+            <line x1="262" y1="72" x2="262" y2="88" stroke="var(--chart-1)" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="295" y="76" font-size="12" fill="var(--foreground)">Precipitation ↓</text>
+            <text x="260" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Condensation</text>
+          </svg>`,
+        example: {
+          prompt: 'Why do water droplets appear on the outside of an ice-cold water bottle on a warm day?',
+          steps: [
+            'Warm air around the bottle contains invisible water vapor.',
+            'When that vapor touches the cold bottle, it loses heat energy and cools down.',
+            'The vapor condenses into liquid droplets on the outside surface.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which energy source powers evaporation in Earth’s water cycle?',
+          options: ['The Moon', 'The Sun', 'Ocean tides'],
+          correct: 1,
+          note: 'Solar energy heats surface water so liquid molecules evaporate into vapor.'
+        }
+      },
+      {
+        id: 'sci-atoms',
+        subject: 'science',
+        grade: 7,
+        duration: '5 min read',
+        title: 'Atoms & the Periodic Table',
+        summary: 'Learn how protons, neutrons, and electrons build every element around you.',
+        concepts: [
+          'Protons (+) and neutrons (0) sit packed inside the central nucleus.',
+          'Electrons (−) orbit outside the nucleus in energy levels/shells.',
+          'The atomic number equals the number of protons—it defines which element an atom is.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 380 120" class="w-full max-w-sm mx-auto" role="img" aria-label="Simplified atom diagram showing nucleus and electron orbits">
+            <ellipse cx="120" cy="60" rx="52" ry="22" fill="none" stroke="var(--chart-1)" stroke-width="1.5" transform="rotate(28 120 60)"/>
+            <ellipse cx="120" cy="60" rx="52" ry="22" fill="none" stroke="var(--chart-1)" stroke-width="1.5" transform="rotate(-28 120 60)"/>
+            <circle cx="120" cy="60" r="14" fill="var(--chart-3)" fill-opacity="0.35" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="120" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">+ / 0</text>
+            <circle cx="166" cy="40" r="5" fill="var(--primary)"/>
+            <circle cx="74" cy="80" r="5" fill="var(--primary)"/>
+            <text x="200" y="42" font-size="12" font-weight="600" fill="var(--foreground)">Proton (+): sets identity</text>
+            <text x="200" y="64" font-size="12" fill="var(--muted-foreground)">Neutron (0): adds mass</text>
+            <text x="200" y="86" font-size="12" fill="var(--primary)">Electron (−): bonds atoms</text>
+          </svg>`,
+        example: {
+          prompt: 'Carbon has an atomic number of 6 and a mass number of 12. How many neutrons does it have?',
+          steps: [
+            'Atomic number = 6, so Carbon has 6 protons.',
+            'Mass number = protons + neutrons = 12.',
+            'Neutrons = 12 − 6 = 6 neutrons.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which subatomic particle carries a negative electric charge?',
+          options: ['Proton', 'Neutron', 'Electron'],
+          correct: 2,
+          note: 'Electrons are negatively charged (−) and move around the nucleus.'
+        }
+      },
+
+      // --- ELA ---
+      {
+        id: 'ela-thesis',
+        subject: 'ela',
+        grade: 7,
+        duration: '5 min read',
+        title: 'Crafting a Strong Thesis Statement',
+        summary: 'Turn a vague topic into a clear, arguable claim with supporting reasons.',
+        concepts: [
+          'A thesis is a single clear sentence stating your main argument—usually at the end of your introduction.',
+          'Strong thesis = Specific Claim + Because + Key Reason(s).',
+          'Avoid announcing your essay ("In this essay I will...") and avoid plain facts no one can debate.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 82" class="w-full max-w-md mx-auto" role="img" aria-label="Thesis formula: Claim plus Because plus Reasons">
+            <rect x="12" y="20" width="120" height="40" rx="10" fill="var(--chart-3)" fill-opacity="0.2" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="72" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Arguable Claim</text>
+            <text x="148" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="var(--muted-foreground)">+</text>
+            <rect x="164" y="20" width="90" height="40" rx="10" fill="var(--card-border)" fill-opacity="0.45" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="209" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">"because"</text>
+            <text x="270" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="var(--muted-foreground)">+</text>
+            <rect x="286" y="20" width="122" height="40" rx="10" fill="var(--chart-1)" fill-opacity="0.2" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="347" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Key Reasons</text>
+          </svg>`,
+        example: {
+          prompt: 'Upgrade this weak thesis: "Schools should have longer lunch."',
+          steps: [
+            'Weak: "Schools should have longer lunch." (Missing reasons—too vague.)',
+            'Ask: Why does it matter? Better nutrition, less rushing, and more energy for afternoon classes.',
+            'Strong: "Middle schools should add 15 minutes to lunch because students eat healthier meals, reduce stress, and focus better in afternoon classes."'
+          ]
+        },
+        quickCheck: {
+          q: 'Which sentence is the strongest thesis statement?',
+          options: [
+            'This essay is about video games.',
+            'Video games were invented in the 1970s.',
+            'Puzzle games help students build problem-solving skills by encouraging trial and error.'
+          ],
+          correct: 2,
+          note: 'It makes a debatable claim AND explains why it matters.'
+        }
+      },
+      {
+        id: 'ela-figurative',
+        subject: 'ela',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Figurative Language Toolkit',
+        summary: 'Spot and use similes, metaphors, personification, and hyperbole.',
+        concepts: [
+          'Simile: compares two unlike things using "like" or "as" ("fast as lightning").',
+          'Metaphor: directly states one thing IS another ("the classroom was a freezer").',
+          'Personification: gives human traits to non-human things ("the wind whispered").',
+          'Hyperbole: deliberate exaggeration for effect ("I have a million assignments").'
+        ],
+        diagram: `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--card-border)]"><div class="font-semibold text-[var(--chart-3)]">Simile</div><div class="text-[var(--muted-foreground)] mt-0.5">"quiet <strong>as</strong> a mouse"</div></div>
+            <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--card-border)]"><div class="font-semibold text-[var(--chart-1)]">Metaphor</div><div class="text-[var(--muted-foreground)] mt-0.5">"time <strong>is</strong> a thief"</div></div>
+            <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--card-border)]"><div class="font-semibold text-[var(--chart-2)]">Personification</div><div class="text-[var(--muted-foreground)] mt-0.5">"trees <strong>danced</strong>"</div></div>
+            <div class="rounded-xl p-2.5 bg-[var(--content)] border border-[var(--card-border)]"><div class="font-semibold text-[var(--chart-4)]">Hyperbole</div><div class="text-[var(--muted-foreground)] mt-0.5">"walked <strong>forever</strong>"</div></div>
+          </div>`,
+        example: {
+          prompt: 'Identify the figurative language: "The alarm clock screamed at me to wake up."',
+          steps: [
+            'Check for "like" or "as": none present, so not a simile.',
+            'An alarm clock cannot literally scream—screaming is a human action.',
+            'Answer: Personification.'
+          ]
+        },
+        quickCheck: {
+          q: '"Her backpack weighed a ton after library day." This is an example of:',
+          options: ['Simile', 'Hyperbole', 'Alliteration'],
+          correct: 1,
+          note: 'A backpack does not literally weigh 2,000 pounds—that is exaggeration (hyperbole).'
+        }
+      },
+      {
+        id: 'ela-plot',
+        subject: 'ela',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Narrative Plot Structure',
+        summary: 'Map how every great story builds tension, hits a turning point, and resolves.',
+        concepts: [
+          'Exposition introduces characters, setting, and the basic conflict.',
+          'Rising action stacks obstacles that raise the stakes.',
+          'Climax is the turning point where tension peaks; falling action and resolution wrap up loose ends.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 120" class="w-full max-w-md mx-auto" role="img" aria-label="Plot mountain showing exposition, rising action, climax, falling action, and resolution">
+            <polyline points="25,95 105,95 210,25 305,95 395,95" fill="none" stroke="var(--chart-3)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="210" cy="25" r="5" fill="var(--primary)"/>
+            <text x="65" y="112" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Exposition</text>
+            <text x="142" y="54" text-anchor="end" font-size="12" fill="var(--foreground)">Rising</text>
+            <text x="210" y="14" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Climax</text>
+            <text x="278" y="54" text-anchor="start" font-size="12" fill="var(--foreground)">Falling</text>
+            <text x="352" y="112" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Resolution</text>
+          </svg>`,
+        example: {
+          prompt: 'In a story about a nervous runner, she falls at the start, catches up on lap 3, sprints past her rival at the finish line, catches her breath, and shakes hands.',
+          steps: [
+            'Rising action: falling at the start and fighting back on lap 3.',
+            'Climax: the photo-finish sprint past her rival.',
+            'Resolution: catching her breath and shaking hands.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which part of a plot introduces the characters and setting?',
+          options: ['Exposition', 'Climax', 'Falling action'],
+          correct: 0,
+          note: 'The exposition sets up who, where, and what conflict begins the story.'
+        }
+      },
+      {
+        id: 'ela-race',
+        subject: 'ela',
+        grade: 8,
+        duration: '5 min read',
+        title: 'Citing Evidence (RACE Strategy)',
+        summary: 'Write sharper short-answer responses backed directly by quotes from the text.',
+        concepts: [
+          'R — Restate the question as a statement.',
+          'A — Answer all parts of the prompt clearly.',
+          'C — Cite specific evidence using quotation marks and a lead-in ("According to the text,...").',
+          'E — Explain how your quote proves your answer.'
+        ],
+        diagram: `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="rounded-xl p-2.5 tint-primary text-center"><div class="text-base font-bold">R</div><div>Restate</div></div>
+            <div class="rounded-xl p-2.5 tint-chart-2 text-center"><div class="text-base font-bold">A</div><div>Answer</div></div>
+            <div class="rounded-xl p-2.5 tint-chart-3 text-center"><div class="text-base font-bold">C</div><div>Cite Quote</div></div>
+            <div class="rounded-xl p-2.5 tint-chart-4 text-center"><div class="text-base font-bold">E</div><div>Explain</div></div>
+          </div>`,
+        example: {
+          prompt: 'Question: Why did Maya hesitate before opening the letter?',
+          steps: [
+            'R+A: Maya hesitated before opening the letter because she was afraid of bad news.',
+            'C: In paragraph 3, the author writes, "Her hands trembled as she stared at the stamped return address."',
+            'E: Trembling hands show nervousness, proving she worried about what the letter might say.'
+          ]
+        },
+        quickCheck: {
+          q: 'In the RACE strategy, what should come right after citing a quote?',
+          options: ['End the paragraph immediately', 'Explain how the quote supports your answer', 'Repeat the prompt word-for-word'],
+          correct: 1,
+          note: 'Always explain (E) how your evidence connects back to your claim.'
+        }
+      },
+
+      // --- SOCIAL STUDIES ---
+      {
+        id: 'soc-rivers',
+        subject: 'social',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Ancient Egypt & Mesopotamia',
+        summary: 'Discover why early civilizations flourished beside major river valleys.',
+        concepts: [
+          'Rivers provided fresh water, fertile silt from seasonal floods, and trade highways.',
+          'Mesopotamia ("land between the rivers") grew along the Tigris and Euphrates; scribes wrote in cuneiform.',
+          'Ancient Egypt grew along the Nile River; scribes wrote in hieroglyphics and rulers were called pharaohs.'
+        ],
+        diagram: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3 font-semibold">Feature</th>
+                  <th class="py-2 px-3 font-semibold">Mesopotamia</th>
+                  <th class="py-2 pl-3 font-semibold">Ancient Egypt</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-2 pr-3 font-medium">River(s)</td><td class="py-2 px-3">Tigris &amp; Euphrates</td><td class="py-2 pl-3">Nile River</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Writing</td><td class="py-2 px-3">Cuneiform (clay tablets)</td><td class="py-2 pl-3">Hieroglyphics (papyrus)</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Flooding</td><td class="py-2 px-3">Unpredictable</td><td class="py-2 pl-3">Predictable yearly cycle</td></tr>
+              </tbody>
+            </table>
+          </div>`,
+        example: {
+          prompt: 'How did reliable flooding help Ancient Egypt grow food?',
+          steps: [
+            'Each year the Nile flooded its banks on a predictable schedule.',
+            'As water pulled back, it left dark, nutrient-rich silt behind.',
+            'Farmers planted crops in that fertile soil and harvested surpluses that supported cities.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which writing system was pressed into wet clay tablets in Mesopotamia?',
+          options: ['Hieroglyphics', 'Cuneiform', 'Latin'],
+          correct: 1,
+          note: 'Cuneiform uses wedge-shaped marks made with a reed stylus on clay.'
+        }
+      },
+      {
+        id: 'soc-branches',
+        subject: 'social',
+        grade: 8,
+        duration: '6 min read',
+        title: 'Three Branches of U.S. Government',
+        summary: 'See how separation of powers and checks & balances keep one branch from dominating.',
+        concepts: [
+          'Legislative (Congress: Senate + House) makes laws.',
+          'Executive (President + Cabinet) enforces and carries out laws.',
+          'Judicial (Supreme Court + federal courts) interprets laws and checks if they follow the Constitution.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 115" class="w-full max-w-md mx-auto" role="img" aria-label="Three branches of U.S. government connected by checks and balances">
+            <rect x="14" y="24" width="118" height="58" rx="10" fill="var(--chart-1)" fill-opacity="0.18" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="73" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Legislative</text>
+            <text x="73" y="65" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Makes laws</text>
+
+            <rect x="151" y="24" width="118" height="58" rx="10" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="210" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Executive</text>
+            <text x="210" y="65" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Enforces laws</text>
+
+            <rect x="288" y="24" width="118" height="58" rx="10" fill="var(--chart-4)" fill-opacity="0.18" stroke="var(--chart-4)" stroke-width="1.5"/>
+            <text x="347" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">Judicial</text>
+            <text x="347" y="65" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Interprets laws</text>
+
+            <line x1="73" y1="82" x2="347" y2="82" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="210" y="102" text-anchor="middle" font-size="12" font-weight="500" fill="var(--muted-foreground)">← Checks &amp; Balances keep power shared →</text>
+          </svg>`,
+        example: {
+          prompt: 'If Congress passes a bill the President disagrees with, what check can the President use?',
+          steps: [
+            'The President can veto (reject) the bill.',
+            'Congress can check the President back by overriding the veto with a 2/3 vote in both chambers.',
+            'This back-and-forth is how checks and balances prevent abuse of power.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which branch interprets laws and decides if they are constitutional?',
+          options: ['Executive', 'Legislative', 'Judicial'],
+          correct: 2,
+          note: 'The Judicial branch—led by the Supreme Court—interprets laws.'
+        }
+      },
+      {
+        id: 'soc-climate',
+        subject: 'social',
+        grade: 6,
+        duration: '4 min read',
+        title: 'Latitude & Climate Zones',
+        summary: 'Learn why distance from the Equator shapes weather across the globe.',
+        concepts: [
+          'Latitude lines run east–west and measure distance north or south of the Equator (0°).',
+          'Regions near the Equator receive direct sunlight year-round, creating warm tropical climates.',
+          'Regions near the poles receive angled sunlight, creating cold polar climates; temperate zones sit in between.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 380 124" class="w-full max-w-sm mx-auto" role="img" aria-label="Earth climate zones: Polar, Temperate, Tropical">
+            <circle cx="105" cy="62" r="50" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--foreground)" stroke-width="1.5"/>
+            <line x1="55" y1="62" x2="155" y2="62" stroke="var(--error)" stroke-width="2"/>
+            <line x1="63" y1="40" x2="147" y2="40" stroke="var(--chart-2)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <line x1="63" y1="84" x2="147" y2="84" stroke="var(--chart-2)" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="178" y="34" font-size="12" fill="var(--foreground)">Polar (Cold, 66°–90°)</text>
+            <text x="178" y="54" font-size="12" fill="var(--chart-2)">Temperate (4 seasons)</text>
+            <text x="178" y="74" font-size="12" font-weight="600" fill="var(--error)">Tropical (Equator 0°)</text>
+            <text x="178" y="94" font-size="12" fill="var(--muted-foreground)">Same bands repeat South</text>
+          </svg>`,
+        example: {
+          prompt: 'Why is Quito, Ecuador relatively mild even though it sits right on the Equator?',
+          steps: [
+            'Latitude is the biggest factor, BUT elevation also matters.',
+            'Quito sits high in the Andes Mountains (about 9,350 ft above sea level).',
+            'Higher altitude means cooler air temperatures even near 0° latitude.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which imaginary line is at 0° latitude?',
+          options: ['Prime Meridian', 'Equator', 'Tropic of Cancer'],
+          correct: 1,
+          note: 'The Equator circles the Earth at 0° latitude; the Prime Meridian is 0° longitude.'
+        }
+      },
+      {
+        id: 'soc-econ',
+        subject: 'social',
+        grade: 7,
+        duration: '5 min read',
+        title: 'Supply, Demand & Opportunity Cost',
+        summary: 'See how prices adjust when buyers want more or less of a product.',
+        concepts: [
+          'Supply is how much of a good sellers are willing to offer at a given price.',
+          'Demand is how much buyers want and can afford at a given price.',
+          'Opportunity cost is the value of the next best choice you give up when making a decision.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 360 128" class="w-full max-w-sm mx-auto" role="img" aria-label="Supply and demand curve intersecting at equilibrium price">
+            <line x1="52" y1="16" x2="52" y2="104" stroke="var(--foreground)" stroke-width="1.6"/>
+            <line x1="52" y1="104" x2="290" y2="104" stroke="var(--foreground)" stroke-width="1.6"/>
+            <line x1="74" y1="92" x2="262" y2="24" stroke="var(--chart-2)" stroke-width="2.5"/>
+            <line x1="74" y1="24" x2="262" y2="92" stroke="var(--chart-1)" stroke-width="2.5"/>
+            <circle cx="168" cy="58" r="5" fill="var(--primary)"/>
+            <text x="268" y="27" font-size="12" font-weight="600" fill="var(--chart-2)">Supply</text>
+            <text x="268" y="96" font-size="12" font-weight="600" fill="var(--chart-1)">Demand</text>
+            <text x="168" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--primary)">Equilibrium</text>
+            <text x="16" y="64" font-size="12" fill="var(--muted-foreground)">Price</text>
+            <text x="170" y="122" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Quantity</text>
+          </svg>`,
+        example: {
+          prompt: 'You have $15 and choose to buy a movie ticket instead of a new book. What is the opportunity cost?',
+          steps: [
+            'Look at what you gave up: the next best option you did NOT pick.',
+            'The opportunity cost is the new book (not the $15 you spent alone).'
+          ]
+        },
+        quickCheck: {
+          q: 'If a popular sneaker suddenly sells out everywhere while demand stays high, what usually happens to its resale price?',
+          options: ['It drops to zero', 'It rises', 'It stays identical forever'],
+          correct: 1,
+          note: 'Low supply combined with high demand pushes prices upward.'
+        }
+      }
+    ];
+
+    const FLASHCARDS = [
+      // Math (6)
+      { id: 'fc-m1', subject: 'math', grade: 6, front: 'Unit Rate', back: 'A ratio comparing a quantity to exactly 1 unit of another quantity.', example: 'Example: 120 miles in 2 hours = 60 miles per hour.' },
+      { id: 'fc-m2', subject: 'math', grade: 7, front: 'Inverse Operations', back: 'Pairs of opposite math operations that undo each other (addition/subtraction, multiplication/division).', example: 'To undo x + 7 = 15, subtract 7 from both sides.' },
+      { id: 'fc-m3', subject: 'math', grade: 8, front: 'Hypotenuse', back: 'The longest side of a right triangle, located directly opposite the 90° angle.', example: 'Labeled "c" in a² + b² = c².' },
+      { id: 'fc-m4', subject: 'math', grade: 6, front: 'Prime Number', back: 'A whole number greater than 1 with only two factors: 1 and itself.', example: 'Examples: 2, 3, 5, 7, 11, 13.' },
+      { id: 'fc-m5', subject: 'math', grade: 7, front: 'Mean vs. Median', back: 'Mean is the average (sum ÷ count). Median is the middle number when data is ordered.', example: 'For [2, 3, 10]: Mean = 5, Median = 3.' },
+      { id: 'fc-m6', subject: 'math', grade: 8, front: 'Slope (m)', back: 'The steepness of a line, calculated as rise ÷ run (change in y ÷ change in x).', example: 'In y = 3x + 2, the slope is 3.' },
+
+      // Science (6)
+      { id: 'fc-s1', subject: 'science', grade: 6, front: 'Chloroplast', back: 'Plant cell organelle that uses sunlight, water, and CO₂ to make sugar (photosynthesis).', example: 'Gives plant leaves their green color via chlorophyll.' },
+      { id: 'fc-s2', subject: 'science', grade: 6, front: 'Condensation', back: 'The phase change when water vapor cools and turns back into liquid droplets.', example: 'Forms clouds in the sky or dew on morning grass.' },
+      { id: 'fc-s3', subject: 'science', grade: 7, front: 'Atomic Number', back: 'The number of protons inside an atom’s nucleus; it uniquely identifies each element.', example: 'Oxygen always has atomic number 8 (8 protons).' },
+      { id: 'fc-s4', subject: 'science', grade: 8, front: 'Inertia', back: 'An object’s tendency to resist any change in its motion (Newton’s 1st Law).', example: 'A hockey puck keeps sliding until friction stops it.' },
+      { id: 'fc-s5', subject: 'science', grade: 7, front: 'Producer (Ecosystem)', back: 'An organism that makes its own food, forming the base of a food web.', example: 'Grass, oak trees, and ocean algae.' },
+      { id: 'fc-s6', subject: 'science', grade: 8, front: 'Independent Variable', back: 'The one factor a scientist intentionally changes in an experiment to test its effect.', example: 'Testing how amount of sunlight changes plant height.' },
+
+      // ELA (6)
+      { id: 'fc-e1', subject: 'ela', grade: 7, front: 'Thesis Statement', back: 'A single arguable sentence stating the essay’s main claim and key supporting reasons.', example: 'Usually placed at the end of the introduction paragraph.' },
+      { id: 'fc-e2', subject: 'ela', grade: 6, front: 'Metaphor', back: 'A direct comparison saying one thing IS another, without using "like" or "as."', example: 'Example: "The cafeteria was a zoo."' },
+      { id: 'fc-e3', subject: 'ela', grade: 6, front: 'Personification', back: 'Giving human feelings, thoughts, or actions to non-human objects or ideas.', example: 'Example: "The stars winked in the night sky."' },
+      { id: 'fc-e4', subject: 'ela', grade: 6, front: 'Climax', back: 'The turning point and moment of highest tension in a story’s plot.', example: 'Often when the main character faces the biggest conflict.' },
+      { id: 'fc-e5', subject: 'ela', grade: 8, front: 'Theme', back: 'The central message or life lesson an author explores in a story (not just the topic).', example: 'Topic: friendship. Theme: true friends show up in tough times.' },
+      { id: 'fc-e6', subject: 'ela', grade: 8, front: 'Inference', back: 'An educated guess made by combining clues from the text with what you already know.', example: 'Muddy boots + umbrella = it probably rained outside.' },
+
+      // Social Studies (6)
+      { id: 'fc-h1', subject: 'social', grade: 6, front: 'Cuneiform', back: 'One of the world’s earliest writing systems, pressed into clay tablets in Mesopotamia.', example: 'Used wedge-shaped marks made with a reed stylus.' },
+      { id: 'fc-h2', subject: 'social', grade: 6, front: 'Latitude', back: 'Imaginary east–west lines measuring distance north or south of the Equator (0°).', example: 'Helps determine a region’s climate zone.' },
+      { id: 'fc-h3', subject: 'social', grade: 8, front: 'Checks & Balances', back: 'The system letting each branch of U.S. government limit the power of the other two.', example: 'The President can veto a bill passed by Congress.' },
+      { id: 'fc-h4', subject: 'social', grade: 8, front: 'Primary Source', back: 'A firsthand account created during the actual time period being studied.', example: 'Diary entries, photographs, letters, or speeches.' },
+      { id: 'fc-h5', subject: 'social', grade: 7, front: 'Opportunity Cost', back: 'The value of the next best alternative you give up when making a choice.', example: 'Choosing soccer practice instead of watching a movie.' },
+      { id: 'fc-h6', subject: 'social', grade: 7, front: 'Supply & Demand', back: 'Supply is what sellers offer; demand is what buyers want. Together they shape prices.', example: 'High demand + low supply usually drives prices up.' }
+    ];
+
+    const QUIZ_BANK = [
+      // Math (6)
+      { id: 'q-m1', subject: 'math', grade: 6, q: 'A printer prints 48 pages in 4 minutes. What is its unit rate?', options: ['10 pages/min', '12 pages/min', '16 pages/min', '24 pages/min'], correct: 1, exp: '48 ÷ 4 = 12 pages per 1 minute.' },
+      { id: 'q-m2', subject: 'math', grade: 6, q: 'Which of these ratios is equivalent to 3 : 5?', options: ['6 : 9', '9 : 15', '12 : 15', '15 : 20'], correct: 1, exp: 'Multiply both parts of 3 : 5 by 3 → 9 : 15.' },
+      { id: 'q-m3', subject: 'math', grade: 7, q: 'Solve for x: 4x − 6 = 18', options: ['x = 3', 'x = 4', 'x = 6', 'x = 8'], correct: 2, exp: 'Add 6 to both sides (4x = 24), then divide by 4 (x = 6).' },
+      { id: 'q-m4', subject: 'math', grade: 7, q: 'A spinner has 8 equal sections labeled 1 to 8. What is the probability of landing on an even number?', options: ['1/8', '3/8', '1/2', '3/4'], correct: 2, exp: 'Even numbers are 2, 4, 6, 8 (4 out of 8) = 1/2.' },
+      { id: 'q-m5', subject: 'math', grade: 8, q: 'A right triangle has legs of 9 cm and 12 cm. How long is the hypotenuse?', options: ['13 cm', '15 cm', '18 cm', '21 cm'], correct: 1, exp: '9² + 12² = 81 + 144 = 225. √225 = 15 cm.' },
+      { id: 'q-m6', subject: 'math', grade: 8, q: 'What is the slope of the line y = −2x + 7?', options: ['−2', '2', '7', '−7'], correct: 0, exp: 'In slope-intercept form y = mx + b, m (the slope) is the coefficient of x: −2.' },
+
+      // Science (6)
+      { id: 'q-s1', subject: 'science', grade: 6, q: 'Which two structures are found in plant cells but NOT in animal cells?', options: ['Nucleus & mitochondria', 'Cell wall & chloroplasts', 'Cell membrane & cytoplasm', 'Ribosomes & nucleus'], correct: 1, exp: 'Plant cells have rigid cell walls for structure and chloroplasts for photosynthesis.' },
+      { id: 'q-s2', subject: 'science', grade: 6, q: 'When water vapor cools high in the atmosphere and forms clouds, this step is called:', options: ['Evaporation', 'Runoff', 'Condensation', 'Transpiration'], correct: 2, exp: 'Cooling water vapor turns into tiny liquid droplets during condensation.' },
+      { id: 'q-s3', subject: 'science', grade: 7, q: 'If an atom has 8 protons, 8 neutrons, and 8 electrons, what is its atomic number?', options: ['8', '16', '24', '0'], correct: 0, exp: 'Atomic number always equals the number of protons (8 — Oxygen).' },
+      { id: 'q-s4', subject: 'science', grade: 7, q: 'In a forest food web, which organism acts as a producer?', options: ['Hawk', 'Rabbit', 'Oak tree', 'Mushroom'], correct: 2, exp: 'Plants like oak trees make their own food using sunlight.' },
+      { id: 'q-s5', subject: 'science', grade: 8, q: 'Using F = m × a, how much force accelerates a 5 kg cart at 2 m/s²?', options: ['2.5 N', '7 N', '10 N', '20 N'], correct: 2, exp: 'F = 5 kg × 2 m/s² = 10 Newtons.' },
+      { id: 'q-s6', subject: 'science', grade: 8, q: 'In a lab testing whether salt speeds up ice melting, what is the independent variable?', options: ['How fast the ice melts', 'Amount of salt added', 'Size of the cup', 'Room temperature'], correct: 1, exp: 'The independent variable is the factor you intentionally change (salt amount).' },
+
+      // ELA (6)
+      { id: 'q-e1', subject: 'ela', grade: 6, q: 'Which sentence is a simile?', options: ['The fog swallowed the town.', 'He ran like a cheetah across the field.', 'Her smile is sunshine.', 'I waited a thousand years.'], correct: 1, exp: 'Similes compare two things using "like" or "as."' },
+      { id: 'q-e2', subject: 'ela', grade: 6, q: 'The moment of greatest tension and turning point in a story is the:', options: ['Exposition', 'Setting', 'Climax', 'Resolution'], correct: 2, exp: 'The climax sits at the peak of the plot mountain.' },
+      { id: 'q-e3', subject: 'ela', grade: 7, q: 'What makes a thesis statement strong?', options: ['It asks a question', 'It announces "I will write about..."', 'It makes a specific, arguable claim with reasons', 'It lists only a dictionary definition'], correct: 2, exp: 'A great thesis takes a clear stance and hints at the reasons.' },
+      { id: 'q-e4', subject: 'ela', grade: 7, q: 'Choose the sentence that uses personification:', options: ['The old door groaned in the wind.', 'The car was as red as a cherry.', 'She packed ten tons of snacks.', 'The test was a breeze.'], correct: 0, exp: 'Groaning is a human action given to a non-living door.' },
+      { id: 'q-e5', subject: 'ela', grade: 8, q: 'In the RACE writing strategy, what does the "C" stand for?', options: ['Compare two stories', 'Cite evidence from the text', 'Conclude your essay', 'Copy the prompt'], correct: 1, exp: 'RACE = Restate, Answer, Cite evidence, Explain.' },
+      { id: 'q-e6', subject: 'ela', grade: 8, q: 'Which of the following is the best example of a story’s THEME?', options: ['Camping', 'Two brothers get lost in Oregon', 'Honesty builds trust even when telling the truth is scary', 'A cabin in the woods'], correct: 2, exp: 'A theme is a universal message or lesson, not just a topic or plot summary.' },
+
+      // Social Studies (6)
+      { id: 'q-h1', subject: 'social', grade: 6, q: 'Why did ancient civilizations like Egypt and Mesopotamia develop near rivers?', options: ['For cooler mountain air', 'For fertile farmland, water, and trade routes', 'To hide from the ocean', 'Because deserts have no sand'], correct: 1, exp: 'Rivers supplied drinking water, irrigation, fertile flood silt, and transport.' },
+      { id: 'q-h2', subject: 'social', grade: 6, q: 'Lines of latitude run east to west and measure distance from the:', options: ['Prime Meridian', 'North Pole only', 'Equator', 'International Date Line'], correct: 2, exp: 'The Equator is 0° latitude.' },
+      { id: 'q-h3', subject: 'social', grade: 7, q: 'You choose to study for a test instead of playing basketball. Basketball is your:', options: ['Supply', 'Opportunity cost', 'Tariff', 'Equilibrium'], correct: 1, exp: 'Opportunity cost is the next best option you give up when making a choice.' },
+      { id: 'q-h4', subject: 'social', grade: 7, q: 'When demand for a concert ticket is very high and seats are limited, prices usually:', options: ['Decrease', 'Go up', 'Stay at $0', 'Disappear'], correct: 1, exp: 'Scarcity (low supply) + high demand raises prices.' },
+      { id: 'q-h5', subject: 'social', grade: 8, q: 'Which branch of the U.S. government is responsible for making federal laws?', options: ['Executive', 'Legislative', 'Judicial', 'State Department'], correct: 1, exp: 'Congress (the Legislative branch) writes and passes federal laws.' },
+      { id: 'q-h6', subject: 'social', grade: 8, q: 'Which of these is a PRIMARY source from the American Revolution?', options: ['A 2024 history textbook chapter', 'An encyclopedia article', 'A letter written by a soldier in 1776', 'A documentary made last year'], correct: 2, exp: 'A letter written during the event itself is a firsthand primary source.' }
+    ];
+
+    // =========================================================================
+    // PERSISTED STATE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'studyspark_v1_state';
+    const DEFAULT_STATE = {
+      xp: 0,
+      dailyXp: 0,
+      lastVisitDate: new Date().toDateString(),
+      gradeFilter: 'all',
+      completedLessons: [],
+      lessonNotes: {},
+      fcMastered: [],
+      fcReview: [],
+      quizAttempts: 0,
+      quizCorrectTotal: 0,
+      quizAnsweredTotal: 0,
+      sprintsToday: 0,
+      tasks: [
+        { id: 't-seed-1', title: 'Review Pythagorean Theorem worked example', subject: 'math', done: false },
+        { id: 't-seed-2', title: 'Flip 6 Science flashcards before dinner', subject: 'science', done: false },
+        { id: 't-seed-3', title: 'Draft thesis statement for ELA essay', subject: 'ela', done: true }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+        const today = new Date().toDateString();
+        if (merged.lastVisitDate !== today) {
+          merged.dailyXp = 0;
+          merged.sprintsToday = 0;
+          merged.lastVisitDate = today;
+        }
+        return merged;
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota issues gracefully
+      }
+    }
+
+    let state = loadState();
+    let currentView = 'home';
+    let lessonSubjectFilter = 'all';
+    let currentLessonId = null;
+
+    // Flashcards transient state
+    let fcSubjectFilter = 'all';
+    let fcReviewOnly = false;
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    // Quiz transient state
+    let quizSubject = 'all';
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizAnswers = [];
+    let quizLocked = false;
+
+    // Timer transient state
+    let timerDurationSec = 25 * 60;
+    let timerRemainingSec = 25 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+    const RING_CIRC = 2 * Math.PI * 92; // 578.05
+
+    // Tasks filter
+    let taskFilter = 'all';
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function addXP(amount, reason) {
+      state.xp += amount;
+      state.dailyXp += amount;
+      saveState();
+      updateHeaderAndStats();
+      showToast(`+${amount} XP — ${reason}`);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function matchesGrade(itemGrade) {
+      return state.gradeFilter === 'all' || String(itemGrade) === String(state.gradeFilter);
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function switchView(viewName) {
+      currentView = viewName;
+      ['home', 'lessons', 'flashcards', 'quiz', 'planner'].forEach(v => {
+        const sec = document.getElementById(`view-${v}`);
+        if (sec) sec.classList.toggle('hidden', v !== viewName);
+      });
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === viewName);
+      });
+      if (viewName === 'home') renderHome();
+      if (viewName === 'lessons') {
+        if (currentLessonId) {
+          renderLessonDetail(currentLessonId);
+        } else {
+          showLessonList();
+        }
+      }
+      if (viewName === 'flashcards') {
+        buildFlashcardDeck();
+        renderFlashcard();
+      }
+      if (viewName === 'quiz') {
+        renderQuizSetupCounts();
+      }
+      if (viewName === 'planner') {
+        renderTasks();
+        updateTimerUI();
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function updateHeaderAndStats() {
+      document.getElementById('header-xp').textContent = `${state.xp} XP`;
+      document.getElementById('stat-lessons').textContent = `${state.completedLessons.length} / ${LESSONS.length}`;
+      document.getElementById('stat-cards').textContent = `${state.fcMastered.length} / ${FLASHCARDS.length}`;
+      const acc = state.quizAnsweredTotal > 0
+        ? `${Math.round((state.quizCorrectTotal / state.quizAnsweredTotal) * 100)}%`
+        : '—';
+      document.getElementById('stat-accuracy').textContent = acc;
+
+      const goalPct = Math.min(100, Math.round((state.dailyXp / 100) * 100));
+      document.getElementById('daily-goal-text').textContent = `${goalPct}% (${state.dailyXp}/100)`;
+      document.getElementById('daily-goal-bar').style.width = `${goalPct}%`;
+    }
+
+    // =========================================================================
+    // HOME VIEW
+    // =========================================================================
+    function renderHome() {
+      updateHeaderAndStats();
+      const gradeLabel = state.gradeFilter === 'all'
+        ? 'Showing all grades (6–8)'
+        : `Filtered to Grade ${state.gradeFilter}`;
+      document.getElementById('home-grade-label').textContent = gradeLabel;
+
+      const dayIdx = new Date().getDay() % STUDY_TIPS.length;
+      document.getElementById('daily-study-tip').textContent = STUDY_TIPS[dayIdx];
+
+      // Subject cards
+      const grid = document.getElementById('subject-grid');
+      grid.innerHTML = Object.values(SUBJECTS).map(sub => {
+        const total = LESSONS.filter(l => l.subject === sub.id).length;
+        const done = LESSONS.filter(l => l.subject === sub.id && state.completedLessons.includes(l.id)).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        const visibleCount = LESSONS.filter(l => l.subject === sub.id && matchesGrade(l.grade)).length;
+        return `
+          <button data-open-subject="${sub.id}" class="surface-card surface-card-interactive rounded-2xl p-5 text-left flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center ${sub.tintClass}">
+                ${sub.icon}
+              </span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)] tabular-nums">${done}/${total} done</span>
+            </div>
+            <div class="space-y-1">
+              <div class="text-base font-semibold text-[var(--foreground)]">${sub.name}</div>
+              <p class="text-xs text-[var(--muted-foreground)] leading-snug">${sub.desc}</p>
+            </div>
+            <div class="mt-auto pt-2 space-y-1.5">
+              <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${sub.colorVar}"></div>
+              </div>
+              <div class="text-xs text-[var(--muted-foreground)]">${visibleCount} lesson${visibleCount === 1 ? '' : 's'} in current filter</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-subject]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lessonSubjectFilter = btn.dataset.openSubject;
+          currentLessonId = null;
+          switchView('lessons');
+        });
+      });
+
+      // Featured lessons (prioritize incomplete lessons matching grade)
+      const matching = LESSONS.filter(l => matchesGrade(l.grade));
+      const sorted = [...matching].sort((a, b) => {
+        const aDone = state.completedLessons.includes(a.id) ? 1 : 0;
+        const bDone = state.completedLessons.includes(b.id) ? 1 : 0;
+        return aDone - bDone;
+      }).slice(0, 4);
+
+      const featured = document.getElementById('home-featured-lessons');
+      featured.innerHTML = sorted.map(l => {
+        const sub = SUBJECTS[l.subject];
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <button data-open-lesson="${l.id}" class="w-full py-3 flex items-center justify-between gap-3 text-left group">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${done ? 'var(--success)' : sub.colorVar}"></span>
+              <div class="min-w-0">
+                <div class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--primary)] truncate transition-colors">${escapeHtml(l.title)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${sub.short} · Grade ${l.grade} · ${l.duration}</div>
+              </div>
+            </div>
+            <span class="text-xs font-medium shrink-0 ${done ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)] group-hover:text-[var(--primary)]'}">
+              ${done ? 'Completed ✓' : 'Study →'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      featured.querySelectorAll('[data-open-lesson]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLessonId = btn.dataset.openLesson;
+          switchView('lessons');
+        });
+      });
+    }
+
+    function renderHomeSearch(query) {
+      const box = document.getElementById('home-search-results');
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      const matches = LESSONS.filter(l =>
+        l.title.toLowerCase().includes(q) ||
+        l.summary.toLowerCase().includes(q) ||
+        SUBJECTS[l.subject].name.toLowerCase().includes(q)
+      ).slice(0, 4);
+
+      if (!matches.length) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] px-2 py-1">No matching lessons found.</div>`;
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = matches.map(l => `
+        <button data-search-open="${l.id}" class="w-full text-left px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs">
+          <span class="font-medium text-[var(--foreground)] truncate">${escapeHtml(l.title)}</span>
+          <span class="text-[var(--muted-foreground)] shrink-0">${SUBJECTS[l.subject].short} · Gr ${l.grade}</span>
+        </button>
+      `).join('');
+      box.querySelectorAll('[data-search-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLessonId = btn.dataset.searchOpen;
+          document.getElementById('home-search-input').value = '';
+          box.classList.add('hidden');
+          switchView('lessons');
+        });
+      });
+    }
+
+    // =========================================================================
+    // LESSONS VIEW
+    // =========================================================================
+    function showLessonList() {
+      currentLessonId = null;
+      document.getElementById('lessons-list-pane').classList.remove('hidden');
+      document.getElementById('lesson-detail-pane').classList.add('hidden');
+      renderLessonFilters();
+      renderLessonsGrid();
+    }
+
+    function renderLessonFilters() {
+      const container = document.getElementById('lesson-subject-filters');
+      const items = [
+        { id: 'all', label: 'All Subjects' },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.name }))
+      ];
+      container.innerHTML = items.map(item => `
+        <button data-lesson-sub="${item.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${lessonSubjectFilter === item.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+          ${item.label}
+        </button>
+      `).join('');
+      container.querySelectorAll('[data-lesson-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          lessonSubjectFilter = btn.dataset.lessonSub;
+          renderLessonFilters();
+          renderLessonsGrid();
+        });
+      });
+    }
+
+    function renderLessonsGrid() {
+      const query = document.getElementById('lesson-search-input').value.trim().toLowerCase();
+      const filtered = LESSONS.filter(l => {
+        if (lessonSubjectFilter !== 'all' && l.subject !== lessonSubjectFilter) return false;
+        if (!matchesGrade(l.grade)) return false;
+        if (query && !(l.title.toLowerCase().includes(query) || l.summary.toLowerCase().includes(query))) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('lessons-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full surface-card rounded-2xl p-8 text-center space-y-2">
+            <div class="font-semibold text-[var(--foreground)]">No lessons match your filters</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Try switching to All Grades or clearing the search box.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(l => {
+        const sub = SUBJECTS[l.subject];
+        const done = state.completedLessons.includes(l.id);
+        return `
+          <button data-lesson-card="${l.id}" class="surface-card surface-card-interactive rounded-2xl p-5 text-left flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${sub.tintClass}">${sub.short}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">Grade ${l.grade}</span>
+            </div>
+            <div class="space-y-1.5">
+              <h3 class="text-base font-semibold text-[var(--foreground)] leading-snug">${escapeHtml(l.title)}</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(l.summary)}</p>
+            </div>
+            <div class="mt-auto pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">${l.duration}</span>
+              <span class="font-semibold ${done ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">
+                ${done ? 'Completed ✓' : 'Open Lesson →'}
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-lesson-card]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLessonId = btn.dataset.lessonCard;
+          renderLessonDetail(currentLessonId);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderLessonDetail(lessonId) {
+      const lesson = LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return showLessonList();
+
+      const sub = SUBJECTS[lesson.subject];
+      const isDone = state.completedLessons.includes(lesson.id);
+
+      document.getElementById('lessons-list-pane').classList.add('hidden');
+      document.getElementById('lesson-detail-pane').classList.remove('hidden');
+
+      const completeBtn = document.getElementById('lesson-complete-btn');
+      if (isDone) {
+        completeBtn.textContent = 'Completed ✓';
+        completeBtn.className = 'rounded-lg px-3.5 py-1.5 text-xs font-semibold tint-success border border-[var(--border)]';
+      } else {
+        completeBtn.textContent = 'Mark Complete (+20 XP)';
+        completeBtn.className = 'btn-primary rounded-lg px-3.5 py-1.5 text-xs font-semibold';
+      }
+
+      const savedNote = state.lessonNotes[lesson.id] || '';
+      const article = document.getElementById('lesson-detail-content');
+      article.innerHTML = `
+        <div class="space-y-3 border-b border-[var(--card-border)] pb-5">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-semibold ${sub.tintClass}">${sub.name}</span>
+            <span class="text-[var(--muted-foreground)]">Grade ${lesson.grade}</span>
+            <span class="text-[var(--muted-foreground)]">· ${lesson.duration}</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(lesson.title)}</h2>
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)]">${escapeHtml(lesson.summary)}</p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Key Ideas</h3>
+          <ul class="space-y-2 text-sm text-[var(--foreground)]">
+            ${lesson.concepts.map(c => `
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2 h-2 rounded-full shrink-0" style="background: ${sub.colorVar}"></span>
+                <span>${escapeHtml(c)}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="diagram-box rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2">Visual Guide</div>
+          ${lesson.diagram}
+        </div>
+
+        <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">Worked Example</h3>
+            <button id="toggle-example-btn" class="btn-secondary rounded-lg px-3 py-1 text-xs font-medium">Show Step-by-Step</button>
+          </div>
+          <p class="text-sm text-[var(--foreground)]">${escapeHtml(lesson.example.prompt)}</p>
+          <ol id="example-steps" class="hidden list-decimal pl-5 space-y-1.5 text-sm text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+            ${lesson.example.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}
+          </ol>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--border)] p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">Quick Check</h3>
+          <p class="text-sm text-[var(--foreground)]">${escapeHtml(lesson.quickCheck.q)}</p>
+          <div id="qc-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${lesson.quickCheck.options.map((opt, idx) => `
+              <button data-qc-idx="${idx}" class="quiz-option rounded-xl px-3 py-2 text-xs font-medium text-left">${escapeHtml(opt)}</button>
+            `).join('')}
+          </div>
+          <div id="qc-feedback" class="hidden text-xs rounded-xl px-3.5 py-2.5 border border-[var(--card-border)] bg-[var(--content)]"></div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-[var(--card-border)]">
+          <div class="flex items-center justify-between">
+            <label for="lesson-note-area" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">My Study Notes</label>
+            <span id="note-saved-indicator" class="text-xs text-[var(--muted-foreground)]">Auto-saved locally</span>
+          </div>
+          <textarea id="lesson-note-area" rows="3" placeholder="Jot down your own examples, questions for your teacher, or memory tricks…" class="soft-input w-full rounded-xl p-3 text-sm resize-y">${escapeHtml(savedNote)}</textarea>
+        </div>
+      `;
+
+      // Worked example toggle
+      const toggleBtn = document.getElementById('toggle-example-btn');
+      const stepsEl = document.getElementById('example-steps');
+      toggleBtn.addEventListener('click', () => {
+        const isHidden = stepsEl.classList.toggle('hidden');
+        toggleBtn.textContent = isHidden ? 'Show Step-by-Step' : 'Hide Steps';
+      });
+
+      // Quick Check
+      article.querySelectorAll('[data-qc-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.qcIdx);
+          const feedback = document.getElementById('qc-feedback');
+          article.querySelectorAll('[data-qc-idx]').forEach((b, i) => {
+            b.disabled = true;
+            if (i === lesson.quickCheck.correct) b.classList.add('selected-correct');
+            else if (i === idx) b.classList.add('selected-wrong');
+          });
+          feedback.classList.remove('hidden');
+          if (idx === lesson.quickCheck.correct) {
+            feedback.innerHTML = `<strong class="text-[var(--success)]">Nice work!</strong> ${escapeHtml(lesson.quickCheck.note)}`;
+          } else {
+            feedback.innerHTML = `<strong class="text-[var(--error)]">Close!</strong> ${escapeHtml(lesson.quickCheck.note)}`;
+          }
+        });
+      });
+
+      // Auto-save personal notes
+      const noteArea = document.getElementById('lesson-note-area');
+      const savedInd = document.getElementById('note-saved-indicator');
+      noteArea.addEventListener('input', () => {
+        state.lessonNotes[lesson.id] = noteArea.value;
+        saveState();
+        savedInd.textContent = 'Saved ✓';
+        setTimeout(() => { savedInd.textContent = 'Auto-saved locally'; }, 1400);
+      });
+    }
+
+    // =========================================================================
+    // FLASHCARDS VIEW
+    // =========================================================================
+    function renderFlashcardFilters() {
+      const container = document.getElementById('fc-subject-filters');
+      const items = [
+        { id: 'all', label: 'All Decks' },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.name }))
+      ];
+      container.innerHTML = items.map(item => `
+        <button data-fc-sub="${item.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${fcSubjectFilter === item.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+          ${item.label}
+        </button>
+      `).join('');
+      container.querySelectorAll('[data-fc-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fcSubjectFilter = btn.dataset.fcSub;
+          buildFlashcardDeck();
+          renderFlashcard();
+        });
+      });
+    }
+
+    function buildFlashcardDeck() {
+      renderFlashcardFilters();
+      fcDeck = FLASHCARDS.filter(c => {
+        if (fcSubjectFilter !== 'all' && c.subject !== fcSubjectFilter) return false;
+        if (!matchesGrade(c.grade)) return false;
+        if (fcReviewOnly && !state.fcReview.includes(c.id)) return false;
+        return true;
+      });
+      fcIndex = 0;
+      fcFlipped = false;
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById('fc-stage');
+      const controls = document.getElementById('fc-controls');
+      const empty = document.getElementById('fc-empty-state');
+      const cardEl = document.getElementById('fc-card');
+
+      const scopedAll = FLASHCARDS.filter(c => (fcSubjectFilter === 'all' || c.subject === fcSubjectFilter) && matchesGrade(c.grade));
+      const masteredCount = scopedAll.filter(c => state.fcMastered.includes(c.id)).length;
+      document.getElementById('fc-mastery-readout').textContent = `${masteredCount} of ${scopedAll.length} mastered`;
+      const pct = scopedAll.length ? Math.round((masteredCount / scopedAll.length) * 100) : 0;
+      document.getElementById('fc-progress-bar').style.width = `${pct}%`;
+
+      if (!fcDeck.length) {
+        stage.classList.add('hidden');
+        controls.classList.add('hidden');
+        empty.classList.remove('hidden');
+        document.getElementById('fc-counter').textContent = '0 cards';
+        return;
+      }
+
+      stage.classList.remove('hidden');
+      controls.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = fcDeck.length - 1;
+      const card = fcDeck[fcIndex];
+      const sub = SUBJECTS[card.subject];
+
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      const frontBadge = document.getElementById('fc-front-badge');
+      frontBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${sub.tintClass}`;
+      frontBadge.textContent = sub.name;
+
+      const status = document.getElementById('fc-front-status');
+      if (state.fcMastered.includes(card.id)) {
+        status.innerHTML = `<span class="text-[var(--success)] font-semibold">Mastered ✓</span>`;
+      } else if (state.fcReview.includes(card.id)) {
+        status.innerHTML = `<span class="text-[var(--warning)] font-semibold">Needs Review</span>`;
+      } else {
+        status.textContent = `Grade ${card.grade}`;
+      }
+
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').textContent = card.back;
+      document.getElementById('fc-back-example').textContent = card.example;
+      document.getElementById('fc-back-grade').textContent = `${sub.short} · Grade ${card.grade}`;
+      cardEl.classList.toggle('is-flipped', fcFlipped);
+    }
+
+    function flipFlashcard() {
+      if (!fcDeck.length) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('is-flipped', fcFlipped);
+    }
+
+    function markFlashcard(status) {
+      if (!fcDeck.length) return;
+      const card = fcDeck[fcIndex];
+      const wasMastered = state.fcMastered.includes(card.id);
+      if (status === 'mastered') {
+        state.fcReview = state.fcReview.filter(id => id !== card.id);
+        if (!wasMastered) {
+          state.fcMastered.push(card.id);
+          addXP(5, 'Card mastered');
+        } else {
+          saveState();
+          updateHeaderAndStats();
+        }
+      } else {
+        state.fcMastered = state.fcMastered.filter(id => id !== card.id);
+        if (!state.fcReview.includes(card.id)) state.fcReview.push(card.id);
+        saveState();
+        updateHeaderAndStats();
+        showToast('Added to review queue');
+      }
+      fcFlipped = false;
+      if (fcReviewOnly && status === 'mastered') {
+        fcDeck.splice(fcIndex, 1);
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+      }
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // QUIZ VIEW
+    // =========================================================================
+    function renderQuizSubjectPicker() {
+      const container = document.getElementById('quiz-subject-picker');
+      const items = [
+        { id: 'all', label: 'Mixed' },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.short }))
+      ];
+      container.innerHTML = items.map(item => `
+        <button data-qsub="${item.id}" class="px-3 py-2 rounded-xl text-xs font-medium border transition-colors ${quizSubject === item.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">
+          ${item.label}
+        </button>
+      `).join('');
+      container.querySelectorAll('[data-qsub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          quizSubject = btn.dataset.qsub;
+          renderQuizSubjectPicker();
+          renderQuizSetupCounts();
+        });
+      });
+    }
+
+    function getFilteredQuizPool() {
+      const g = document.getElementById('quiz-grade-select').value;
+      return QUIZ_BANK.filter(q => {
+        if (quizSubject !== 'all' && q.subject !== quizSubject) return false;
+        if (g !== 'all' && String(q.grade) !== g) return false;
+        return true;
+      });
+    }
+
+    function renderQuizSetupCounts() {
+      renderQuizSubjectPicker();
+      const pool = getFilteredQuizPool();
+      document.getElementById('quiz-available-count').textContent = `${pool.length} matching question${pool.length === 1 ? '' : 's'} available`;
+      document.getElementById('quiz-start-btn').disabled = pool.length === 0;
+    }
+
+    function startQuiz(customPool) {
+      const length = Number(document.getElementById('quiz-length-select').value);
+      const pool = customPool ? shuffleArray(customPool) : shuffleArray(getFilteredQuizPool()).slice(0, length);
+      if (!pool.length) return;
+
+      quizQuestions = pool;
+      quizIndex = 0;
+      quizAnswers = [];
+      quizLocked = false;
+
+      document.getElementById('quiz-setup-pane').classList.add('hidden');
+      document.getElementById('quiz-summary-pane').classList.add('hidden');
+      document.getElementById('quiz-active-pane').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizQuestions[quizIndex];
+      const sub = SUBJECTS[q.subject];
+      quizLocked = false;
+
+      const correctSoFar = quizAnswers.filter(a => a.isCorrect).length;
+      document.getElementById('quiz-q-counter').textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+      document.getElementById('quiz-score-live').textContent = `${correctSoFar} correct`;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizIndex / quizQuestions.length) * 100)}%`;
+
+      const badge = document.getElementById('quiz-q-badge');
+      badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${sub.tintClass}`;
+      badge.textContent = sub.name;
+      document.getElementById('quiz-q-grade').textContent = `Grade ${q.grade}`;
+      document.getElementById('quiz-q-text').textContent = q.q;
+
+      const optWrap = document.getElementById('quiz-options');
+      const letters = ['A', 'B', 'C', 'D'];
+      optWrap.innerHTML = q.options.map((opt, idx) => `
+        <button data-qopt="${idx}" class="quiz-option w-full rounded-xl px-4 py-3 text-sm text-left flex items-center gap-3">
+          <span class="w-6 h-6 rounded-md flex items-center justify-center text-xs font-semibold bg-[var(--card)] border border-[var(--border)] shrink-0">${letters[idx]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `).join('');
+
+      document.getElementById('quiz-explanation').classList.add('hidden');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.classList.add('hidden');
+      nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? 'See Results →' : 'Next Question →';
+
+      optWrap.querySelectorAll('[data-qopt]').forEach(btn => {
+        btn.addEventListener('click', () => handleQuizAnswer(Number(btn.dataset.qopt)));
+      });
+    }
+
+    function handleQuizAnswer(choiceIdx) {
+      if (quizLocked) return;
+      quizLocked = true;
+      const q = quizQuestions[quizIndex];
+      const isCorrect = choiceIdx === q.correct;
+      quizAnswers.push({ q, choiceIdx, isCorrect });
+
+      document.querySelectorAll('[data-qopt]').forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correct) btn.classList.add(isCorrect ? 'selected-correct' : 'reveal-correct');
+        else if (i === choiceIdx && !isCorrect) btn.classList.add('selected-wrong');
+      });
+
+      const expBox = document.getElementById('quiz-explanation');
+      const expTitle = document.getElementById('quiz-explanation-title');
+      expBox.classList.remove('hidden');
+      if (isCorrect) {
+        expTitle.className = 'font-semibold text-[var(--success)]';
+        expTitle.textContent = 'Correct!';
+      } else {
+        expTitle.className = 'font-semibold text-[var(--error)]';
+        expTitle.textContent = `Not quite — the correct answer is "${q.options[q.correct]}"`;
+      }
+      document.getElementById('quiz-explanation-body').textContent = q.exp;
+      document.getElementById('quiz-score-live').textContent = `${quizAnswers.filter(a => a.isCorrect).length} correct`;
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    function showQuizSummary() {
+      const correctCount = quizAnswers.filter(a => a.isCorrect).length;
+      const total = quizAnswers.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const earned = correctCount * 10 + (pct === 100 ? 15 : 0);
+
+      state.quizAttempts += 1;
+      state.quizCorrectTotal += correctCount;
+      state.quizAnsweredTotal += total;
+      addXP(earned, 'Quiz complete');
+
+      document.getElementById('quiz-active-pane').classList.add('hidden');
+      document.getElementById('quiz-summary-pane').classList.remove('hidden');
+
+      let heading = 'Nice effort! Keep practicing.';
+      let badgeText = 'Good Progress';
+      let badgeClass = 'tint-warning';
+      if (pct >= 90) {
+        heading = 'Outstanding mastery!';
+        badgeText = 'Top Score';
+        badgeClass = 'tint-success';
+      } else if (pct >= 70) {
+        heading = 'Solid work — you are getting it!';
+        badgeText = 'Well Done';
+        badgeClass = 'tint-success';
+      }
+      const sumBadge = document.getElementById('quiz-summary-badge');
+      sumBadge.className = `inline-flex px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}`;
+      sumBadge.textContent = badgeText;
+      document.getElementById('quiz-summary-heading').textContent = heading;
+      document.getElementById('quiz-summary-sub').textContent = pct === 100
+        ? 'Perfect score! Includes a +15 XP bonus.'
+        : 'Review any missed questions below to lock in the concepts.';
+      document.getElementById('quiz-sum-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('quiz-sum-acc').textContent = `${pct}%`;
+      document.getElementById('quiz-sum-xp').textContent = `+${earned}`;
+
+      const missed = quizAnswers.filter(a => !a.isCorrect).map(a => a.q);
+      const retryBtn = document.getElementById('quiz-retry-missed-btn');
+      retryBtn.classList.toggle('hidden', missed.length === 0);
+      retryBtn.onclick = () => startQuiz(missed);
+
+      const review = document.getElementById('quiz-review-list');
+      review.innerHTML = quizAnswers.map((item, idx) => `
+        <div class="surface-card rounded-xl p-4 space-y-1.5 text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-medium text-[var(--foreground)]">${idx + 1}. ${escapeHtml(item.q.q)}</div>
+            <span class="text-xs font-semibold shrink-0 px-2 py-0.5 rounded-full ${item.isCorrect ? 'tint-success' : 'tint-error'}">${item.isCorrect ? 'Correct' : 'Missed'}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">
+            Your answer: <span class="text-[var(--foreground)] font-medium">${escapeHtml(item.q.options[item.choiceIdx])}</span>
+            ${!item.isCorrect ? ` · Correct: <span class="text-[var(--success)] font-semibold">${escapeHtml(item.q.options[item.q.correct])}</span>` : ''}
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(item.q.exp)}</div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // FOCUS TIMER & HOMEWORK TASKS
+    // =========================================================================
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timer-display').textContent = formatClock(timerRemainingSec);
+      const ratio = timerDurationSec > 0 ? (1 - timerRemainingSec / timerDurationSec) : 0;
+      document.getElementById('timer-ring').style.strokeDashoffset = (ratio * RING_CIRC).toFixed(2);
+      document.getElementById('timer-sessions-count').textContent = `${state.sprintsToday} sprint${state.sprintsToday === 1 ? '' : 's'} today`;
+      document.getElementById('timer-toggle-btn').textContent = timerRunning ? 'Pause' : (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? 'Resume' : 'Start');
+    }
+
+    function playChime() {
+      if (!document.getElementById('timer-sound-toggle').checked) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.55);
+      } catch (e) {
+        // Ignore audio errors
+      }
+    }
+
+    function setTimerPreset(minutes) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerDurationSec = minutes * 60;
+      timerRemainingSec = timerDurationSec;
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        const active = Number(btn.dataset.timerPreset) === minutes;
+        btn.className = active
+          ? 'timer-preset-btn active flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]'
+          : 'timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]';
+      });
+      document.getElementById('timer-label').textContent = minutes === 5 ? 'Break timer ready' : 'Ready to focus';
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timer-label').textContent = 'Paused';
+        updateTimerUI();
+        return;
+      }
+      if (timerRemainingSec === 0) timerRemainingSec = timerDurationSec;
+      timerRunning = true;
+      document.getElementById('timer-label').textContent = timerDurationSec === 300 ? 'Take a breather…' : 'Stay focused!';
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timerRemainingSec -= 1;
+        if (timerRemainingSec <= 0) {
+          timerRemainingSec = 0;
+          clearInterval(timerInterval);
+          timerRunning = false;
+          document.getElementById('timer-label').textContent = 'Session complete!';
+          playChime();
+          if (timerDurationSec >= 900) {
+            state.sprintsToday += 1;
+            addXP(15, 'Focus sprint done');
+          } else {
+            showToast('Break finished — ready to study!');
+          }
+        }
+        updateTimerUI();
+      }, 1000);
+    }
+
+    function renderTasks() {
+      const doneTotal = state.tasks.filter(t => t.done).length;
+      document.getElementById('tasks-progress-label').textContent = `${doneTotal} of ${state.tasks.length} done`;
+
+      const filtered = state.tasks.filter(t => {
+        if (taskFilter === 'active') return !t.done;
+        if (taskFilter === 'done') return t.done;
+        return true;
+      });
+
+      const list = document.getElementById('task-list');
+      if (!filtered.length) {
+        list.innerHTML = `<li class="py-8 text-center text-xs text-[var(--muted-foreground)]">No tasks here yet. Add one above to organize your study session!</li>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(t => {
+        const sub = SUBJECTS[t.subject] || SUBJECTS.math;
+        return `
+          <li class="py-2.5 flex items-center justify-between gap-3">
+            <label class="flex items-center gap-3 min-w-0 cursor-pointer flex-1">
+              <input data-task-toggle="${t.id}" type="checkbox" ${t.done ? 'checked' : ''} class="w-4 h-4 accent-[var(--primary)] shrink-0 cursor-pointer" />
+              <span class="text-sm truncate ${t.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(t.title)}</span>
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs px-2 py-0.5 rounded-full font-medium ${sub.tintClass}">${sub.short}</span>
+              <button data-task-del="${t.id}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] p-1 rounded" aria-label="Delete task">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+          </li>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-task-toggle]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const task = state.tasks.find(t => t.id === cb.dataset.taskToggle);
+          if (!task) return;
+          task.done = cb.checked;
+          if (task.done) addXP(10, 'Task completed');
+          else saveState();
+          renderTasks();
+        });
+      });
+
+      list.querySelectorAll('[data-task-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.tasks = state.tasks.filter(t => t.id !== btn.dataset.taskDel);
+          saveState();
+          renderTasks();
+        });
+      });
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS & INIT
+    // =========================================================================
+    function init() {
+      // Global grade dropdown
+      const gradeSelect = document.getElementById('global-grade-select');
+      gradeSelect.value = state.gradeFilter;
+      gradeSelect.addEventListener('change', () => {
+        state.gradeFilter = gradeSelect.value;
+        document.getElementById('quiz-grade-select').value = state.gradeFilter;
+        saveState();
+        switchView(currentView);
+      });
+
+      // Nav buttons
+      document.getElementById('brand-home-btn').addEventListener('click', () => switchView('home'));
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+      document.querySelectorAll('[data-jump]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.jump));
+      });
+
+      // Home
+      document.getElementById('home-search-input').addEventListener('input', e => renderHomeSearch(e.target.value));
+      document.getElementById('home-start-quiz-btn').addEventListener('click', () => switchView('quiz'));
+      document.getElementById('view-all-lessons-btn').addEventListener('click', () => {
+        lessonSubjectFilter = 'all';
+        currentLessonId = null;
+        switchView('lessons');
+      });
+
+      // Lessons
+      document.getElementById('lesson-search-input').addEventListener('input', renderLessonsGrid);
+      document.getElementById('lesson-back-btn').addEventListener('click', showLessonList);
+      document.getElementById('lesson-practice-flashcards-btn').addEventListener('click', () => {
+        const l = LESSONS.find(item => item.id === currentLessonId);
+        fcSubjectFilter = l ? l.subject : 'all';
+        switchView('flashcards');
+      });
+      document.getElementById('lesson-complete-btn').addEventListener('click', () => {
+        if (!currentLessonId) return;
+        const already = state.completedLessons.includes(currentLessonId);
+        if (already) {
+          state.completedLessons = state.completedLessons.filter(id => id !== currentLessonId);
+          saveState();
+          updateHeaderAndStats();
+          renderLessonDetail(currentLessonId);
+        } else {
+          state.completedLessons.push(currentLessonId);
+          addXP(20, 'Lesson completed');
+          renderLessonDetail(currentLessonId);
+        }
+      });
+
+      // Flashcards
+      document.getElementById('fc-card').addEventListener('click', flipFlashcard);
+      document.getElementById('fc-flip-btn').addEventListener('click', flipFlashcard);
+      document.getElementById('fc-prev-btn').addEventListener('click', () => {
+        fcFlipped = false;
+        fcIndex -= 1;
+        renderFlashcard();
+      });
+      document.getElementById('fc-next-btn').addEventListener('click', () => {
+        fcFlipped = false;
+        fcIndex += 1;
+        renderFlashcard();
+      });
+      document.getElementById('fc-needs-review-btn').addEventListener('click', () => markFlashcard('review'));
+      document.getElementById('fc-got-it-btn').addEventListener('click', () => markFlashcard('mastered'));
+      document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+        fcDeck = shuffleArray(fcDeck);
+        fcIndex = 0;
+        fcFlipped = false;
+        renderFlashcard();
+        showToast('Deck shuffled');
+      });
+      document.getElementById('fc-reset-btn').addEventListener('click', () => {
+        state.fcMastered = [];
+        state.fcReview = [];
+        saveState();
+        updateHeaderAndStats();
+        buildFlashcardDeck();
+        renderFlashcard();
+        showToast('Flashcard progress reset');
+      });
+      document.getElementById('fc-review-only-toggle').addEventListener('change', e => {
+        fcReviewOnly = e.target.checked;
+        buildFlashcardDeck();
+        renderFlashcard();
+      });
+      document.getElementById('fc-show-all-btn').addEventListener('click', () => {
+        fcReviewOnly = false;
+        document.getElementById('fc-review-only-toggle').checked = false;
+        buildFlashcardDeck();
+        renderFlashcard();
+      });
+
+      // Keyboard shortcuts for flashcards
+      document.addEventListener('keydown', e => {
+        if (currentView !== 'flashcards') return;
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === 'ArrowRight') {
+          fcFlipped = false;
+          fcIndex += 1;
+          renderFlashcard();
+        } else if (e.key === 'ArrowLeft') {
+          fcFlipped = false;
+          fcIndex -= 1;
+          renderFlashcard();
+        } else if (e.key === '1') {
+          markFlashcard('review');
+        } else if (e.key === '2') {
+          markFlashcard('mastered');
+        }
+      });
+
+      // Quiz
+      document.getElementById('quiz-grade-select').value = state.gradeFilter;
+      document.getElementById('quiz-grade-select').addEventListener('change', renderQuizSetupCounts);
+      document.getElementById('quiz-start-btn').addEventListener('click', () => startQuiz());
+      document.getElementById('quiz-quit-btn').addEventListener('click', () => {
+        document.getElementById('quiz-active-pane').classList.add('hidden');
+        document.getElementById('quiz-setup-pane').classList.remove('hidden');
+      });
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        if (quizIndex < quizQuestions.length - 1) {
+          quizIndex += 1;
+          renderQuizQuestion();
+        } else {
+          showQuizSummary();
+        }
+      });
+      document.getElementById('quiz-new-btn').addEventListener('click', () => {
+        document.getElementById('quiz-summary-pane').classList.add('hidden');
+        document.getElementById('quiz-setup-pane').classList.remove('hidden');
+        renderQuizSetupCounts();
+      });
+
+      // Timer
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTimerPreset(Number(btn.dataset.timerPreset)));
+      });
+      document.getElementById('timer-toggle-btn').addEventListener('click', toggleTimer);
+      document.getElementById('timer-reset-btn').addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        timerRemainingSec = timerDurationSec;
+        document.getElementById('timer-label').textContent = 'Ready to focus';
+        updateTimerUI();
+      });
+
+      // Tasks
+      document.getElementById('task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('task-title-input');
+        const title = input.value.trim();
+        if (!title) return;
+        const subject = document.getElementById('task-subject-select').value;
+        state.tasks.unshift({ id: `t-${Date.now()}`, title, subject, done: false });
+        input.value = '';
+        saveState();
+        renderTasks();
+      });
+      document.querySelectorAll('.task-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          taskFilter = btn.dataset.taskFilter;
+          document.querySelectorAll('.task-filter-btn').forEach(b => {
+            const active = b.dataset.taskFilter === taskFilter;
+            b.className = active
+              ? 'task-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold tint-primary'
+              : 'task-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--content)]';
+          });
+          renderTasks();
+        });
+      });
+
+      renderHome();
+      renderQuizSetupCounts();
+    }
+
+
+    function syncThemeIcons() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', dark);
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', !dark);
+    }
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    if (themeToggleBtn) {
+      syncThemeIcons();
+      themeToggleBtn.addEventListener('click', () => {
+        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('studyspark_theme', next); } catch (e) {}
+        syncThemeIcons();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
