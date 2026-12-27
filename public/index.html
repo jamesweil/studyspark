@@ -9,7 +9,8 @@
   <meta property="og:title" content="StudySpark — Middle School Study Hub (Grades 6–8)" />
   <meta property="og:description" content="Interactive middle school study hub with illustrated lessons, flashcards, practice quizzes, focus timer, and homework planner." />
   <meta property="og:type" content="website" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
+  <script src="./i18n.js?v=2"></script>
   <script>
     (function() {
       try {
@@ -35,23 +36,29 @@
         </span>
         <span class="flex flex-col leading-tight">
           <span class="font-bold text-sm tracking-tight text-[var(--foreground)]">StudySpark</span>
-          <span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">Grades 6–8 Study Hub</span>
+          <span data-i18n="brandSub" class="text-xs text-[var(--muted-foreground)] hidden sm:inline">Grades 6–8 Study Hub</span>
         </span>
       </button>
 
       <!-- Desktop Nav -->
       <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1">
-        <button data-nav="home" class="nav-pill active px-3 py-1.5 rounded-lg text-sm">Home</button>
-        <button data-nav="lessons" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Lessons</button>
-        <button data-nav="flashcards" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Flashcards</button>
-        <button data-nav="quiz" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Quiz</button>
-        <button data-nav="planner" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Timer &amp; Tasks</button>
+        <button data-nav="home" data-i18n="navHome" class="nav-pill active px-3 py-1.5 rounded-lg text-sm">Home</button>
+        <button data-nav="lessons" data-i18n="navLessons" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Lessons</button>
+        <button data-nav="flashcards" data-i18n="navFlashcards" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Flashcards</button>
+        <button data-nav="quiz" data-i18n="navQuiz" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Quiz</button>
+        <button data-nav="planner" data-i18n="navPlanner" class="nav-pill px-3 py-1.5 rounded-lg text-sm">Timer &amp; Tasks</button>
       </nav>
 
-      <!-- Right compact status + grade switcher -->
-      <div class="flex items-center gap-2 shrink-0">
-        <label for="global-grade-select" class="sr-only">Filter by grade level</label>
-        <select id="global-grade-select" class="soft-input rounded-lg px-2.5 py-1 text-xs font-medium cursor-pointer">
+      <!-- Right compact status + language & grade switchers -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <label for="global-lang-select" class="sr-only" data-i18n="langAria">Select language</label>
+        <select id="global-lang-select" data-i18n-aria="langAria" aria-label="Select language" class="soft-input rounded-lg px-2 py-1 text-xs font-medium cursor-pointer" title="Language">
+          <option value="en">EN</option>
+          <option value="zh">中文</option>
+          <option value="es">ES</option>
+        </select>
+        <label for="global-grade-select" class="sr-only" data-i18n="gradeAria">Filter by grade level</label>
+        <select id="global-grade-select" data-i18n-aria="gradeAria" class="soft-input rounded-lg px-2 py-1 text-xs font-medium cursor-pointer">
           <option value="all">All Grades</option>
           <option value="6">Grade 6</option>
           <option value="7">Grade 7</option>
@@ -63,7 +70,7 @@
           </svg>
           <span id="header-xp">0 XP</span>
         </div>
-        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" data-i18n-aria="themeAria" aria-label="Toggle dark mode" title="Toggle light/dark theme">
           <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
           <svg id="theme-icon-sun" class="hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         </button>
@@ -72,11 +79,11 @@
 
     <!-- Mobile Scrollable Nav Strip -->
     <nav aria-label="Mobile navigation" class="md:hidden border-t border-[var(--card-border)] px-3 py-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar">
-      <button data-nav="home" class="nav-pill active px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Home</button>
-      <button data-nav="lessons" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Lessons</button>
-      <button data-nav="flashcards" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Flashcards</button>
-      <button data-nav="quiz" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Quiz</button>
-      <button data-nav="planner" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Timer &amp; Tasks</button>
+      <button data-nav="home" data-i18n="navHome" class="nav-pill active px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Home</button>
+      <button data-nav="lessons" data-i18n="navLessons" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Lessons</button>
+      <button data-nav="flashcards" data-i18n="navFlashcards" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Flashcards</button>
+      <button data-nav="quiz" data-i18n="navQuiz" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Quiz</button>
+      <button data-nav="planner" data-i18n="navPlanner" class="nav-pill px-3 py-1 rounded-lg text-xs whitespace-nowrap shrink-0">Timer &amp; Tasks</button>
     </nav>
   </header>
 
@@ -89,10 +96,10 @@
       <div class="surface-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
           <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">
-            Your calm, clear workspace for middle school study.
+            <span data-i18n="heroTitle">Your calm, clear workspace for middle school study.</span>
           </h1>
           <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-            Review core topics in Math, Science, English, and Social Studies with visual guides, flip flashcards, practice quizzes, and a built-in focus timer.
+            <span data-i18n="heroSub">Review core topics in Math, Science, English, and Social Studies with visual guides, flip flashcards, practice quizzes, and a built-in focus timer.</span>
           </p>
           <!-- Search jump bar -->
           <div class="pt-1 flex flex-col sm:flex-row gap-2.5">
@@ -101,10 +108,10 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input id="home-search-input" type="search" placeholder="Search lessons, like Pythagorean, cells, or thesis…" class="soft-input w-full rounded-xl pl-9 pr-3 py-2 text-sm" />
+              <input id="home-search-input" type="search" data-i18n-placeholder="heroSearchPlaceholder" placeholder="Search lessons, like Pythagorean, cells, or thesis…" class="soft-input w-full rounded-xl pl-9 pr-3 py-2 text-sm" />
             </div>
             <button id="home-start-quiz-btn" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold shrink-0">
-              Take a Quick Quiz
+              <span data-i18n="takeQuickQuiz">Take a Quick Quiz</span>
             </button>
           </div>
           <div id="home-search-results" class="hidden pt-1 space-y-1.5 max-w-md"></div>
@@ -113,15 +120,15 @@
         <!-- Compact progress readout -->
         <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 lg:w-56 shrink-0 pt-2 lg:pt-0 lg:border-l lg:border-[var(--card-border)] lg:pl-6">
           <div>
-            <div class="text-xs text-[var(--muted-foreground)]">Lessons Done</div>
+            <div data-i18n="statLessonsDone" class="text-xs text-[var(--muted-foreground)]">Lessons Done</div>
             <div id="stat-lessons" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 16</div>
           </div>
           <div>
-            <div class="text-xs text-[var(--muted-foreground)]">Cards Mastered</div>
+            <div data-i18n="statCardsMastered" class="text-xs text-[var(--muted-foreground)]">Cards Mastered</div>
             <div id="stat-cards" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 24</div>
           </div>
           <div>
-            <div class="text-xs text-[var(--muted-foreground)]">Quiz Accuracy</div>
+            <div data-i18n="statQuizAccuracy" class="text-xs text-[var(--muted-foreground)]">Quiz Accuracy</div>
             <div id="stat-accuracy" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">—</div>
           </div>
         </div>
@@ -130,7 +137,7 @@
       <!-- Subject Cards -->
       <div class="space-y-3">
         <div class="flex items-center justify-between gap-3">
-          <h2 class="text-lg font-semibold text-[var(--foreground)]">Explore Subjects</h2>
+          <h2 class="text-lg font-semibold text-[var(--foreground)]" data-i18n="exploreSubjects">Explore Subjects</h2>
           <span id="home-grade-label" class="text-xs text-[var(--muted-foreground)]">Showing all grades (6–8)</span>
         </div>
         <div id="subject-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
@@ -140,8 +147,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="surface-card rounded-2xl p-5 lg:col-span-2 space-y-4">
           <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base font-semibold text-[var(--foreground)]">Pick Up a Lesson</h2>
-            <button id="view-all-lessons-btn" class="text-xs font-medium text-[var(--link)] hover:underline">View all →</button>
+            <h2 class="text-base font-semibold text-[var(--foreground)]" data-i18n="pickUpLesson">Pick Up a Lesson</h2>
+            <button id="view-all-lessons-btn" class="text-xs font-medium text-[var(--link)] hover:underline" data-i18n="viewAll">View all →</button>
           </div>
           <div id="home-featured-lessons" class="divide-y divide-[var(--card-border)]"></div>
         </div>
@@ -152,21 +159,21 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
               </svg>
-              Study Tip of the Day
+              <span data-i18n="studyTipTitle">Study Tip of the Day</span>
             </div>
             <p id="daily-study-tip" class="text-sm text-[var(--foreground)] leading-relaxed"></p>
           </div>
           <div class="space-y-2.5 pt-3 border-t border-[var(--card-border)]">
             <div class="flex items-center justify-between text-xs">
-              <span class="text-[var(--muted-foreground)]">Daily Goal: 100 XP</span>
+              <span data-i18n="dailyGoal" class="text-[var(--muted-foreground)]">Daily Goal: 100 XP</span>
               <span id="daily-goal-text" class="font-semibold tabular-nums text-[var(--foreground)]">0%</span>
             </div>
             <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
               <div id="daily-goal-bar" class="h-full rounded-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
             </div>
             <div class="flex gap-2 pt-1">
-              <button data-jump="flashcards" class="btn-secondary flex-1 rounded-lg px-3 py-1.5 text-xs font-medium">Flashcards</button>
-              <button data-jump="planner" class="btn-secondary flex-1 rounded-lg px-3 py-1.5 text-xs font-medium">Focus Timer</button>
+              <button data-jump="flashcards" data-i18n="navFlashcards" class="btn-secondary flex-1 rounded-lg px-3 py-1.5 text-xs font-medium">Flashcards</button>
+              <button data-jump="planner" data-i18n="focusTimerBtn" class="btn-secondary flex-1 rounded-lg px-3 py-1.5 text-xs font-medium">Focus Timer</button>
             </div>
           </div>
         </div>
@@ -179,14 +186,14 @@
       <div id="lessons-list-pane" class="space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Study Lessons</h2>
-            <p class="text-sm text-[var(--muted-foreground)]">Illustrated guides with worked examples, quick checks, and personal notes.</p>
+            <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]" data-i18n="lessonsTitle">Study Lessons</h2>
+            <p class="text-sm text-[var(--muted-foreground)]" data-i18n="lessonsSub">Illustrated guides with worked examples, quick checks, and personal notes.</p>
           </div>
           <div class="relative w-full sm:w-64">
             <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--placeholder)] pointer-events-none" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input id="lesson-search-input" type="search" placeholder="Filter lessons…" class="soft-input w-full rounded-xl pl-9 pr-3 py-1.5 text-sm" />
+            <input id="lesson-search-input" type="search" data-i18n-placeholder="lessonSearchPlaceholder" placeholder="Filter lessons…" class="soft-input w-full rounded-xl pl-9 pr-3 py-1.5 text-sm" />
           </div>
         </div>
 
@@ -204,11 +211,11 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
-            All Lessons
+            <span data-i18n="allLessonsBack">All Lessons</span>
           </button>
           <div class="flex items-center gap-2">
             <button id="lesson-practice-flashcards-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">
-              Practice Subject Cards
+              <span data-i18n="practiceSubjectCards">Practice Subject Cards</span>
             </button>
             <button id="lesson-complete-btn" class="btn-primary rounded-lg px-3.5 py-1.5 text-xs font-semibold">
               Mark Complete (+20 XP)
@@ -224,16 +231,16 @@
     <section id="view-flashcards" class="hidden view-enter space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Flashcards</h2>
-          <p class="text-sm text-[var(--muted-foreground)]">Click a card or press Space to flip. Mark cards you know to build your mastery score.</p>
+          <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]" data-i18n="flashcardsTitle">Flashcards</h2>
+          <p class="text-sm text-[var(--muted-foreground)]" data-i18n="flashcardsSub">Click a card or press Space to flip. Mark cards you know to build your mastery score.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <label class="inline-flex items-center gap-2 text-xs text-[var(--muted-foreground)] cursor-pointer select-none px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)]">
             <input id="fc-review-only-toggle" type="checkbox" class="accent-[var(--primary)]" />
-            Needs Review Only
+            <span data-i18n="needsReviewOnly">Needs Review Only</span>
           </label>
-          <button id="fc-shuffle-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">Shuffle</button>
-          <button id="fc-reset-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium">Reset Progress</button>
+          <button id="fc-shuffle-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium" data-i18n="shuffle">Shuffle</button>
+          <button id="fc-reset-btn" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium" data-i18n="resetProgress">Reset Progress</button>
         </div>
       </div>
 
@@ -259,45 +266,45 @@
                 <span id="fc-front-status" class="text-xs text-[var(--muted-foreground)]"></span>
               </div>
               <div class="my-auto py-6 text-center space-y-2">
-                <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]">Term / Question</div>
+                <div class="text-xs uppercase tracking-wider text-[var(--muted-foreground)]" data-i18n="termQuestion">Term / Question</div>
                 <div id="fc-front-text" class="text-xl sm:text-2xl font-bold text-[var(--foreground)] leading-snug"></div>
               </div>
-              <div class="text-center text-xs text-[var(--muted-foreground)]">Click card or press Space to reveal answer</div>
+              <div class="text-center text-xs text-[var(--muted-foreground)]" data-i18n="tapToFlip">Click card or press Space to reveal answer</div>
             </div>
 
             <div class="flip-face flip-back">
               <div class="flex items-center justify-between gap-2">
-                <span id="fc-back-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full tint-success">Answer</span>
+                <span id="fc-back-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full tint-success" data-i18n="answerBadge">Answer</span>
                 <span id="fc-back-grade" class="text-xs text-[var(--muted-foreground)]"></span>
               </div>
               <div class="my-auto py-4 text-center space-y-3">
                 <div id="fc-back-text" class="text-base sm:text-lg font-medium text-[var(--foreground)] leading-relaxed"></div>
                 <div id="fc-back-example" class="text-xs text-[var(--muted-foreground)] bg-[var(--content)] rounded-xl px-3.5 py-2 border border-[var(--card-border)] inline-block text-left max-w-full"></div>
               </div>
-              <div class="text-center text-xs text-[var(--muted-foreground)]">How well did you know this?</div>
+              <div class="text-center text-xs text-[var(--muted-foreground)]" data-i18n="howWell">How well did you know this?</div>
             </div>
           </div>
         </div>
 
         <div id="fc-empty-state" class="hidden surface-card rounded-2xl p-8 text-center space-y-3">
-          <div class="text-lg font-semibold text-[var(--foreground)]">All caught up!</div>
-          <p class="text-sm text-[var(--muted-foreground)]">You have no cards marked for review in this subject.</p>
-          <button id="fc-show-all-btn" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold">Show All Cards</button>
+          <div class="text-lg font-semibold text-[var(--foreground)]" data-i18n="allCaughtUp">All caught up!</div>
+          <p class="text-sm text-[var(--muted-foreground)]" data-i18n="noReviewCards">You have no cards marked for review in this subject.</p>
+          <button id="fc-show-all-btn" class="btn-primary rounded-lg px-4 py-2 text-xs font-semibold" data-i18n="showAllCards">Show All Cards</button>
         </div>
 
         <!-- Card Controls -->
         <div id="fc-controls" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1">
           <div class="flex items-center gap-2">
-            <button id="fc-prev-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-medium">← Prev</button>
-            <button id="fc-flip-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-4 py-2 text-xs font-semibold">Flip Card</button>
-            <button id="fc-next-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-medium">Next →</button>
+            <button id="fc-prev-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-medium" data-i18n="prevBtn">← Prev</button>
+            <button id="fc-flip-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-4 py-2 text-xs font-semibold" data-i18n="flipBtn">Flip Card</button>
+            <button id="fc-next-btn" class="btn-secondary flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-medium" data-i18n="nextBtn">Next →</button>
           </div>
           <div class="flex items-center gap-2">
             <button id="fc-needs-review-btn" class="flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-semibold tint-error border border-[var(--border)] hover:opacity-90">
-              Practice Again (1)
+              <span data-i18n="practiceAgainBtn">Practice Again (1)</span>
             </button>
             <button id="fc-got-it-btn" class="flex-1 sm:flex-none rounded-xl px-3.5 py-2 text-xs font-semibold tint-success border border-[var(--border)] hover:opacity-90">
-              Got It! (2)
+              <span data-i18n="gotItBtn">Got It! (2)</span>
             </button>
           </div>
         </div>
@@ -309,19 +316,19 @@
       <!-- Quiz Setup -->
       <div id="quiz-setup-pane" class="max-w-2xl mx-auto space-y-5">
         <div>
-          <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Practice Quiz</h2>
-          <p class="text-sm text-[var(--muted-foreground)]">Build a quick session with instant feedback and step-by-step explanations.</p>
+          <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]" data-i18n="quizTitle">Practice Quiz</h2>
+          <p class="text-sm text-[var(--muted-foreground)]" data-i18n="quizSub">Build a quick session with instant feedback and step-by-step explanations.</p>
         </div>
 
         <div class="surface-card rounded-2xl p-6 space-y-5">
           <div class="space-y-2">
-            <label class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Subject</label>
+            <label class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]" data-i18n="subjectLabel">Subject</label>
             <div id="quiz-subject-picker" class="grid grid-cols-2 sm:grid-cols-5 gap-2"></div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-2">
-              <label for="quiz-grade-select" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Grade Level</label>
+              <label for="quiz-grade-select" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]" data-i18n="gradeLevelLabel">Grade Level</label>
               <select id="quiz-grade-select" class="soft-input w-full rounded-xl px-3 py-2 text-sm">
                 <option value="all">All Grades (6–8)</option>
                 <option value="6">Grade 6</option>
@@ -330,7 +337,7 @@
               </select>
             </div>
             <div class="space-y-2">
-              <label for="quiz-length-select" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Quiz Length</label>
+              <label for="quiz-length-select" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]" data-i18n="quizLengthLabel">Quiz Length</label>
               <select id="quiz-length-select" class="soft-input w-full rounded-xl px-3 py-2 text-sm">
                 <option value="5">5 Questions (Quick)</option>
                 <option value="8" selected>8 Questions (Standard)</option>
@@ -341,7 +348,7 @@
 
           <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--card-border)]">
             <span id="quiz-available-count" class="text-xs text-[var(--muted-foreground)]">24 matching questions available</span>
-            <button id="quiz-start-btn" class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold">Start Quiz</button>
+            <button id="quiz-start-btn" class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold" data-i18n="startQuiz">Start Quiz</button>
           </div>
         </div>
       </div>
@@ -349,7 +356,7 @@
       <!-- Active Quiz -->
       <div id="quiz-active-pane" class="hidden max-w-2xl mx-auto space-y-4">
         <div class="flex items-center justify-between gap-3 text-xs">
-          <button id="quiz-quit-btn" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium">← End Quiz</button>
+          <button id="quiz-quit-btn" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium" data-i18n="endQuiz">← End Quiz</button>
           <div class="flex items-center gap-3 tabular-nums">
             <span id="quiz-q-counter" class="font-semibold text-[var(--foreground)]">Question 1 of 8</span>
             <span id="quiz-score-live" class="px-2 py-0.5 rounded-full tint-success font-semibold">0 correct</span>
@@ -390,22 +397,22 @@
 
           <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
             <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
-              <div class="text-xs text-[var(--muted-foreground)]">Score</div>
+              <div class="text-xs text-[var(--muted-foreground)]" data-i18n="scoreLabel">Score</div>
               <div id="quiz-sum-score" class="text-xl font-bold tabular-nums text-[var(--foreground)]">0/0</div>
             </div>
             <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
-              <div class="text-xs text-[var(--muted-foreground)]">Accuracy</div>
+              <div class="text-xs text-[var(--muted-foreground)]" data-i18n="accuracyLabel">Accuracy</div>
               <div id="quiz-sum-acc" class="text-xl font-bold tabular-nums text-[var(--foreground)]">0%</div>
             </div>
             <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]">
-              <div class="text-xs text-[var(--muted-foreground)]">XP Earned</div>
+              <div class="text-xs text-[var(--muted-foreground)]" data-i18n="xpEarnedLabel">XP Earned</div>
               <div id="quiz-sum-xp" class="text-xl font-bold tabular-nums text-[var(--primary)]">+0</div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-3">
-            <button id="quiz-retry-missed-btn" class="hidden btn-secondary rounded-xl px-4 py-2 text-sm font-medium">Retry Missed Questions</button>
-            <button id="quiz-new-btn" class="btn-primary rounded-xl px-5 py-2 text-sm font-semibold">New Quiz</button>
+            <button id="quiz-retry-missed-btn" class="hidden btn-secondary rounded-xl px-4 py-2 text-sm font-medium" data-i18n="retryMissed">Retry Missed Questions</button>
+            <button id="quiz-new-btn" class="btn-primary rounded-xl px-5 py-2 text-sm font-semibold" data-i18n="newQuiz">New Quiz</button>
           </div>
         </div>
 
@@ -416,17 +423,17 @@
     <!-- ==================== VIEW: PLANNER & TIMER ==================== -->
     <section id="view-planner" class="hidden view-enter space-y-5">
       <div>
-        <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">Focus Timer &amp; Study Tasks</h2>
-        <p class="text-sm text-[var(--muted-foreground)]">Stay on track with timed study sprints and a simple homework checklist saved in your browser.</p>
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--foreground)]" data-i18n="plannerTitle">Focus Timer &amp; Study Tasks</h2>
+        <p class="text-sm text-[var(--muted-foreground)]" data-i18n="plannerSub">Stay on track with timed study sprints and a simple homework checklist saved in your browser.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
         <!-- Timer Card -->
         <div class="surface-card rounded-2xl p-6 lg:col-span-2 flex flex-col items-center justify-between gap-5">
           <div class="flex items-center gap-1.5 bg-[var(--content)] p-1 rounded-xl border border-[var(--card-border)] w-full justify-center">
-            <button data-timer-preset="15" class="timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]">15m Sprint</button>
-            <button data-timer-preset="25" class="timer-preset-btn active flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]">25m Focus</button>
-            <button data-timer-preset="5" class="timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]">5m Break</button>
+            <button data-timer-preset="15" class="timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]" data-i18n="preset15">15m Sprint</button>
+            <button data-timer-preset="25" class="timer-preset-btn active flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]" data-i18n="preset25">25m Focus</button>
+            <button data-timer-preset="5" class="timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]" data-i18n="preset5">5m Break</button>
           </div>
 
           <div class="relative w-52 h-52 flex items-center justify-center">
@@ -442,13 +449,13 @@
 
           <div class="flex items-center gap-2.5 w-full">
             <button id="timer-toggle-btn" class="btn-primary flex-1 rounded-xl px-4 py-2.5 text-sm font-semibold">Start</button>
-            <button id="timer-reset-btn" class="btn-secondary rounded-xl px-4 py-2.5 text-sm font-medium">Reset</button>
+            <button id="timer-reset-btn" class="btn-secondary rounded-xl px-4 py-2.5 text-sm font-medium" data-i18n="btnReset">Reset</button>
           </div>
 
           <div class="w-full pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
             <label class="inline-flex items-center gap-2 cursor-pointer">
               <input id="timer-sound-toggle" type="checkbox" checked class="accent-[var(--primary)]" />
-              Chime when done
+              <span data-i18n="chimeWhenDone">Chime when done</span>
             </label>
             <span id="timer-sessions-count" class="tabular-nums">0 sprints today</span>
           </div>
@@ -457,25 +464,25 @@
         <!-- Homework & Study Tasks Card -->
         <div class="surface-card rounded-2xl p-6 lg:col-span-3 flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-semibold text-[var(--foreground)]">Homework &amp; Study Checklist</h3>
+            <h3 class="text-base font-semibold text-[var(--foreground)]" data-i18n="checklistTitle">Homework &amp; Study Checklist</h3>
             <span id="tasks-progress-label" class="text-xs text-[var(--muted-foreground)] tabular-nums">0 of 0 done</span>
           </div>
 
           <form id="task-form" class="flex flex-col sm:flex-row gap-2">
-            <input id="task-title-input" type="text" placeholder="Add an assignment, e.g. Read Ch. 4 notes…" class="soft-input flex-1 rounded-xl px-3 py-2 text-sm" required />
+            <input id="task-title-input" type="text" data-i18n-placeholder="taskPlaceholder" placeholder="Add an assignment, e.g. Read Ch. 4 notes…" class="soft-input flex-1 rounded-xl px-3 py-2 text-sm" required />
             <select id="task-subject-select" class="soft-input rounded-xl px-2.5 py-2 text-xs sm:w-32">
               <option value="math">Math</option>
               <option value="science">Science</option>
               <option value="ela">ELA</option>
               <option value="social">Social Studies</option>
             </select>
-            <button type="submit" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold shrink-0">Add</button>
+            <button type="submit" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold shrink-0" data-i18n="addBtn">Add</button>
           </form>
 
           <div class="flex items-center gap-2">
-            <button data-task-filter="all" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold tint-primary">All</button>
-            <button data-task-filter="active" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--content)]">Active</button>
-            <button data-task-filter="done" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--content)]">Done</button>
+            <button data-task-filter="all" data-i18n="filterAll" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-semibold tint-primary">All</button>
+            <button data-task-filter="active" data-i18n="filterActive" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--content)]">Active</button>
+            <button data-task-filter="done" data-i18n="filterDone" class="task-filter-btn px-2.5 py-1 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:bg-[var(--content)]">Done</button>
           </div>
 
           <ul id="task-list" class="divide-y divide-[var(--card-border)] flex-1"></ul>
@@ -486,7 +493,7 @@
   </main>
 
   <footer class="border-t border-[var(--card-border)] py-4 px-4 sm:px-6 text-center text-xs text-[var(--muted-foreground)]">
-    StudySpark — Built for curious Grades 6–8 learners. Your progress, notes, and tasks are saved privately on this device.
+    <span data-i18n="footerText">StudySpark — Built for curious Grades 6–8 learners. Your progress, notes, and tasks are saved privately on this device.</span>
   </footer>
 
   <!-- Toast notification -->
@@ -1334,6 +1341,15 @@
 
     // =========================================================================
     // HELPERS
+    const I18N = window.StudySparkI18n;
+    const t = (key, vars) => I18N.t(key, vars);
+    const getSub = (id) => I18N.getSubjectMeta(SUBJECTS[id] || SUBJECTS.math);
+    const getLocLesson = (id) => {
+      const base = LESSONS.find(l => l.id === id);
+      return base ? I18N.getLesson(base) : null;
+    };
+    const getLocCard = (base) => I18N.getFlashcard(base);
+    const getLocQ = (base) => I18N.getQuizQuestion(base);
     // =========================================================================
     function addXP(amount, reason) {
       state.xp += amount;
@@ -1428,16 +1444,17 @@
     function renderHome() {
       updateHeaderAndStats();
       const gradeLabel = state.gradeFilter === 'all'
-        ? 'Showing all grades (6–8)'
-        : `Filtered to Grade ${state.gradeFilter}`;
+        ? t('showingAllGrades')
+        : t('filteredToGrade', { n: state.gradeFilter });
       document.getElementById('home-grade-label').textContent = gradeLabel;
 
       const dayIdx = new Date().getDay() % STUDY_TIPS.length;
-      document.getElementById('daily-study-tip').textContent = STUDY_TIPS[dayIdx];
+      document.getElementById('daily-study-tip').textContent = I18N.getStudyTip(STUDY_TIPS, dayIdx);
 
       // Subject cards
       const grid = document.getElementById('subject-grid');
-      grid.innerHTML = Object.values(SUBJECTS).map(sub => {
+      grid.innerHTML = Object.values(SUBJECTS).map(rawSub => {
+        const sub = I18N.getSubjectMeta(rawSub);
         const total = LESSONS.filter(l => l.subject === sub.id).length;
         const done = LESSONS.filter(l => l.subject === sub.id && state.completedLessons.includes(l.id)).length;
         const pct = total ? Math.round((done / total) * 100) : 0;
@@ -1448,7 +1465,7 @@
               <span class="w-10 h-10 rounded-xl flex items-center justify-center ${sub.tintClass}">
                 ${sub.icon}
               </span>
-              <span class="text-xs font-medium text-[var(--muted-foreground)] tabular-nums">${done}/${total} done</span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)] tabular-nums">${t('doneRatio', { done, total })}</span>
             </div>
             <div class="space-y-1">
               <div class="text-base font-semibold text-[var(--foreground)]">${sub.name}</div>
@@ -1458,7 +1475,7 @@
               <div class="w-full h-1.5 rounded-full bg-[var(--content)] overflow-hidden">
                 <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${sub.colorVar}"></div>
               </div>
-              <div class="text-xs text-[var(--muted-foreground)]">${visibleCount} lesson${visibleCount === 1 ? '' : 's'} in current filter</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${t('lessonsInFilter', { n: visibleCount })}</div>
             </div>
           </button>
         `;
@@ -1481,8 +1498,9 @@
       }).slice(0, 4);
 
       const featured = document.getElementById('home-featured-lessons');
-      featured.innerHTML = sorted.map(l => {
-        const sub = SUBJECTS[l.subject];
+      featured.innerHTML = sorted.map(rawL => {
+        const l = I18N.getLesson(rawL);
+        const sub = getSub(l.subject);
         const done = state.completedLessons.includes(l.id);
         return `
           <button data-open-lesson="${l.id}" class="w-full py-3 flex items-center justify-between gap-3 text-left group">
@@ -1490,11 +1508,11 @@
               <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${done ? 'var(--success)' : sub.colorVar}"></span>
               <div class="min-w-0">
                 <div class="text-sm font-medium text-[var(--foreground)] group-hover:text-[var(--primary)] truncate transition-colors">${escapeHtml(l.title)}</div>
-                <div class="text-xs text-[var(--muted-foreground)]">${sub.short} · Grade ${l.grade} · ${l.duration}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${sub.short} · ${t('gradeN', { n: l.grade })} · ${escapeHtml(l.duration)}</div>
               </div>
             </div>
             <span class="text-xs font-medium shrink-0 ${done ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)] group-hover:text-[var(--primary)]'}">
-              ${done ? 'Completed ✓' : 'Study →'}
+              ${done ? t('completedCheck') : t('studyAction')}
             </span>
           </button>
         `;
@@ -1516,22 +1534,27 @@
         box.innerHTML = '';
         return;
       }
-      const matches = LESSONS.filter(l =>
+      const matches = LESSONS.map(raw => {
+        const l = I18N.getLesson(raw);
+        return { raw, l, sub: getSub(raw.subject) };
+      }).filter(({ raw, l, sub }) =>
         l.title.toLowerCase().includes(q) ||
         l.summary.toLowerCase().includes(q) ||
-        SUBJECTS[l.subject].name.toLowerCase().includes(q)
+        sub.name.toLowerCase().includes(q) ||
+        raw.title.toLowerCase().includes(q) ||
+        raw.summary.toLowerCase().includes(q)
       ).slice(0, 4);
 
       if (!matches.length) {
         box.classList.remove('hidden');
-        box.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] px-2 py-1">No matching lessons found.</div>`;
+        box.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] px-2 py-1">${t('noSearchMatches')}</div>`;
         return;
       }
       box.classList.remove('hidden');
-      box.innerHTML = matches.map(l => `
+      box.innerHTML = matches.map(({ l, sub }) => `
         <button data-search-open="${l.id}" class="w-full text-left px-3 py-2 rounded-xl bg-[var(--content)] border border-[var(--card-border)] hover:border-[var(--primary)] flex items-center justify-between gap-2 text-xs">
           <span class="font-medium text-[var(--foreground)] truncate">${escapeHtml(l.title)}</span>
-          <span class="text-[var(--muted-foreground)] shrink-0">${SUBJECTS[l.subject].short} · Gr ${l.grade}</span>
+          <span class="text-[var(--muted-foreground)] shrink-0">${sub.short} · ${t('gradeShort', { n: l.grade })}</span>
         </button>
       `).join('');
       box.querySelectorAll('[data-search-open]').forEach(btn => {
@@ -1558,8 +1581,8 @@
     function renderLessonFilters() {
       const container = document.getElementById('lesson-subject-filters');
       const items = [
-        { id: 'all', label: 'All Subjects' },
-        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.name }))
+        { id: 'all', label: t('allSubjects') },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: I18N.getSubjectMeta(s).name }))
       ];
       container.innerHTML = items.map(item => `
         <button data-lesson-sub="${item.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${lessonSubjectFilter === item.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
@@ -1577,10 +1600,15 @@
 
     function renderLessonsGrid() {
       const query = document.getElementById('lesson-search-input').value.trim().toLowerCase();
-      const filtered = LESSONS.filter(l => {
-        if (lessonSubjectFilter !== 'all' && l.subject !== lessonSubjectFilter) return false;
-        if (!matchesGrade(l.grade)) return false;
-        if (query && !(l.title.toLowerCase().includes(query) || l.summary.toLowerCase().includes(query))) return false;
+      const filtered = LESSONS.map(raw => ({ raw, l: I18N.getLesson(raw) })).filter(({ raw, l }) => {
+        if (lessonSubjectFilter !== 'all' && raw.subject !== lessonSubjectFilter) return false;
+        if (!matchesGrade(raw.grade)) return false;
+        if (query && !(
+          l.title.toLowerCase().includes(query) ||
+          l.summary.toLowerCase().includes(query) ||
+          raw.title.toLowerCase().includes(query) ||
+          raw.summary.toLowerCase().includes(query)
+        )) return false;
         return true;
       });
 
@@ -1588,30 +1616,30 @@
       if (!filtered.length) {
         grid.innerHTML = `
           <div class="col-span-full surface-card rounded-2xl p-8 text-center space-y-2">
-            <div class="font-semibold text-[var(--foreground)]">No lessons match your filters</div>
-            <p class="text-xs text-[var(--muted-foreground)]">Try switching to All Grades or clearing the search box.</p>
+            <div class="font-semibold text-[var(--foreground)]">${t('noLessonsMatch')}</div>
+            <p class="text-xs text-[var(--muted-foreground)]">${t('noLessonsMatchSub')}</p>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered.map(l => {
-        const sub = SUBJECTS[l.subject];
+      grid.innerHTML = filtered.map(({ l }) => {
+        const sub = getSub(l.subject);
         const done = state.completedLessons.includes(l.id);
         return `
           <button data-lesson-card="${l.id}" class="surface-card surface-card-interactive rounded-2xl p-5 text-left flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${sub.tintClass}">${sub.short}</span>
-              <span class="text-xs text-[var(--muted-foreground)]">Grade ${l.grade}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">${t('gradeN', { n: l.grade })}</span>
             </div>
             <div class="space-y-1.5">
               <h3 class="text-base font-semibold text-[var(--foreground)] leading-snug">${escapeHtml(l.title)}</h3>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(l.summary)}</p>
             </div>
             <div class="mt-auto pt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs">
-              <span class="text-[var(--muted-foreground)]">${l.duration}</span>
+              <span class="text-[var(--muted-foreground)]">${escapeHtml(l.duration)}</span>
               <span class="font-semibold ${done ? 'text-[var(--success)]' : 'text-[var(--primary)]'}">
-                ${done ? 'Completed ✓' : 'Open Lesson →'}
+                ${done ? t('completedCheck') : t('openLesson')}
               </span>
             </div>
           </button>
@@ -1628,10 +1656,10 @@
     }
 
     function renderLessonDetail(lessonId) {
-      const lesson = LESSONS.find(l => l.id === lessonId);
+      const lesson = getLocLesson(lessonId);
       if (!lesson) return showLessonList();
 
-      const sub = SUBJECTS[lesson.subject];
+      const sub = getSub(lesson.subject);
       const isDone = state.completedLessons.includes(lesson.id);
 
       document.getElementById('lessons-list-pane').classList.add('hidden');
@@ -1639,10 +1667,10 @@
 
       const completeBtn = document.getElementById('lesson-complete-btn');
       if (isDone) {
-        completeBtn.textContent = 'Completed ✓';
+        completeBtn.textContent = t('completedCheck');
         completeBtn.className = 'rounded-lg px-3.5 py-1.5 text-xs font-semibold tint-success border border-[var(--border)]';
       } else {
-        completeBtn.textContent = 'Mark Complete (+20 XP)';
+        completeBtn.textContent = t('markCompleteXp');
         completeBtn.className = 'btn-primary rounded-lg px-3.5 py-1.5 text-xs font-semibold';
       }
 
@@ -1652,15 +1680,15 @@
         <div class="space-y-3 border-b border-[var(--card-border)] pb-5">
           <div class="flex flex-wrap items-center gap-2 text-xs">
             <span class="px-2.5 py-0.5 rounded-full font-semibold ${sub.tintClass}">${sub.name}</span>
-            <span class="text-[var(--muted-foreground)]">Grade ${lesson.grade}</span>
-            <span class="text-[var(--muted-foreground)]">· ${lesson.duration}</span>
+            <span class="text-[var(--muted-foreground)]">${t('gradeN', { n: lesson.grade })}</span>
+            <span class="text-[var(--muted-foreground)]">· ${escapeHtml(lesson.duration)}</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--foreground)]">${escapeHtml(lesson.title)}</h2>
           <p class="text-sm sm:text-base text-[var(--muted-foreground)]">${escapeHtml(lesson.summary)}</p>
         </div>
 
         <div class="space-y-2.5">
-          <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">Key Ideas</h3>
+          <h3 class="text-sm font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">${t('keyIdeas')}</h3>
           <ul class="space-y-2 text-sm text-[var(--foreground)]">
             ${lesson.concepts.map(c => `
               <li class="flex items-start gap-2.5">
@@ -1672,14 +1700,14 @@
         </div>
 
         <div class="diagram-box rounded-2xl bg-[var(--content)] border border-[var(--card-border)] p-4 sm:p-5">
-          <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2">Visual Guide</div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] mb-2">${t('visualGuide')}</div>
           ${lesson.diagram}
         </div>
 
         <div class="rounded-2xl border border-[var(--border)] bg-[var(--content)] p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold text-[var(--foreground)]">Worked Example</h3>
-            <button id="toggle-example-btn" class="btn-secondary rounded-lg px-3 py-1 text-xs font-medium">Show Step-by-Step</button>
+            <h3 class="text-sm font-semibold text-[var(--foreground)]">${t('workedExample')}</h3>
+            <button id="toggle-example-btn" class="btn-secondary rounded-lg px-3 py-1 text-xs font-medium">${t('showSteps')}</button>
           </div>
           <p class="text-sm text-[var(--foreground)]">${escapeHtml(lesson.example.prompt)}</p>
           <ol id="example-steps" class="hidden list-decimal pl-5 space-y-1.5 text-sm text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
@@ -1688,7 +1716,7 @@
         </div>
 
         <div class="rounded-2xl border border-[var(--border)] p-4 sm:p-5 space-y-3">
-          <h3 class="text-sm font-semibold text-[var(--foreground)]">Quick Check</h3>
+          <h3 class="text-sm font-semibold text-[var(--foreground)]">${t('quickCheck')}</h3>
           <p class="text-sm text-[var(--foreground)]">${escapeHtml(lesson.quickCheck.q)}</p>
           <div id="qc-options" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             ${lesson.quickCheck.options.map((opt, idx) => `
@@ -1700,10 +1728,10 @@
 
         <div class="space-y-2 pt-2 border-t border-[var(--card-border)]">
           <div class="flex items-center justify-between">
-            <label for="lesson-note-area" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">My Study Notes</label>
-            <span id="note-saved-indicator" class="text-xs text-[var(--muted-foreground)]">Auto-saved locally</span>
+            <label for="lesson-note-area" class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">${t('myStudyNotes')}</label>
+            <span id="note-saved-indicator" class="text-xs text-[var(--muted-foreground)]">${t('autoSavedLocally')}</span>
           </div>
-          <textarea id="lesson-note-area" rows="3" placeholder="Jot down your own examples, questions for your teacher, or memory tricks…" class="soft-input w-full rounded-xl p-3 text-sm resize-y">${escapeHtml(savedNote)}</textarea>
+          <textarea id="lesson-note-area" rows="3" placeholder="${escapeHtml(t('notePlaceholder'))}" class="soft-input w-full rounded-xl p-3 text-sm resize-y">${escapeHtml(savedNote)}</textarea>
         </div>
       `;
 
@@ -1712,7 +1740,7 @@
       const stepsEl = document.getElementById('example-steps');
       toggleBtn.addEventListener('click', () => {
         const isHidden = stepsEl.classList.toggle('hidden');
-        toggleBtn.textContent = isHidden ? 'Show Step-by-Step' : 'Hide Steps';
+        toggleBtn.textContent = isHidden ? t('showSteps') : t('hideSteps');
       });
 
       // Quick Check
@@ -1727,9 +1755,9 @@
           });
           feedback.classList.remove('hidden');
           if (idx === lesson.quickCheck.correct) {
-            feedback.innerHTML = `<strong class="text-[var(--success)]">Nice work!</strong> ${escapeHtml(lesson.quickCheck.note)}`;
+            feedback.innerHTML = `<strong class="text-[var(--success)]">${t('niceWork')}</strong> ${escapeHtml(lesson.quickCheck.note)}`;
           } else {
-            feedback.innerHTML = `<strong class="text-[var(--error)]">Close!</strong> ${escapeHtml(lesson.quickCheck.note)}`;
+            feedback.innerHTML = `<strong class="text-[var(--error)]">${t('closeAnswer')}</strong> ${escapeHtml(lesson.quickCheck.note)}`;
           }
         });
       });
@@ -1740,8 +1768,8 @@
       noteArea.addEventListener('input', () => {
         state.lessonNotes[lesson.id] = noteArea.value;
         saveState();
-        savedInd.textContent = 'Saved ✓';
-        setTimeout(() => { savedInd.textContent = 'Auto-saved locally'; }, 1400);
+        savedInd.textContent = t('savedCheck');
+        setTimeout(() => { savedInd.textContent = t('autoSavedLocally'); }, 1400);
       });
     }
 
@@ -1751,8 +1779,8 @@
     function renderFlashcardFilters() {
       const container = document.getElementById('fc-subject-filters');
       const items = [
-        { id: 'all', label: 'All Decks' },
-        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.name }))
+        { id: 'all', label: t('allDecks') },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: I18N.getSubjectMeta(s).name }))
       ];
       container.innerHTML = items.map(item => `
         <button data-fc-sub="${item.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${fcSubjectFilter === item.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold' : 'bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
@@ -1788,7 +1816,7 @@
 
       const scopedAll = FLASHCARDS.filter(c => (fcSubjectFilter === 'all' || c.subject === fcSubjectFilter) && matchesGrade(c.grade));
       const masteredCount = scopedAll.filter(c => state.fcMastered.includes(c.id)).length;
-      document.getElementById('fc-mastery-readout').textContent = `${masteredCount} of ${scopedAll.length} mastered`;
+      document.getElementById('fc-mastery-readout').textContent = t('masteredCount', { m: masteredCount, total: scopedAll.length });
       const pct = scopedAll.length ? Math.round((masteredCount / scopedAll.length) * 100) : 0;
       document.getElementById('fc-progress-bar').style.width = `${pct}%`;
 
@@ -1796,7 +1824,7 @@
         stage.classList.add('hidden');
         controls.classList.add('hidden');
         empty.classList.remove('hidden');
-        document.getElementById('fc-counter').textContent = '0 cards';
+        document.getElementById('fc-counter').textContent = t('zeroCards');
         return;
       }
 
@@ -1806,27 +1834,27 @@
 
       if (fcIndex >= fcDeck.length) fcIndex = 0;
       if (fcIndex < 0) fcIndex = fcDeck.length - 1;
-      const card = fcDeck[fcIndex];
-      const sub = SUBJECTS[card.subject];
+      const card = getLocCard(fcDeck[fcIndex]);
+      const sub = getSub(card.subject);
 
-      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fc-counter').textContent = t('cardCounter', { i: fcIndex + 1, total: fcDeck.length });
       const frontBadge = document.getElementById('fc-front-badge');
       frontBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${sub.tintClass}`;
       frontBadge.textContent = sub.name;
 
       const status = document.getElementById('fc-front-status');
       if (state.fcMastered.includes(card.id)) {
-        status.innerHTML = `<span class="text-[var(--success)] font-semibold">Mastered ✓</span>`;
+        status.innerHTML = `<span class="text-[var(--success)] font-semibold">${t('masteredBadge')}</span>`;
       } else if (state.fcReview.includes(card.id)) {
-        status.innerHTML = `<span class="text-[var(--warning)] font-semibold">Needs Review</span>`;
+        status.innerHTML = `<span class="text-[var(--warning)] font-semibold">${t('needsReviewBadge')}</span>`;
       } else {
-        status.textContent = `Grade ${card.grade}`;
+        status.textContent = t('gradeN', { n: card.grade });
       }
 
       document.getElementById('fc-front-text').textContent = card.front;
       document.getElementById('fc-back-text').textContent = card.back;
       document.getElementById('fc-back-example').textContent = card.example;
-      document.getElementById('fc-back-grade').textContent = `${sub.short} · Grade ${card.grade}`;
+      document.getElementById('fc-back-grade').textContent = `${sub.short} · ${t('gradeN', { n: card.grade })}`;
       cardEl.classList.toggle('is-flipped', fcFlipped);
     }
 
@@ -1844,7 +1872,7 @@
         state.fcReview = state.fcReview.filter(id => id !== card.id);
         if (!wasMastered) {
           state.fcMastered.push(card.id);
-          addXP(5, 'Card mastered');
+          addXP(5, t('toastCardMastered'));
         } else {
           saveState();
           updateHeaderAndStats();
@@ -1854,7 +1882,7 @@
         if (!state.fcReview.includes(card.id)) state.fcReview.push(card.id);
         saveState();
         updateHeaderAndStats();
-        showToast('Added to review queue');
+        showToast(t('toastReviewAdded'));
       }
       fcFlipped = false;
       if (fcReviewOnly && status === 'mastered') {
@@ -1871,8 +1899,8 @@
     function renderQuizSubjectPicker() {
       const container = document.getElementById('quiz-subject-picker');
       const items = [
-        { id: 'all', label: 'Mixed' },
-        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: s.short }))
+        { id: 'all', label: t('mixed') },
+        ...Object.values(SUBJECTS).map(s => ({ id: s.id, label: I18N.getSubjectMeta(s).short }))
       ];
       container.innerHTML = items.map(item => `
         <button data-qsub="${item.id}" class="px-3 py-2 rounded-xl text-xs font-medium border transition-colors ${quizSubject === item.id ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'bg-[var(--content)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]'}">
@@ -1900,7 +1928,7 @@
     function renderQuizSetupCounts() {
       renderQuizSubjectPicker();
       const pool = getFilteredQuizPool();
-      document.getElementById('quiz-available-count').textContent = `${pool.length} matching question${pool.length === 1 ? '' : 's'} available`;
+      document.getElementById('quiz-available-count').textContent = t('availableQuestions', { n: pool.length });
       document.getElementById('quiz-start-btn').disabled = pool.length === 0;
     }
 
@@ -1921,19 +1949,19 @@
     }
 
     function renderQuizQuestion() {
-      const q = quizQuestions[quizIndex];
-      const sub = SUBJECTS[q.subject];
+      const q = getLocQ(quizQuestions[quizIndex]);
+      const sub = getSub(q.subject);
       quizLocked = false;
 
       const correctSoFar = quizAnswers.filter(a => a.isCorrect).length;
-      document.getElementById('quiz-q-counter').textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
-      document.getElementById('quiz-score-live').textContent = `${correctSoFar} correct`;
+      document.getElementById('quiz-q-counter').textContent = t('questionCounter', { i: quizIndex + 1, total: quizQuestions.length });
+      document.getElementById('quiz-score-live').textContent = t('correctLive', { n: correctSoFar });
       document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizIndex / quizQuestions.length) * 100)}%`;
 
       const badge = document.getElementById('quiz-q-badge');
       badge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${sub.tintClass}`;
       badge.textContent = sub.name;
-      document.getElementById('quiz-q-grade').textContent = `Grade ${q.grade}`;
+      document.getElementById('quiz-q-grade').textContent = t('gradeN', { n: q.grade });
       document.getElementById('quiz-q-text').textContent = q.q;
 
       const optWrap = document.getElementById('quiz-options');
@@ -1948,7 +1976,7 @@
       document.getElementById('quiz-explanation').classList.add('hidden');
       const nextBtn = document.getElementById('quiz-next-btn');
       nextBtn.classList.add('hidden');
-      nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? 'See Results →' : 'Next Question →';
+      nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? t('seeResults') : t('nextQuestion');
 
       optWrap.querySelectorAll('[data-qopt]').forEach(btn => {
         btn.addEventListener('click', () => handleQuizAnswer(Number(btn.dataset.qopt)));
@@ -1958,9 +1986,10 @@
     function handleQuizAnswer(choiceIdx) {
       if (quizLocked) return;
       quizLocked = true;
-      const q = quizQuestions[quizIndex];
+      const rawQ = quizQuestions[quizIndex];
+      const q = getLocQ(rawQ);
       const isCorrect = choiceIdx === q.correct;
-      quizAnswers.push({ q, choiceIdx, isCorrect });
+      quizAnswers.push({ q: rawQ, choiceIdx, isCorrect });
 
       document.querySelectorAll('[data-qopt]').forEach((btn, i) => {
         btn.disabled = true;
@@ -1973,13 +2002,13 @@
       expBox.classList.remove('hidden');
       if (isCorrect) {
         expTitle.className = 'font-semibold text-[var(--success)]';
-        expTitle.textContent = 'Correct!';
+        expTitle.textContent = t('correctTitle');
       } else {
         expTitle.className = 'font-semibold text-[var(--error)]';
-        expTitle.textContent = `Not quite — the correct answer is "${q.options[q.correct]}"`;
+        expTitle.textContent = t('wrongTitle', { ans: q.options[q.correct] });
       }
       document.getElementById('quiz-explanation-body').textContent = q.exp;
-      document.getElementById('quiz-score-live').textContent = `${quizAnswers.filter(a => a.isCorrect).length} correct`;
+      document.getElementById('quiz-score-live').textContent = t('correctLive', { n: quizAnswers.filter(a => a.isCorrect).length });
       document.getElementById('quiz-next-btn').classList.remove('hidden');
     }
 
@@ -1992,30 +2021,28 @@
       state.quizAttempts += 1;
       state.quizCorrectTotal += correctCount;
       state.quizAnsweredTotal += total;
-      addXP(earned, 'Quiz complete');
+      addXP(earned, t('toastQuizDone'));
 
       document.getElementById('quiz-active-pane').classList.add('hidden');
       document.getElementById('quiz-summary-pane').classList.remove('hidden');
 
-      let heading = 'Nice effort! Keep practicing.';
-      let badgeText = 'Good Progress';
+      let heading = t('headingTry');
+      let badgeText = t('goodProgress');
       let badgeClass = 'tint-warning';
       if (pct >= 90) {
-        heading = 'Outstanding mastery!';
-        badgeText = 'Top Score';
+        heading = t('headingTop');
+        badgeText = t('topScore');
         badgeClass = 'tint-success';
       } else if (pct >= 70) {
-        heading = 'Solid work — you are getting it!';
-        badgeText = 'Well Done';
+        heading = t('headingGood');
+        badgeText = t('wellDone');
         badgeClass = 'tint-success';
       }
       const sumBadge = document.getElementById('quiz-summary-badge');
       sumBadge.className = `inline-flex px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}`;
       sumBadge.textContent = badgeText;
       document.getElementById('quiz-summary-heading').textContent = heading;
-      document.getElementById('quiz-summary-sub').textContent = pct === 100
-        ? 'Perfect score! Includes a +15 XP bonus.'
-        : 'Review any missed questions below to lock in the concepts.';
+      document.getElementById('quiz-summary-sub').textContent = pct === 100 ? t('perfectSub') : t('reviewSub');
       document.getElementById('quiz-sum-score').textContent = `${correctCount}/${total}`;
       document.getElementById('quiz-sum-acc').textContent = `${pct}%`;
       document.getElementById('quiz-sum-xp').textContent = `+${earned}`;
@@ -2026,19 +2053,22 @@
       retryBtn.onclick = () => startQuiz(missed);
 
       const review = document.getElementById('quiz-review-list');
-      review.innerHTML = quizAnswers.map((item, idx) => `
+      review.innerHTML = quizAnswers.map((item, idx) => {
+        const lq = getLocQ(item.q);
+        return `
         <div class="surface-card rounded-xl p-4 space-y-1.5 text-sm">
           <div class="flex items-start justify-between gap-2">
-            <div class="font-medium text-[var(--foreground)]">${idx + 1}. ${escapeHtml(item.q.q)}</div>
-            <span class="text-xs font-semibold shrink-0 px-2 py-0.5 rounded-full ${item.isCorrect ? 'tint-success' : 'tint-error'}">${item.isCorrect ? 'Correct' : 'Missed'}</span>
+            <div class="font-medium text-[var(--foreground)]">${idx + 1}. ${escapeHtml(lq.q)}</div>
+            <span class="text-xs font-semibold shrink-0 px-2 py-0.5 rounded-full ${item.isCorrect ? 'tint-success' : 'tint-error'}">${item.isCorrect ? t('statusCorrect') : t('statusMissed')}</span>
           </div>
           <div class="text-xs text-[var(--muted-foreground)]">
-            Your answer: <span class="text-[var(--foreground)] font-medium">${escapeHtml(item.q.options[item.choiceIdx])}</span>
-            ${!item.isCorrect ? ` · Correct: <span class="text-[var(--success)] font-semibold">${escapeHtml(item.q.options[item.q.correct])}</span>` : ''}
+            ${t('yourAnswer')} <span class="text-[var(--foreground)] font-medium">${escapeHtml(lq.options[item.choiceIdx])}</span>
+            ${!item.isCorrect ? ` · ${t('correctAnswerLabel')} <span class="text-[var(--success)] font-semibold">${escapeHtml(lq.options[lq.correct])}</span>` : ''}
           </div>
-          <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(item.q.exp)}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(lq.exp)}</div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     // =========================================================================
@@ -2054,8 +2084,8 @@
       document.getElementById('timer-display').textContent = formatClock(timerRemainingSec);
       const ratio = timerDurationSec > 0 ? (1 - timerRemainingSec / timerDurationSec) : 0;
       document.getElementById('timer-ring').style.strokeDashoffset = (ratio * RING_CIRC).toFixed(2);
-      document.getElementById('timer-sessions-count').textContent = `${state.sprintsToday} sprint${state.sprintsToday === 1 ? '' : 's'} today`;
-      document.getElementById('timer-toggle-btn').textContent = timerRunning ? 'Pause' : (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? 'Resume' : 'Start');
+      document.getElementById('timer-sessions-count').textContent = t('sprintsToday', { n: state.sprintsToday });
+      document.getElementById('timer-toggle-btn').textContent = timerRunning ? t('btnPause') : (timerRemainingSec < timerDurationSec && timerRemainingSec > 0 ? t('btnResume') : t('btnStart'));
     }
 
     function playChime() {
@@ -2091,7 +2121,7 @@
           ? 'timer-preset-btn active flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)]'
           : 'timer-preset-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)]';
       });
-      document.getElementById('timer-label').textContent = minutes === 5 ? 'Break timer ready' : 'Ready to focus';
+      document.getElementById('timer-label').textContent = minutes === 5 ? t('timerBreakReady') : t('timerReady');
       updateTimerUI();
     }
 
@@ -2099,13 +2129,13 @@
       if (timerRunning) {
         clearInterval(timerInterval);
         timerRunning = false;
-        document.getElementById('timer-label').textContent = 'Paused';
+        document.getElementById('timer-label').textContent = t('timerPaused');
         updateTimerUI();
         return;
       }
       if (timerRemainingSec === 0) timerRemainingSec = timerDurationSec;
       timerRunning = true;
-      document.getElementById('timer-label').textContent = timerDurationSec === 300 ? 'Take a breather…' : 'Stay focused!';
+      document.getElementById('timer-label').textContent = timerDurationSec === 300 ? t('timerBreather') : t('timerFocusing');
       updateTimerUI();
       timerInterval = setInterval(() => {
         timerRemainingSec -= 1;
@@ -2113,13 +2143,13 @@
           timerRemainingSec = 0;
           clearInterval(timerInterval);
           timerRunning = false;
-          document.getElementById('timer-label').textContent = 'Session complete!';
+          document.getElementById('timer-label').textContent = t('timerComplete');
           playChime();
           if (timerDurationSec >= 900) {
             state.sprintsToday += 1;
-            addXP(15, 'Focus sprint done');
+            addXP(15, t('toastSprintDone'));
           } else {
-            showToast('Break finished — ready to study!');
+            showToast(t('toastBreakDone'));
           }
         }
         updateTimerUI();
@@ -2128,31 +2158,31 @@
 
     function renderTasks() {
       const doneTotal = state.tasks.filter(t => t.done).length;
-      document.getElementById('tasks-progress-label').textContent = `${doneTotal} of ${state.tasks.length} done`;
+      document.getElementById('tasks-progress-label').textContent = t('tasksDoneLabel', { done: doneTotal, total: state.tasks.length });
 
-      const filtered = state.tasks.filter(t => {
-        if (taskFilter === 'active') return !t.done;
-        if (taskFilter === 'done') return t.done;
+      const filtered = state.tasks.filter(task => {
+        if (taskFilter === 'active') return !task.done;
+        if (taskFilter === 'done') return task.done;
         return true;
       });
 
       const list = document.getElementById('task-list');
       if (!filtered.length) {
-        list.innerHTML = `<li class="py-8 text-center text-xs text-[var(--muted-foreground)]">No tasks here yet. Add one above to organize your study session!</li>`;
+        list.innerHTML = `<li class="py-8 text-center text-xs text-[var(--muted-foreground)]">${t('noTasks')}</li>`;
         return;
       }
 
-      list.innerHTML = filtered.map(t => {
-        const sub = SUBJECTS[t.subject] || SUBJECTS.math;
+      list.innerHTML = filtered.map(task => {
+        const sub = getSub(task.subject);
         return `
           <li class="py-2.5 flex items-center justify-between gap-3">
             <label class="flex items-center gap-3 min-w-0 cursor-pointer flex-1">
-              <input data-task-toggle="${t.id}" type="checkbox" ${t.done ? 'checked' : ''} class="w-4 h-4 accent-[var(--primary)] shrink-0 cursor-pointer" />
-              <span class="text-sm truncate ${t.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(t.title)}</span>
+              <input data-task-toggle="${task.id}" type="checkbox" ${task.done ? 'checked' : ''} class="w-4 h-4 accent-[var(--primary)] shrink-0 cursor-pointer" />
+              <span class="text-sm truncate ${task.done ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${escapeHtml(I18N.getTaskTitle(task))}</span>
             </label>
             <div class="flex items-center gap-2 shrink-0">
               <span class="text-xs px-2 py-0.5 rounded-full font-medium ${sub.tintClass}">${sub.short}</span>
-              <button data-task-del="${t.id}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] p-1 rounded" aria-label="Delete task">
+              <button data-task-del="${task.id}" class="text-[var(--muted-foreground)] hover:text-[var(--error)] p-1 rounded" aria-label="${escapeHtml(t('deleteTaskAria'))}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
               </button>
             </div>
@@ -2165,7 +2195,7 @@
           const task = state.tasks.find(t => t.id === cb.dataset.taskToggle);
           if (!task) return;
           task.done = cb.checked;
-          if (task.done) addXP(10, 'Task completed');
+          if (task.done) addXP(10, t('toastTaskDone'));
           else saveState();
           renderTasks();
         });
@@ -2183,7 +2213,90 @@
     // =========================================================================
     // EVENT BINDINGS & INIT
     // =========================================================================
+    function rerenderActiveLanguage() {
+      I18N.applyStaticTranslations();
+      updateHeaderAndStats();
+      renderQuizSetupCounts();
+      if (currentView === 'home') renderHome();
+      if (currentView === 'lessons') {
+        if (currentLessonId) renderLessonDetail(currentLessonId);
+        else { renderLessonFilters(); renderLessonsGrid(); }
+      }
+      if (currentView === 'flashcards') {
+        renderFlashcardFilters();
+        renderFlashcard();
+      }
+      if (currentView === 'quiz') {
+        if (!document.getElementById('quiz-active-pane').classList.contains('hidden')) {
+          const wasLocked = quizLocked;
+          renderQuizQuestion();
+          if (wasLocked && quizAnswers.length > 0) {
+            const last = quizAnswers.pop();
+            handleQuizAnswer(last.choiceIdx);
+          }
+        } else if (!document.getElementById('quiz-summary-pane').classList.contains('hidden')) {
+          showQuizSummaryWithoutXP();
+        }
+      }
+      if (currentView === 'planner') {
+        document.getElementById('timer-label').textContent = timerRunning
+          ? (timerDurationSec === 300 ? t('timerBreather') : t('timerFocusing'))
+          : (timerRemainingSec === 0 ? t('timerComplete') : (timerDurationSec === 300 ? t('timerBreakReady') : t('timerReady')));
+        updateTimerUI();
+        renderTasks();
+      }
+    }
+
+    function showQuizSummaryWithoutXP() {
+      const correctCount = quizAnswers.filter(a => a.isCorrect).length;
+      const total = quizAnswers.length;
+      if (!total) return;
+      const pct = Math.round((correctCount / total) * 100);
+      const earned = correctCount * 10 + (pct === 100 ? 15 : 0);
+      let heading = t('headingTry');
+      let badgeText = t('goodProgress');
+      let badgeClass = 'tint-warning';
+      if (pct >= 90) { heading = t('headingTop'); badgeText = t('topScore'); badgeClass = 'tint-success'; }
+      else if (pct >= 70) { heading = t('headingGood'); badgeText = t('wellDone'); badgeClass = 'tint-success'; }
+      const sumBadge = document.getElementById('quiz-summary-badge');
+      sumBadge.className = `inline-flex px-3 py-1 rounded-full text-xs font-semibold ${badgeClass}`;
+      sumBadge.textContent = badgeText;
+      document.getElementById('quiz-summary-heading').textContent = heading;
+      document.getElementById('quiz-summary-sub').textContent = pct === 100 ? t('perfectSub') : t('reviewSub');
+      document.getElementById('quiz-sum-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('quiz-sum-acc').textContent = `${pct}%`;
+      document.getElementById('quiz-sum-xp').textContent = `+${earned}`;
+      const review = document.getElementById('quiz-review-list');
+      review.innerHTML = quizAnswers.map((item, idx) => {
+        const lq = getLocQ(item.q);
+        return `
+        <div class="surface-card rounded-xl p-4 space-y-1.5 text-sm">
+          <div class="flex items-start justify-between gap-2">
+            <div class="font-medium text-[var(--foreground)]">${idx + 1}. ${escapeHtml(lq.q)}</div>
+            <span class="text-xs font-semibold shrink-0 px-2 py-0.5 rounded-full ${item.isCorrect ? 'tint-success' : 'tint-error'}">${item.isCorrect ? t('statusCorrect') : t('statusMissed')}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">
+            ${t('yourAnswer')} <span class="text-[var(--foreground)] font-medium">${escapeHtml(lq.options[item.choiceIdx])}</span>
+            ${!item.isCorrect ? ` · ${t('correctAnswerLabel')} <span class="text-[var(--success)] font-semibold">${escapeHtml(lq.options[lq.correct])}</span>` : ''}
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(lq.exp)}</div>
+        </div>
+      `;
+      }).join('');
+    }
+
     function init() {
+      // Global language dropdown
+      const langSelect = document.getElementById('global-lang-select');
+      if (langSelect) {
+        langSelect.value = I18N.getLang();
+        langSelect.addEventListener('change', () => {
+          I18N.setLang(langSelect.value);
+          rerenderActiveLanguage();
+        });
+      }
+      I18N.applyStaticTranslations();
+
       // Global grade dropdown
       const gradeSelect = document.getElementById('global-grade-select');
       gradeSelect.value = state.gradeFilter;
@@ -2230,7 +2343,7 @@
           renderLessonDetail(currentLessonId);
         } else {
           state.completedLessons.push(currentLessonId);
-          addXP(20, 'Lesson completed');
+          addXP(20, t('toastLessonDone'));
           renderLessonDetail(currentLessonId);
         }
       });
@@ -2255,7 +2368,7 @@
         fcIndex = 0;
         fcFlipped = false;
         renderFlashcard();
-        showToast('Deck shuffled');
+        showToast(t('toastShuffled'));
       });
       document.getElementById('fc-reset-btn').addEventListener('click', () => {
         state.fcMastered = [];
@@ -2264,7 +2377,7 @@
         updateHeaderAndStats();
         buildFlashcardDeck();
         renderFlashcard();
-        showToast('Flashcard progress reset');
+        showToast(t('toastFcReset'));
       });
       document.getElementById('fc-review-only-toggle').addEventListener('change', e => {
         fcReviewOnly = e.target.checked;
@@ -2331,7 +2444,7 @@
         clearInterval(timerInterval);
         timerRunning = false;
         timerRemainingSec = timerDurationSec;
-        document.getElementById('timer-label').textContent = 'Ready to focus';
+        document.getElementById('timer-label').textContent = timerDurationSec === 300 ? t('timerBreakReady') : t('timerReady');
         updateTimerUI();
       });
 
@@ -2360,6 +2473,8 @@
         });
       });
 
+      document.getElementById('timer-label').textContent = t('timerReady');
+      updateTimerUI();
       renderHome();
       renderQuizSetupCounts();
     }
