@@ -10,7 +10,7 @@
   <meta property="og:description" content="Interactive middle school study hub with illustrated lessons, flashcards, practice quizzes, focus timer, and homework planner." />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="./styles.css?v=2" />
-  <script src="./i18n.js?v=2"></script>
+  <script src="./i18n.js?v=3"></script>
   <script>
     (function() {
       try {
@@ -121,11 +121,11 @@
         <div class="grid grid-cols-3 lg:grid-cols-1 gap-3 lg:w-56 shrink-0 pt-2 lg:pt-0 lg:border-l lg:border-[var(--card-border)] lg:pl-6">
           <div>
             <div data-i18n="statLessonsDone" class="text-xs text-[var(--muted-foreground)]">Lessons Done</div>
-            <div id="stat-lessons" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 16</div>
+            <div id="stat-lessons" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 24</div>
           </div>
           <div>
             <div data-i18n="statCardsMastered" class="text-xs text-[var(--muted-foreground)]">Cards Mastered</div>
-            <div id="stat-cards" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 24</div>
+            <div id="stat-cards" class="text-xl sm:text-2xl font-bold tabular-nums text-[var(--foreground)]">0 / 36</div>
           </div>
           <div>
             <div data-i18n="statQuizAccuracy" class="text-xs text-[var(--muted-foreground)]">Quiz Accuracy</div>
@@ -199,6 +199,18 @@
 
         <!-- Subject Filter Strip -->
         <div id="lesson-subject-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <!-- Collapsible Quick Knowledge Cheat Sheet -->
+        <div id="lesson-cheat-sheet" class="surface-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[var(--primary)]"></span>
+              <h3 id="cheat-sheet-heading" data-i18n="cheatSheetTitle" class="text-sm font-semibold text-[var(--foreground)]">Quick Knowledge Cheat Sheet</h3>
+            </div>
+            <button id="cheat-sheet-toggle-btn" type="button" class="btn-secondary rounded-lg px-2.5 py-1 text-xs font-medium">Hide</button>
+          </div>
+          <ul id="cheat-sheet-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-[var(--foreground)]"></ul>
+        </div>
 
         <!-- Cards Grid -->
         <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
@@ -347,7 +359,7 @@
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--card-border)]">
-            <span id="quiz-available-count" class="text-xs text-[var(--muted-foreground)]">24 matching questions available</span>
+            <span id="quiz-available-count" class="text-xs text-[var(--muted-foreground)]">36 matching questions available</span>
             <button id="quiz-start-btn" class="btn-primary rounded-xl px-5 py-2.5 text-sm font-semibold" data-i18n="startQuiz">Start Quiz</button>
           </div>
         </div>
@@ -1189,6 +1201,355 @@
           correct: 1,
           note: 'Low supply combined with high demand pushes prices upward.'
         }
+      },
+
+      // --- NEW MATH LESSONS ---
+      {
+        id: 'math-integers',
+        subject: 'math',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Integers, Absolute Value & Number Lines',
+        summary: 'Compare positive and negative numbers, measure distance from zero, and add/subtract integers confidently.',
+        concepts: [
+          'Integers include all whole numbers, their negatives, and zero: {..., −3, −2, −1, 0, 1, 2, 3, ...}.',
+          'Numbers farther to the right on a horizontal number line are ALWAYS greater (so −2 > −7).',
+          'Absolute value |n| measures distance from 0, so it is always zero or positive: |−5| = 5 and |5| = 5.',
+          'Subtracting a negative is the same as adding its opposite: a − (−b) = a + b.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 96" class="w-full max-w-md mx-auto" role="img" aria-label="Number line showing negative and positive integers and absolute value distance">
+            <line x1="24" y1="54" x2="396" y2="54" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="60" y1="48" x2="60" y2="60" stroke="var(--foreground)" stroke-width="1.6"/>
+            <line x1="110" y1="48" x2="110" y2="60" stroke="var(--foreground)" stroke-width="1.6"/>
+            <line x1="160" y1="48" x2="160" y2="60" stroke="var(--foreground)" stroke-width="1.6"/>
+            <line x1="210" y1="45" x2="210" y2="63" stroke="var(--primary)" stroke-width="2.5"/>
+            <line x1="260" y1="48" x2="260" y2="60" stroke="var(--foreground)" stroke-width="1.6"/>
+            <line x1="310" y1="48" x2="310" y2="60" stroke="var(--foreground)" stroke-width="1.6"/>
+            <line x1="360" y1="48" x2="360" y2="60" stroke="var(--foreground)" stroke-width="1.6"/>
+            <text x="60" y="78" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">−3</text>
+            <text x="110" y="78" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">−2</text>
+            <text x="160" y="78" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">−1</text>
+            <text x="210" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">0</text>
+            <text x="260" y="78" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">1</text>
+            <text x="310" y="78" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">2</text>
+            <text x="360" y="78" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">3</text>
+            <path d="M60 40 Q135 12 210 40" fill="none" stroke="var(--chart-1)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="135" y="20" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-1)">|−3| = 3 units</text>
+            <path d="M210 40 Q285 12 360 40" fill="none" stroke="var(--chart-2)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="285" y="20" text-anchor="middle" font-size="12" font-weight="600" fill="var(--chart-2)">|3| = 3 units</text>
+          </svg>`,
+        example: {
+          prompt: 'The temperature was −4°C at dawn and rose by 9°C by noon. What is the temperature at noon?',
+          steps: [
+            'Start at −4 on the number line.',
+            'Rising means adding positive 9: −4 + 9.',
+            'Move 4 units right to reach 0, then 5 more units right to reach 5°C.'
+          ]
+        },
+        quickCheck: {
+          q: 'Which statement is TRUE?',
+          options: ['−8 > −3', '|−6| = −6', '−2 > −9'],
+          correct: 2,
+          note: '−2 sits farther to the right than −9 on the number line, so −2 is greater.'
+        }
+      },
+      {
+        id: 'math-geometry',
+        subject: 'math',
+        grade: 8,
+        duration: '6 min read',
+        title: 'Volume & Surface Area of 3D Shapes',
+        summary: 'Calculate the space inside prisms, cylinders, and cones using clear base-area formulas.',
+        concepts: [
+          'Volume measures 3D space inside a solid (always in cubic units like cm³ or ft³).',
+          'For prisms and cylinders: Volume = (Area of Base) × height (V = B × h).',
+          'Cylinder volume formula: V = πr²h (use π ≈ 3.14).',
+          'Cone volume is exactly one-third of a cylinder with the same base and height: V = (1/3)πr²h.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 128" class="w-full max-w-md mx-auto" role="img" aria-label="Labeled cylinder showing radius r and height h with volume formula">
+            <ellipse cx="120" cy="30" rx="52" ry="14" fill="var(--chart-1)" fill-opacity="0.22" stroke="var(--chart-1)" stroke-width="2"/>
+            <path d="M68 30 L68 96 A52 14 0 0 0 172 96 L172 30" fill="var(--chart-1)" fill-opacity="0.12" stroke="var(--chart-1)" stroke-width="2"/>
+            <line x1="120" y1="30" x2="172" y2="30" stroke="var(--primary)" stroke-width="2"/>
+            <text x="146" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">r</text>
+            <line x1="186" y1="30" x2="186" y2="96" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="196" y="67" font-size="12" font-weight="700" fill="var(--foreground)">h</text>
+            <text x="235" y="48" font-size="12" font-weight="700" fill="var(--foreground)">Cylinder: V = πr²h</text>
+            <text x="235" y="70" font-size="12" fill="var(--muted-foreground)">Cone: V = (1/3)πr²h</text>
+            <text x="235" y="92" font-size="12" fill="var(--muted-foreground)">Prism: V = l × w × h</text>
+          </svg>`,
+        example: {
+          prompt: 'Find the approximate volume of a soup can (cylinder) with radius r = 3 cm and height h = 10 cm (use π ≈ 3.14).',
+          steps: [
+            'Write the formula: V = πr²h.',
+            'Square the radius first: r² = 3² = 9.',
+            'Multiply: V ≈ 3.14 × 9 × 10 = 282.6 cm³.'
+          ]
+        },
+        quickCheck: {
+          q: 'A cylinder has a volume of 90 cm³. What is the volume of a cone with the exact same radius and height?',
+          options: ['30 cm³', '45 cm³', '270 cm³'],
+          correct: 0,
+          note: 'A cone holds exactly 1/3 the volume of a matching cylinder: 90 ÷ 3 = 30 cm³.'
+        }
+      },
+
+      // --- NEW SCIENCE LESSONS ---
+      {
+        id: 'sci-energy',
+        subject: 'science',
+        grade: 7,
+        duration: '5 min read',
+        title: 'Potential & Kinetic Energy',
+        summary: 'Trace how stored energy converts into motion energy without ever being created or destroyed.',
+        concepts: [
+          'Potential Energy (PE) is stored energy due to position or shape (like a sled at the top of a hill).',
+          'Kinetic Energy (KE) is the energy of motion: KE = ½ × mass × speed².',
+          'Doubling an object’s speed quadruples its kinetic energy because speed is squared!',
+          'Law of Conservation of Energy: energy cannot be created or destroyed—only transformed between forms.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 120" class="w-full max-w-md mx-auto" role="img" aria-label="Roller coaster hill illustrating potential energy converting to kinetic energy">
+            <path d="M24 28 C85 28, 120 96, 195 96 C265 96, 295 48, 396 48" fill="none" stroke="var(--chart-2)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle cx="52" cy="28" r="7" fill="var(--warning)"/>
+            <circle cx="195" cy="96" r="7" fill="var(--primary)"/>
+            <circle cx="348" cy="48" r="7" fill="var(--chart-3)"/>
+            <text x="52" y="16" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warning)">Max PE</text>
+            <text x="195" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)">Max KE (Fastest)</text>
+            <text x="348" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">PE + KE Mix</text>
+          </svg>`,
+        example: {
+          prompt: 'A 2 kg skateboard rolls at a speed of 4 m/s. What is its kinetic energy?',
+          steps: [
+            'Use KE = ½ × m × v².',
+            'Square speed first: 4² = 16.',
+            'Multiply: KE = 0.5 × 2 × 16 = 16 Joules (16 J).'
+          ]
+        },
+        quickCheck: {
+          q: 'At the very bottom of a roller coaster hill (before friction slows it), the cart has:',
+          options: ['Maximum potential energy', 'Maximum kinetic energy', 'Zero total energy'],
+          correct: 1,
+          note: 'All height-based PE has converted into speed-based KE at the bottom.'
+        }
+      },
+      {
+        id: 'sci-dna',
+        subject: 'science',
+        grade: 8,
+        duration: '6 min read',
+        title: 'DNA, Genes & Punnett Squares',
+        summary: 'See how traits pass from parents to offspring using dominant and recessive alleles.',
+        concepts: [
+          'DNA carries instructions for living things; short sections called genes code for specific traits.',
+          'Versions of a gene are alleles: dominant (capital letter, e.g., B) masks recessive (lowercase, e.g., b).',
+          'Genotype is the genetic letter pair (BB, Bb, bb); phenotype is the physical trait you observe.',
+          'A Punnett square predicts the probability of each offspring genotype from two parents.'
+        ],
+        diagram: `
+          <div class="max-w-xs mx-auto">
+            <div class="text-xs text-center font-semibold text-[var(--muted-foreground)] mb-2">Cross: Bb × Bb (B = Brown, b = Blue)</div>
+            <div class="grid grid-cols-3 gap-1.5 text-center text-xs">
+              <div class="p-2"></div>
+              <div class="p-2 font-bold text-[var(--primary)]">B</div>
+              <div class="p-2 font-bold text-[var(--primary)]">b</div>
+              <div class="p-2 font-bold text-[var(--primary)]">B</div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold">BB (25%)</div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold">Bb (25%)</div>
+              <div class="p-2 font-bold text-[var(--primary)]">b</div>
+              <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-semibold">Bb (25%)</div>
+              <div class="p-2.5 rounded-lg tint-primary border border-[var(--border)] font-semibold">bb (25%)</div>
+            </div>
+          </div>`,
+        example: {
+          prompt: 'In the Bb × Bb cross above, what percent chance does an offspring have of showing the recessive trait (bb)?',
+          steps: [
+            'Count total boxes in the Punnett square: 4 equally likely outcomes.',
+            'Count boxes with ONLY lowercase alleles (bb): 1 box.',
+            'Convert to percent: 1 ÷ 4 = 25%.'
+          ]
+        },
+        quickCheck: {
+          q: 'If T (tall) is dominant over t (short), which phenotype will a plant with genotype Tt show?',
+          options: ['Short', 'Tall', 'Half tall, half short'],
+          correct: 1,
+          note: 'One dominant allele (T) masks the recessive allele (t), so the plant is tall.'
+        }
+      },
+
+      // --- NEW ELA LESSONS ---
+      {
+        id: 'ela-grammar',
+        subject: 'ela',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Clauses, Commas & Sentence Types',
+        summary: 'Build smoother essays by combining simple, compound, and complex sentences accurately.',
+        concepts: [
+          'An independent clause has a subject and verb and can stand alone as a complete sentence.',
+          'A dependent clause starts with a subordinator (because, although, when) and CANNOT stand alone.',
+          'Compound sentence = two independent clauses joined by a comma + FANBOYS (For, And, Nor, But, Or, Yet, So).',
+          'Complex sentence = one independent clause + at least one dependent clause.'
+        ],
+        diagram: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3 font-semibold">Sentence Type</th>
+                  <th class="py-2 px-3 font-semibold">Pattern</th>
+                  <th class="py-2 pl-3 font-semibold">Example</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-2 pr-3 font-medium">Simple</td><td class="py-2 px-3">1 Independent</td><td class="py-2 pl-3">Maya finished her lab.</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Compound</td><td class="py-2 px-3">Ind., + FANBOYS + Ind.</td><td class="py-2 pl-3">Maya studied, <strong>so</strong> she passed.</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Complex</td><td class="py-2 px-3">Dependent, + Ind.</td><td class="py-2 pl-3"><strong>Because</strong> it rained, we stayed inside.</td></tr>
+              </tbody>
+            </table>
+          </div>`,
+        example: {
+          prompt: 'Fix this run-on sentence: "The bell rang we hurried to our next class."',
+          steps: [
+            'Spot the two complete thoughts (independent clauses): "The bell rang" and "we hurried to our next class."',
+            'Add a comma and a FANBOYS conjunction like "so" (or split with a period).',
+            'Corrected: "The bell rang, so we hurried to our next class."'
+          ]
+        },
+        quickCheck: {
+          q: 'Which of these is a dependent clause?',
+          options: ['The bus arrived early.', 'Although the sky looked dark', 'Leo grabbed his jacket.'],
+          correct: 1,
+          note: 'It begins with "Although" and leaves the reader waiting for a complete thought.'
+        }
+      },
+      {
+        id: 'ela-author-purpose',
+        subject: 'ela',
+        grade: 7,
+        duration: '5 min read',
+        title: "Author's Purpose & Point of View",
+        summary: 'Spot why an author wrote a text (PIE) and recognize 1st, 2nd, and 3rd person narration.',
+        concepts: [
+          'Persuade: convince the reader to agree or take action (ads, opinion essays, speeches).',
+          'Inform: teach facts clearly without personal bias (textbooks, science articles, news).',
+          'Entertain: tell an enjoyable or emotional story (novels, comics, short fiction).',
+          'Point of View (POV): 1st person ("I/we"), 2nd person ("you"), 3rd person ("he/she/they").'
+        ],
+        diagram: `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]"><div class="font-bold text-[var(--chart-3)]">P — Persuade</div><div class="text-[var(--muted-foreground)] mt-0.5">Change minds or actions</div></div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]"><div class="font-bold text-[var(--chart-1)]">I — Inform</div><div class="text-[var(--muted-foreground)] mt-0.5">Share facts &amp; explain</div></div>
+            <div class="rounded-xl p-3 bg-[var(--content)] border border-[var(--card-border)]"><div class="font-bold text-[var(--chart-2)]">E — Entertain</div><div class="text-[var(--muted-foreground)] mt-0.5">Tell a story for enjoyment</div></div>
+          </div>`,
+        example: {
+          prompt: 'Identify purpose & POV: "We should plant native flowers in our park because bees need habitats to survive."',
+          steps: [
+            'Pronoun clue: "We/our" uses 1st person point of view.',
+            'Purpose clue: "should" urges readers to take action and gives a reason.',
+            'Answer: Purpose = Persuade; POV = 1st person.'
+          ]
+        },
+        quickCheck: {
+          q: 'A science article explaining how volcanoes erupt is written mainly to:',
+          options: ['Persuade', 'Inform', 'Entertain'],
+          correct: 1,
+          note: 'Factual explanations are written to inform readers.'
+        }
+      },
+
+      // --- NEW SOCIAL STUDIES LESSONS ---
+      {
+        id: 'soc-greece-rome',
+        subject: 'social',
+        grade: 6,
+        duration: '5 min read',
+        title: 'Ancient Greece & Rome',
+        summary: 'Compare Athenian direct democracy and the Roman republic—two roots of modern government.',
+        concepts: [
+          'Ancient Athens practiced direct democracy: citizens voted directly on laws in the Assembly.',
+          'The Roman Republic used representative democracy: citizens elected senators and leaders to vote for them.',
+          'Rome also left lasting legacies in written laws (Twelve Tables), aqueducts, roads, and concrete architecture.',
+          'Greece shaped philosophy, theater, the Olympic Games, and early geometry.'
+        ],
+        diagram: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="py-2 pr-3 font-semibold">Feature</th>
+                  <th class="py-2 px-3 font-semibold">Ancient Athens (Greece)</th>
+                  <th class="py-2 pl-3 font-semibold">Roman Republic</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--card-border)]">
+                <tr><td class="py-2 pr-3 font-medium">Voting Style</td><td class="py-2 px-3">Direct democracy (vote on laws)</td><td class="py-2 pl-3">Republic (elect representatives)</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Key Legacy</td><td class="py-2 px-3">Philosophy, Olympics, theater</td><td class="py-2 pl-3">Written laws, roads, aqueducts</td></tr>
+                <tr><td class="py-2 pr-3 font-medium">Shared Limit</td><td class="py-2 px-3">Not all residents could vote</td><td class="py-2 pl-3">Not all residents could vote</td></tr>
+              </tbody>
+            </table>
+          </div>`,
+        example: {
+          prompt: 'Which ancient system is closer to how a modern country with millions of voters operates?',
+          steps: [
+            'Millions of people cannot gather in one stadium to vote on every single bill.',
+            'Elected representatives can debate and pass laws on behalf of their communities.',
+            'Therefore, the Roman Republic model is closer to modern representative democracies.'
+          ]
+        },
+        quickCheck: {
+          q: 'In which system do citizens vote DIRECTLY on every law themselves?',
+          options: ['Direct democracy (Athens)', 'Representative republic (Rome)', 'Absolute monarchy'],
+          correct: 0,
+          note: 'Athenian citizens voted directly on issues inside the Assembly.'
+        }
+      },
+      {
+        id: 'soc-industrial',
+        subject: 'social',
+        grade: 8,
+        duration: '6 min read',
+        title: 'The Industrial Revolution',
+        summary: 'Discover how steam engines, factories, and railroads transformed work, cities, and daily life.',
+        concepts: [
+          'Began in Great Britain in the late 1700s thanks to coal deposits, rivers, trade, and new inventions.',
+          'Steam engines powered textile mills, railroads, and steamships—dramatically speeding up production and travel.',
+          'Urbanization: millions moved from rural farms into crowded cities seeking factory jobs.',
+          'While goods became cheaper, workers faced long hours and unsafe conditions, sparking labor unions and reform laws.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 420 96" class="w-full max-w-md mx-auto" role="img" aria-label="Flow of Industrial Revolution: Steam power leads to factories, urbanization, and labor reform">
+            <rect x="8" y="24" width="90" height="46" rx="10" fill="var(--chart-4)" fill-opacity="0.2" stroke="var(--chart-4)" stroke-width="1.5"/>
+            <text x="53" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Steam &amp; Coal</text>
+            <text x="53" y="61" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">1760s+</text>
+            <line x1="98" y1="47" x2="114" y2="47" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <rect x="114" y="24" width="88" height="46" rx="10" fill="var(--chart-1)" fill-opacity="0.2" stroke="var(--chart-1)" stroke-width="1.5"/>
+            <text x="158" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Factories</text>
+            <text x="158" y="61" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Mass goods</text>
+            <line x1="202" y1="47" x2="218" y2="47" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <rect x="218" y="24" width="90" height="46" rx="10" fill="var(--chart-2)" fill-opacity="0.2" stroke="var(--chart-2)" stroke-width="1.5"/>
+            <text x="263" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Urbanization</text>
+            <text x="263" y="61" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Cities grow</text>
+            <line x1="308" y1="47" x2="324" y2="47" stroke="var(--muted-foreground)" stroke-width="2"/>
+            <rect x="324" y="24" width="88" height="46" rx="10" fill="var(--chart-3)" fill-opacity="0.2" stroke="var(--chart-3)" stroke-width="1.5"/>
+            <text x="368" y="45" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">Reforms</text>
+            <text x="368" y="61" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Labor laws</text>
+          </svg>`,
+        example: {
+          prompt: 'How did railroads change the economy during the Industrial Revolution?',
+          steps: [
+            'Trains moved raw materials (like coal and cotton) to factories much faster than wagons.',
+            'Finished goods reached distant cities cheaply, expanding markets.',
+            'More people could also travel for jobs, accelerating city growth.'
+          ]
+        },
+        quickCheck: {
+          q: 'What does "urbanization" mean?',
+          options: ['Returning to farm life', 'The rapid growth of cities as people move in for jobs', 'Building steamships'],
+          correct: 1,
+          note: 'Urbanization is the shift of population from rural countryside areas into growing cities.'
+        }
       }
     ];
 
@@ -1223,7 +1584,24 @@
       { id: 'fc-h3', subject: 'social', grade: 8, front: 'Checks & Balances', back: 'The system letting each branch of U.S. government limit the power of the other two.', example: 'The President can veto a bill passed by Congress.' },
       { id: 'fc-h4', subject: 'social', grade: 8, front: 'Primary Source', back: 'A firsthand account created during the actual time period being studied.', example: 'Diary entries, photographs, letters, or speeches.' },
       { id: 'fc-h5', subject: 'social', grade: 7, front: 'Opportunity Cost', back: 'The value of the next best alternative you give up when making a choice.', example: 'Choosing soccer practice instead of watching a movie.' },
-      { id: 'fc-h6', subject: 'social', grade: 7, front: 'Supply & Demand', back: 'Supply is what sellers offer; demand is what buyers want. Together they shape prices.', example: 'High demand + low supply usually drives prices up.' }
+      { id: 'fc-h6', subject: 'social', grade: 7, front: 'Supply & Demand', back: 'Supply is what sellers offer; demand is what buyers want. Together they shape prices.', example: 'High demand + low supply usually drives prices up.' },
+
+      // Additional Math, Science, ELA, Social Studies (12)
+      { id: 'fc-m7', subject: 'math', grade: 6, front: 'Absolute Value |n|', back: 'A number’s distance from zero on the number line—always zero or positive.', example: '|−9| = 9 and |9| = 9.' },
+      { id: 'fc-m8', subject: 'math', grade: 8, front: 'Volume of a Cylinder', back: 'Area of the circular base times height: V = πr²h.', example: 'A cone with the same r and h is 1/3 as large.' },
+      { id: 'fc-m9', subject: 'math', grade: 7, front: 'Distributive Property', back: 'Multiply a number outside parentheses by each term inside: a(b + c) = ab + ac.', example: '3(x + 4) = 3x + 12.' },
+
+      { id: 'fc-s7', subject: 'science', grade: 7, front: 'Kinetic vs. Potential Energy', back: 'Potential is stored energy (position); kinetic is energy of motion (KE = ½mv²).', example: 'A parked bike on a hill (PE) rolling down (KE).' },
+      { id: 'fc-s8', subject: 'science', grade: 8, front: 'Dominant vs. Recessive Allele', back: 'Dominant (B) masks recessive (b) when both are present in a genotype.', example: 'Bb shows the dominant trait; only bb shows recessive.' },
+      { id: 'fc-s9', subject: 'science', grade: 7, front: 'Law of Conservation of Energy', back: 'Energy cannot be created or destroyed; it only changes from one form to another.', example: 'Battery chemical energy → light and heat in a flashlight.' },
+
+      { id: 'fc-e7', subject: 'ela', grade: 6, front: 'Independent vs. Dependent Clause', back: 'Independent stands alone as a sentence; dependent cannot stand alone.', example: 'Dependent: "Because it rained" (needs a main clause).' },
+      { id: 'fc-e8', subject: 'ela', grade: 6, front: 'Compound Sentence (FANBOYS)', back: 'Two independent clauses joined by a comma + For, And, Nor, But, Or, Yet, or So.', example: '"I studied hard, so I felt confident."' },
+      { id: 'fc-e9', subject: 'ela', grade: 7, front: "Author's Purpose (PIE)", back: 'Persuade (convince), Inform (teach facts), or Entertain (tell a story).', example: 'Textbook = Inform; Opinion editorial = Persuade.' },
+
+      { id: 'fc-h7', subject: 'social', grade: 6, front: 'Direct Democracy vs. Republic', back: 'Direct democracy: citizens vote on every law. Republic: citizens elect representatives.', example: 'Athens = direct democracy; Rome = republic.' },
+      { id: 'fc-h8', subject: 'social', grade: 8, front: 'Urbanization', back: 'Rapid growth of cities as people move from rural farms seeking factory jobs.', example: 'Spiked sharply during the Industrial Revolution.' },
+      { id: 'fc-h9', subject: 'social', grade: 8, front: 'Industrial Revolution', back: 'Shift from hand tools and farms to steam-powered machines and factories (late 1700s).', example: 'Started in Great Britain with textiles, coal, and rail.' }
     ];
 
     const QUIZ_BANK = [
@@ -1257,7 +1635,24 @@
       { id: 'q-h3', subject: 'social', grade: 7, q: 'You choose to study for a test instead of playing basketball. Basketball is your:', options: ['Supply', 'Opportunity cost', 'Tariff', 'Equilibrium'], correct: 1, exp: 'Opportunity cost is the next best option you give up when making a choice.' },
       { id: 'q-h4', subject: 'social', grade: 7, q: 'When demand for a concert ticket is very high and seats are limited, prices usually:', options: ['Decrease', 'Go up', 'Stay at $0', 'Disappear'], correct: 1, exp: 'Scarcity (low supply) + high demand raises prices.' },
       { id: 'q-h5', subject: 'social', grade: 8, q: 'Which branch of the U.S. government is responsible for making federal laws?', options: ['Executive', 'Legislative', 'Judicial', 'State Department'], correct: 1, exp: 'Congress (the Legislative branch) writes and passes federal laws.' },
-      { id: 'q-h6', subject: 'social', grade: 8, q: 'Which of these is a PRIMARY source from the American Revolution?', options: ['A 2024 history textbook chapter', 'An encyclopedia article', 'A letter written by a soldier in 1776', 'A documentary made last year'], correct: 2, exp: 'A letter written during the event itself is a firsthand primary source.' }
+      { id: 'q-h6', subject: 'social', grade: 8, q: 'Which of these is a PRIMARY source from the American Revolution?', options: ['A 2024 history textbook chapter', 'An encyclopedia article', 'A letter written by a soldier in 1776', 'A documentary made last year'], correct: 2, exp: 'A letter written during the event itself is a firsthand primary source.' },
+
+      // Additional Math, Science, ELA, Social Studies (12)
+      { id: 'q-m7', subject: 'math', grade: 6, q: 'What is the value of |−12| + |5|?', options: ['−7', '7', '17', '−17'], correct: 2, exp: 'Absolute value makes each number nonnegative: 12 + 5 = 17.' },
+      { id: 'q-m8', subject: 'math', grade: 7, q: 'Use the distributive property to simplify: 4(2x + 3)', options: ['8x + 3', '8x + 12', '6x + 7', '8x − 12'], correct: 1, exp: 'Multiply 4 by BOTH terms inside: 4(2x) + 4(3) = 8x + 12.' },
+      { id: 'q-m9', subject: 'math', grade: 8, q: 'A cylinder has volume 120 cm³. What is the volume of a cone with the same base and height?', options: ['30 cm³', '40 cm³', '60 cm³', '360 cm³'], correct: 1, exp: 'A cone holds 1/3 the volume of a matching cylinder: 120 ÷ 3 = 40 cm³.' },
+
+      { id: 'q-s7', subject: 'science', grade: 7, q: 'When a ball is held still high above the ground, what type of energy does it mostly have?', options: ['Kinetic energy', 'Potential energy', 'Sound energy', 'Thermal energy'], correct: 1, exp: 'Height gives the stationary ball stored gravitational potential energy.' },
+      { id: 'q-s8', subject: 'science', grade: 7, q: 'According to the Law of Conservation of Energy, energy:', options: ['Disappears when used', 'Can be created in batteries', 'Changes forms but total amount stays the same', 'Only exists in living things'], correct: 2, exp: 'Energy is neither created nor destroyed—only transformed.' },
+      { id: 'q-s9', subject: 'science', grade: 8, q: 'In a Punnett square cross Bb × Bb (B dominant, b recessive), what percent of offspring have genotype bb?', options: ['0%', '25%', '50%', '75%'], correct: 1, exp: 'The 4 outcomes are BB, Bb, Bb, bb — so 1 out of 4 (25%) is bb.' },
+
+      { id: 'q-e7', subject: 'ela', grade: 6, q: 'Which sentence is a COMPOUND sentence?', options: ['After lunch, we went to gym.', 'The rain stopped, so we walked home.', 'Maya laughed loudly.', 'Because she practiced daily'], correct: 1, exp: 'Two independent clauses joined by ", so" (a FANBOYS conjunction).' },
+      { id: 'q-e8', subject: 'ela', grade: 6, q: 'Which of these is an independent clause?', options: ['When the movie started', 'Although it was cold', 'The team celebrated its win.', 'Since he forgot his umbrella'], correct: 2, exp: 'It has a subject + verb and expresses a complete thought on its own.' },
+      { id: 'q-e9', subject: 'ela', grade: 7, q: 'An editorial arguing that teens need more sleep is written primarily to:', options: ['Entertain', 'Persuade', 'Inform only', 'Confuse'], correct: 1, exp: 'Arguing a viewpoint to convince readers is persuasion (P in PIE).' },
+
+      { id: 'q-h7', subject: 'social', grade: 6, q: 'How did the Roman Republic differ from Athenian direct democracy?', options: ['Rome had no laws', 'Citizens elected representatives instead of voting on every law', 'Only kings could speak', 'Athens had a Senate and President'], correct: 1, exp: 'A republic relies on elected representatives to make laws for citizens.' },
+      { id: 'q-h8', subject: 'social', grade: 8, q: 'Why did urbanization increase rapidly during the Industrial Revolution?', options: ['Farms ran out of soil everywhere', 'Workers moved into cities for factory jobs', 'Railroads were banned', 'Cities closed all factories'], correct: 1, exp: 'Factories clustered in cities and drew millions of workers from rural areas.' },
+      { id: 'q-h9', subject: 'social', grade: 8, q: 'Which invention powered factories, trains, and steamships during the Industrial Revolution?', options: ['The compass', 'The steam engine', 'The printing press', 'The astrolabe'], correct: 1, exp: 'Coal-fired steam engines drove mass production and rapid transport.' }
     ];
 
     // =========================================================================
@@ -1313,6 +1708,7 @@
     let state = loadState();
     let currentView = 'home';
     let lessonSubjectFilter = 'all';
+    let cheatSheetOpen = true;
     let currentLessonId = null;
 
     // Flashcards transient state
@@ -1575,7 +1971,28 @@
       document.getElementById('lessons-list-pane').classList.remove('hidden');
       document.getElementById('lesson-detail-pane').classList.add('hidden');
       renderLessonFilters();
+      renderCheatSheet();
       renderLessonsGrid();
+    }
+
+    function renderCheatSheet() {
+      const list = document.getElementById('cheat-sheet-list');
+      const btn = document.getElementById('cheat-sheet-toggle-btn');
+      const heading = document.getElementById('cheat-sheet-heading');
+      if (!list || !btn || !heading) return;
+
+      const subName = lessonSubjectFilter === 'all' ? t('allSubjects') : getSub(lessonSubjectFilter).name;
+      heading.textContent = `${t('cheatSheetTitle')} · ${subName}`;
+      btn.textContent = cheatSheetOpen ? t('cheatSheetHide') : t('cheatSheetShow');
+      list.classList.toggle('hidden', !cheatSheetOpen);
+
+      const items = I18N.getKeyKnowledge(lessonSubjectFilter);
+      list.innerHTML = items.map(item => `
+        <li class="rounded-xl bg-[var(--content)] border border-[var(--card-border)] px-3 py-2 flex items-start gap-2">
+          <span class="text-[var(--primary)] font-bold shrink-0">•</span>
+          <span>${escapeHtml(item)}</span>
+        </li>
+      `).join('');
     }
 
     function renderLessonFilters() {
@@ -1593,6 +2010,7 @@
         btn.addEventListener('click', () => {
           lessonSubjectFilter = btn.dataset.lessonSub;
           renderLessonFilters();
+          renderCheatSheet();
           renderLessonsGrid();
         });
       });
@@ -2220,7 +2638,7 @@
       if (currentView === 'home') renderHome();
       if (currentView === 'lessons') {
         if (currentLessonId) renderLessonDetail(currentLessonId);
-        else { renderLessonFilters(); renderLessonsGrid(); }
+        else { renderLessonFilters(); renderCheatSheet(); renderLessonsGrid(); }
       }
       if (currentView === 'flashcards') {
         renderFlashcardFilters();
@@ -2327,6 +2745,10 @@
 
       // Lessons
       document.getElementById('lesson-search-input').addEventListener('input', renderLessonsGrid);
+      document.getElementById('cheat-sheet-toggle-btn').addEventListener('click', () => {
+        cheatSheetOpen = !cheatSheetOpen;
+        renderCheatSheet();
+      });
       document.getElementById('lesson-back-btn').addEventListener('click', showLessonList);
       document.getElementById('lesson-practice-flashcards-btn').addEventListener('click', () => {
         const l = LESSONS.find(item => item.id === currentLessonId);

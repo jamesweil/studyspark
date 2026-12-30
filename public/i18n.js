@@ -166,7 +166,10 @@
       toastQuizDone: 'Quiz complete',
       toastSprintDone: 'Focus sprint done',
       toastBreakDone: 'Break finished — ready to study!',
-      toastTaskDone: 'Task completed'
+      toastTaskDone: 'Task completed',
+      cheatSheetTitle: 'Quick Knowledge Cheat Sheet',
+      cheatSheetShow: 'Show',
+      cheatSheetHide: 'Hide'
     },
 
     zh: {
@@ -326,7 +329,10 @@
       toastQuizDone: '测验已完成',
       toastSprintDone: '专注计时完成',
       toastBreakDone: '休息结束，继续加油！',
-      toastTaskDone: '任务已完成'
+      toastTaskDone: '任务已完成',
+      cheatSheetTitle: '学科核心知识速查表',
+      cheatSheetShow: '展开',
+      cheatSheetHide: '收起'
     },
 
     es: {
@@ -486,7 +492,10 @@
       toastQuizDone: 'Quiz completado',
       toastSprintDone: 'Sesión de enfoque terminada',
       toastBreakDone: 'Fin del descanso — ¡a estudiar!',
-      toastTaskDone: 'Tarea completada'
+      toastTaskDone: 'Tarea completada',
+      cheatSheetTitle: 'Hoja rápida de conocimientos clave',
+      cheatSheetShow: 'Mostrar',
+      cheatSheetHide: 'Ocultar'
     }
   };
 
@@ -1007,6 +1016,256 @@
           options: ['跌到零', '上涨', '永远不变'],
           note: '供不应求（低供给 + 高需求）会推高价格。'
         }
+      },
+      'math-integers': {
+        duration: '约 5 分钟',
+        title: '整数、绝对值与数轴',
+        summary: '比较正数和负数、衡量距零点的距离，并熟练进行整数加减。',
+        concepts: [
+          '整数包含所有自然数、它们的相反数（负数）和 0：{..., −3, −2, −1, 0, 1, 2, 3, ...}。',
+          '在水平数轴上，越靠右的数永远越大（因此 −2 > −7）。',
+          '绝对值 |n| 表示到 0 的距离，结果永远大于或等于 0：|−5| = 5 且 |5| = 5。',
+          '减去一个负数等于加上它的相反数（正数）：a − (−b) = a + b。'
+        ],
+        diagramReplacements: [
+          ['|−3| = 3 units', '|−3| = 3 个单位'],
+          ['|3| = 3 units', '|3| = 3 个单位']
+        ],
+        example: {
+          prompt: '黎明时气温是 −4°C，到中午上升了 9°C。中午气温是多少？',
+          steps: [
+            '在数轴上从 −4 出发。',
+            '温度上升就是加上正数 9：−4 + 9。',
+            '向右移动 4 格到达 0，再向右移动 5 格到达 5°C。'
+          ]
+        },
+        quickCheck: {
+          q: '下列哪一个说法是正确的？',
+          options: ['−8 > −3', '|−6| = −6', '−2 > −9'],
+          note: '在数轴上 −2 比 −9 更靠右，所以 −2 更大。'
+        }
+      },
+      'math-geometry': {
+        duration: '约 6 分钟',
+        title: '立体图形体积与公式',
+        summary: '用清晰的底面积 × 高思路计算棱柱、圆柱和圆锥的体积。',
+        concepts: [
+          '体积衡量立体图形内部占据的三维空间（单位为立方，如 cm³ 或 ft³）。',
+          '对于棱柱和圆柱：体积 = 底面积 × 高（V = B × h）。',
+          '圆柱体积公式：V = πr²h（取 π ≈ 3.14）。',
+          '等底等高的圆锥体积恰好是圆柱的三分之一：V = (1/3)πr²h。'
+        ],
+        diagramReplacements: [
+          ['Cylinder: V = πr²h', '圆柱：V = πr²h'],
+          ['Cone: V = (1/3)πr²h', '圆锥：V = (1/3)πr²h'],
+          ['Prism: V = l × w × h', '长方体：V = 长×宽×高']
+        ],
+        example: {
+          prompt: '求一个半径 r = 3 cm、高 h = 10 cm 的圆柱形罐头近似体积（π ≈ 3.14）。',
+          steps: [
+            '写出公式：V = πr²h。',
+            '先计算半径平方：r² = 3² = 9。',
+            '相乘得：V ≈ 3.14 × 9 × 10 = 282.6 cm³。'
+          ]
+        },
+        quickCheck: {
+          q: '一个圆柱体积是 90 cm³，与它等底等高的圆锥体积是多少？',
+          options: ['30 cm³', '45 cm³', '270 cm³'],
+          note: '圆锥体积是等底等高圆柱的 1/3：90 ÷ 3 = 30 cm³。'
+        }
+      },
+      'sci-energy': {
+        duration: '约 5 分钟',
+        title: '势能与动能',
+        summary: '看懂储存的能量如何转化为运动能量，并且总能量守恒。',
+        concepts: [
+          '势能（PE）是因位置或形变而储存的能量（如山顶的雪橇）。',
+          '动能（KE）是物体运动具有的能量：KE = ½ × 质量 × 速度²。',
+          '因为速度是平方项，速度加倍会让动能变成原来的 4 倍！',
+          '能量守恒定律：能量既不能凭空产生，也不会凭空消失，只会从一种形式转化为另一种形式。'
+        ],
+        diagramReplacements: [
+          ['Max PE', '最大势能 PE'],
+          ['Max KE (Fastest)', '最大动能 KE（最快）'],
+          ['PE + KE Mix', '势能+动能转化中']
+        ],
+        example: {
+          prompt: '一块 2 kg 的滑板以 4 m/s 的速度滑行，它的动能是多少？',
+          steps: [
+            '使用公式 KE = ½ × m × v²。',
+            '先算速度平方：4² = 16。',
+            '代入计算：KE = 0.5 × 2 × 16 = 16 焦耳（16 J）。'
+          ]
+        },
+        quickCheck: {
+          q: '忽略摩擦时，过山车冲到坡道最底部的一瞬间拥有：',
+          options: ['最大势能', '最大动能', '总能量为零'],
+          note: '在最低点，高度带来的势能已全部转化为速度带来的动能。'
+        }
+      },
+      'sci-dna': {
+        duration: '约 6 分钟',
+        title: 'DNA、基因与旁氏表（遗传）',
+        summary: '通过显性与隐性等位基因理解性状如何从父母遗传给后代。',
+        concepts: [
+          'DNA 携带生命的遗传指令；其中决定特定性状的片段叫做基因。',
+          '同一基因的不同形式叫等位基因：显性（大写，如 B）会掩盖隐性（小写，如 b）。',
+          '基因型是字母组合（BB、Bb、bb）；表现型是肉眼能看到的实际性状。',
+          '旁氏表（Punnett Square）可以预测双亲后代各种基因型的概率。'
+        ],
+        diagramReplacements: [
+          ['Cross: Bb × Bb (B = Brown, b = Blue)', '杂交组合：Bb × Bb（B=棕眼，b=蓝眼）']
+        ],
+        example: {
+          prompt: '在上面的 Bb × Bb 杂交中，后代表现出隐性性状（bb）的概率是多少？',
+          steps: [
+            '数出旁氏表总格子数：共 4 种等可能结果。',
+            '数出全为小写字母（bb）的格子数：1 格。',
+            '换算成百分比：1 ÷ 4 = 25%。'
+          ]
+        },
+        quickCheck: {
+          q: '如果 T（高茎）对 t（矮茎）为显性，基因型为 Tt 的植物会表现为：',
+          options: ['矮茎', '高茎', '一半高一半矮'],
+          note: '只要存在一个显性基因（T），就会掩盖隐性基因（t），表现为高茎。'
+        }
+      },
+      'ela-grammar': {
+        duration: '约 5 分钟',
+        title: '从句、逗号与句子类型',
+        summary: '灵活运用简单句、并列句和复合句，让英文写作更流畅。',
+        concepts: [
+          '独立分句（Independent clause）有主语和谓语，能单独构成完整句子。',
+          '从属分句（Dependent clause）常以 because、although、when 开头，不能单独成句。',
+          '并列句 = 两个独立分句用“逗号 + FANBOYS（For, And, Nor, But, Or, Yet, So）”连接。',
+          '复合句 = 一个独立分句 + 至少一个从属分句。'
+        ],
+        diagramReplacements: [
+          ['Sentence Type', '句子类型'],
+          ['Pattern', '结构模式'],
+          ['Example', '例句'],
+          ['Simple', '简单句'],
+          ['1 Independent', '1 个独立分句'],
+          ['Compound', '并列句'],
+          ['Ind., + FANBOYS + Ind.', '独立句, + FANBOYS + 独立句'],
+          ['Complex', '复合句'],
+          ['Dependent, + Ind.', '从句, + 独立句']
+        ],
+        example: {
+          prompt: '修改这个连写病句：“The bell rang we hurried to our next class.”',
+          steps: [
+            '找出两个完整想法（独立分句）：“The bell rang” 和 “we hurried to our next class”。',
+            '加上逗号和并列连词（如 so），或用句号拆分成两句。',
+            '修改后：“The bell rang, so we hurried to our next class.”'
+          ]
+        },
+        quickCheck: {
+          q: '以下哪一项是从属分句（Dependent clause）？',
+          options: ['The bus arrived early.', 'Although the sky looked dark', 'Leo grabbed his jacket.'],
+          note: '它以 Although 开头，意思不完整，需要搭配主句。'
+        }
+      },
+      'ela-author-purpose': {
+        duration: '约 5 分钟',
+        title: '作者意图（PIE）与叙事视角',
+        summary: '快速判断文章写作目的，并区分第一、二、三人称视角。',
+        concepts: [
+          '说服（Persuade）：劝说读者同意某观点或采取行动（广告、议论文、演讲）。',
+          '告知（Inform）：客观清晰地传递事实与知识（课本、科普文章、新闻）。',
+          '娱乐（Entertain）：讲述生动有趣或感人的故事（小说、漫画、短篇故事）。',
+          '叙事视角（POV）：第一人称（I/we）、第二人称（you）、第三人称（he/she/they）。'
+        ],
+        diagramReplacements: [
+          ['P — Persuade', 'P — 说服 (Persuade)'],
+          ['Change minds or actions', '影响观点或行动'],
+          ['I — Inform', 'I — 告知 (Inform)'],
+          ['Share facts &amp; explain', '讲解事实与知识'],
+          ['E — Entertain', 'E — 娱乐 (Entertain)'],
+          ['Tell a story for enjoyment', '讲故事带来乐趣']
+        ],
+        example: {
+          prompt: '判断意图与视角：“我们应该在公园种植本土花卉，因为蜜蜂需要栖息地。”',
+          steps: [
+            '代词线索：“我们”表明使用第一人称视角。',
+            '目的线索：“应该……因为……”呼吁读者认同并行动。',
+            '答案：意图 = 说服（Persuade）；视角 = 第一人称。'
+          ]
+        },
+        quickCheck: {
+          q: '一篇解释火山如何喷发的科普文章，主要写作目的是：',
+          options: ['说服（Persuade）', '告知（Inform）', '娱乐（Entertain）'],
+          note: '客观解释事实的文章主要用于告知读者。'
+        }
+      },
+      'soc-greece-rome': {
+        duration: '约 5 分钟',
+        title: '古希腊与古罗马',
+        summary: '对比雅典直接民主与罗马共和制——现代政府制度的两大源头。',
+        concepts: [
+          '古雅典实行直接民主：公民在公民大会上亲自为每项法律投票。',
+          '罗马共和国实行代议制共和：公民选举元老和官员代表自己投票立法。',
+          '罗马留下了成文法（十二铜表法）、高架引水渠、道路网与混凝土建筑等遗产。',
+          '古希腊孕育了哲学、戏剧、奥林匹克运动会与早期几何学。'
+        ],
+        diagramReplacements: [
+          ['Feature', '对比项'],
+          ['Ancient Athens (Greece)', '古雅典（希腊）'],
+          ['Roman Republic', '罗马共和国'],
+          ['Voting Style', '投票方式'],
+          ['Direct democracy (vote on laws)', '直接民主（亲自表决）'],
+          ['Republic (elect representatives)', '共和制（选举代表）'],
+          ['Key Legacy', '主要遗产'],
+          ['Philosophy, Olympics, theater', '哲学、奥运、戏剧'],
+          ['Written laws, roads, aqueducts', '成文法、道路、引水渠'],
+          ['Shared Limit', '共同局限'],
+          ['Not all residents could vote', '并非所有居民都有投票权']
+        ],
+        example: {
+          prompt: '哪一种古代制度更接近今天拥有数百万选民的现代国家？',
+          steps: [
+            '数百万人不可能聚集在一个广场对每部法律逐一表决。',
+            '由选举出的代表替社区辩论和立法更现实高效。',
+            '因此罗马共和国模式更接近现代代议制民主。'
+          ]
+        },
+        quickCheck: {
+          q: '在下列哪种制度中，公民亲自对每一项法律投票？',
+          options: ['直接民主（雅典）', '代议制共和（罗马）', '绝对君主制'],
+          note: '雅典公民在公民大会上亲自投票决定公共事务。'
+        }
+      },
+      'soc-industrial': {
+        duration: '约 6 分钟',
+        title: '工业革命',
+        summary: '探索蒸汽机、工厂与铁路如何彻底改变工作、城市与日常生活。',
+        concepts: [
+          '18 世纪末始于英国，得益于丰富的煤炭、河流、贸易网络与新发明。',
+          '蒸汽机驱动纺织厂、铁路与轮船，极大提升了生产与运输速度。',
+          '城市化（Urbanization）：数百万人离开农村涌入城市寻找工厂工作。',
+          '商品变得更便宜，但也带来了工时长、条件差的问题，进而催生工会与劳动法改革。'
+        ],
+        diagramReplacements: [
+          ['Steam &amp; Coal', '蒸汽与煤炭'],
+          ['Factories', '工厂化'],
+          ['Mass goods', '大规模生产'],
+          ['Urbanization', '城市化'],
+          ['Cities grow', '城市扩张'],
+          ['Reforms', '社会改革'],
+          ['Labor laws', '劳动法规']
+        ],
+        example: {
+          prompt: '铁路在工业革命期间如何改变了经济？',
+          steps: [
+            '火车将煤炭、棉花等原料更快运送到工厂。',
+            '成品能以更低成本运往远方城市，扩大了市场。',
+            '更多人能跨地区找工作，加速了城市扩张。'
+          ]
+        },
+        quickCheck: {
+          q: '“城市化（Urbanization）”是什么意思？',
+          options: ['重新回到农村务农', '人口为工作迁入城市导致的城市快速扩张', '建造蒸汽船'],
+          note: '城市化指人口从乡村向不断扩张的城市集中。'
+        }
       }
     },
 
@@ -1418,6 +1677,223 @@
           options: ['Bajar a cero', 'Subir', 'Quedarse igual'],
           note: 'Poca oferta con mucha demanda hace subir los precios.'
         }
+      },
+      'math-integers': {
+        duration: '5 min',
+        title: 'Enteros, valor absoluto y recta numérica',
+        summary: 'Compara números positivos y negativos, mide distancia al cero y suma/resta enteros.',
+        concepts: [
+          'Los enteros incluyen los números naturales, sus negativos y el cero: {..., −3, −2, −1, 0, 1, 2, 3, ...}.',
+          'En una recta horizontal, el número más a la derecha SIEMPRE es mayor (−2 > −7).',
+          'El valor absoluto |n| mide la distancia al 0 y nunca es negativo: |−5| = 5.',
+          'Restar un negativo equivale a sumar su opuesto: a − (−b) = a + b.'
+        ],
+        diagramReplacements: [
+          ['|−3| = 3 units', '|−3| = 3 unid.'],
+          ['|3| = 3 units', '|3| = 3 unid.']
+        ],
+        example: {
+          prompt: 'La temperatura era −4°C al amanecer y subió 9°C al mediodía. ¿Cuánto marca ahora?',
+          steps: ['Empieza en −4.', 'Subir significa sumar 9: −4 + 9.', 'Avanza 4 hasta 0 y 5 más hasta 5°C.']
+        },
+        quickCheck: {
+          q: '¿Qué afirmación es VERDADERA?',
+          options: ['−8 > −3', '|−6| = −6', '−2 > −9'],
+          note: '−2 está más a la derecha que −9 en la recta numérica.'
+        }
+      },
+      'math-geometry': {
+        duration: '6 min',
+        title: 'Volumen de figuras 3D',
+        summary: 'Calcula el espacio dentro de prismas, cilindros y conos con fórmulas de base y altura.',
+        concepts: [
+          'El volumen mide espacio 3D en unidades cúbicas (cm³, ft³).',
+          'Prismas y cilindros: Volumen = Área de la base × altura (V = B × h).',
+          'Cilindro: V = πr²h (usa π ≈ 3.14).',
+          'Cono: exactamente un tercio de un cilindro igual: V = (1/3)πr²h.'
+        ],
+        diagramReplacements: [
+          ['Cylinder: V = πr²h', 'Cilindro: V = πr²h'],
+          ['Cone: V = (1/3)πr²h', 'Cono: V = (1/3)πr²h'],
+          ['Prism: V = l × w × h', 'Prisma: V = l × a × h']
+        ],
+        example: {
+          prompt: 'Calcula el volumen de un cilindro con r = 3 cm y h = 10 cm (π ≈ 3.14).',
+          steps: ['Fórmula: V = πr²h.', 'Eleva r al cuadrado: 3² = 9.', 'Multiplica: 3.14 × 9 × 10 = 282.6 cm³.']
+        },
+        quickCheck: {
+          q: 'Un cilindro mide 90 cm³. ¿Cuál es el volumen de un cono con igual radio y altura?',
+          options: ['30 cm³', '45 cm³', '270 cm³'],
+          note: '90 ÷ 3 = 30 cm³.'
+        }
+      },
+      'sci-energy': {
+        duration: '5 min',
+        title: 'Energía potencial y cinética',
+        summary: 'Sigue cómo la energía almacenada se transforma en movimiento conservando el total.',
+        concepts: [
+          'Energía potencial (EP): energía almacenada por posición o forma.',
+          'Energía cinética (EC): energía del movimiento, EC = ½ × m × v².',
+          'Si duplicas la velocidad, la energía cinética se cuadruplica.',
+          'Conservación: la energía no se crea ni se destruye, solo cambia de forma.'
+        ],
+        diagramReplacements: [
+          ['Max PE', 'Máx. EP'],
+          ['Max KE (Fastest)', 'Máx. EC (Más rápido)'],
+          ['PE + KE Mix', 'Mezcla EP + EC']
+        ],
+        example: {
+          prompt: 'Una patineta de 2 kg avanza a 4 m/s. ¿Cuál es su energía cinética?',
+          steps: ['Usa EC = ½ × m × v².', 'Primero: 4² = 16.', 'Multiplica: 0.5 × 2 × 16 = 16 Joules (16 J).']
+        },
+        quickCheck: {
+          q: 'Al fondo de una montaña rusa (sin fricción), el carrito tiene:',
+          options: ['Máxima energía potencial', 'Máxima energía cinética', 'Energía cero'],
+          note: 'La energía potencial de la altura se volvió energía cinética.'
+        }
+      },
+      'sci-dna': {
+        duration: '6 min',
+        title: 'ADN, genes y cuadro de Punnett',
+        summary: 'Aprende cómo se heredan los rasgos con alelos dominantes y recesivos.',
+        concepts: [
+          'El ADN contiene las instrucciones genéticas; los genes codifican rasgos.',
+          'Un alelo dominante (B) enmascara a uno recesivo (b).',
+          'Genotipo es la pareja de letras (BB, Bb, bb); fenotipo es el rasgo visible.',
+          'El cuadro de Punnett predice la probabilidad de cada genotipo.'
+        ],
+        diagramReplacements: [
+          ['Cross: Bb × Bb (B = Brown, b = Blue)', 'Cruce: Bb × Bb (B = Café, b = Azul)']
+        ],
+        example: {
+          prompt: 'En el cruce Bb × Bb, ¿qué porcentaje tendrá genotipo recesivo (bb)?',
+          steps: ['Total de casillas: 4.', 'Casillas bb: 1.', '1 ÷ 4 = 25%.']
+        },
+        quickCheck: {
+          q: 'Si T (alto) domina sobre t (bajo), ¿qué fenotipo tendrá Tt?',
+          options: ['Bajo', 'Alto', 'Mitad y mitad'],
+          note: 'Un alelo dominante (T) oculta al recesivo (t).'
+        }
+      },
+      'ela-grammar': {
+        duration: '5 min',
+        title: 'Cláusulas, comas y tipos de oración',
+        summary: 'Combina oraciones simples, compuestas y complejas para escribir con fluidez.',
+        concepts: [
+          'Una cláusula independiente tiene sujeto y verbo y funciona sola.',
+          'Una cláusula dependiente empieza con "porque", "aunque", "cuando" y no funciona sola.',
+          'Oración compuesta: dos independientes unidas por coma + conjunción (FANBOYS).',
+          'Oración compleja: una independiente + al menos una dependiente.'
+        ],
+        diagramReplacements: [
+          ['Sentence Type', 'Tipo'],
+          ['Pattern', 'Estructura'],
+          ['Example', 'Ejemplo'],
+          ['Simple', 'Simple'],
+          ['1 Independent', '1 Independiente'],
+          ['Compound', 'Compuesta'],
+          ['Complex', 'Compleja'],
+          ['Dependent, + Ind.', 'Dependiente, + Ind.']
+        ],
+        example: {
+          prompt: 'Corrige: "The bell rang we hurried to our next class."',
+          steps: ['Separa las dos cláusulas independientes.', 'Añade coma + "so" (o un punto).', 'Resultado: "The bell rang, so we hurried to our next class."']
+        },
+        quickCheck: {
+          q: '¿Cuál de estas es una cláusula dependiente?',
+          options: ['The bus arrived early.', 'Although the sky looked dark', 'Leo grabbed his jacket.'],
+          note: 'Inicia con "Although" y necesita otra cláusula para tener sentido completo.'
+        }
+      },
+      'ela-author-purpose': {
+        duration: '5 min',
+        title: 'Propósito del autor (PIE) y punto de vista',
+        summary: 'Identifica por qué escribe un autor y reconoce 1.ª, 2.ª y 3.ª persona.',
+        concepts: [
+          'Persuadir: convencer al lector de algo.',
+          'Informar: compartir hechos de forma objetiva.',
+          'Entretener: contar una historia para disfrutar.',
+          'Punto de vista: 1.ª persona ("yo/nosotros"), 2.ª ("tú"), 3.ª ("él/ella/ellos").'
+        ],
+        diagramReplacements: [
+          ['P — Persuade', 'P — Persuadir'],
+          ['Change minds or actions', 'Cambiar opiniones o acciones'],
+          ['I — Inform', 'I — Informar'],
+          ['Share facts &amp; explain', 'Dar datos y explicar'],
+          ['E — Entertain', 'E — Entretener'],
+          ['Tell a story for enjoyment', 'Contar una historia']
+        ],
+        example: {
+          prompt: 'Identifica propósito y POV: "Debemos plantar flores nativas porque las abejas las necesitan."',
+          steps: ['"Debemos" usa 1.ª persona.', 'Intenta convencer al lector.', 'Propósito: Persuadir; POV: 1.ª persona.']
+        },
+        quickCheck: {
+          q: 'Un artículo científico sobre volcanes se escribe principalmente para:',
+          options: ['Persuadir', 'Informar', 'Entretener'],
+          note: 'Los textos factuales buscan informar.'
+        }
+      },
+      'soc-greece-rome': {
+        duration: '5 min',
+        title: 'Antigua Grecia y Roma',
+        summary: 'Compara la democracia directa ateniense y la república romana.',
+        concepts: [
+          'Atenas practicaba democracia directa: los ciudadanos votaban leyes en persona.',
+          'La República romana elegía representantes y senadores.',
+          'Roma legó leyes escritas, carreteras, acueductos y arquitectura con concreto.',
+          'Grecia legó filosofía, teatro y los Juegos Olímpicos.'
+        ],
+        diagramReplacements: [
+          ['Feature', 'Característica'],
+          ['Ancient Athens (Greece)', 'Atenas (Grecia)'],
+          ['Roman Republic', 'República Romana'],
+          ['Voting Style', 'Tipo de voto'],
+          ['Direct democracy (vote on laws)', 'Democracia directa'],
+          ['Republic (elect representatives)', 'República (representantes)'],
+          ['Key Legacy', 'Legado clave'],
+          ['Philosophy, Olympics, theater', 'Filosofía, Olimpia, teatro'],
+          ['Written laws, roads, aqueducts', 'Leyes, vías, acueductos'],
+          ['Shared Limit', 'Límite común'],
+          ['Not all residents could vote', 'No todos podían votar']
+        ],
+        example: {
+          prompt: '¿Qué sistema se parece más a un país moderno de millones de habitantes?',
+          steps: ['Millones no pueden reunirse a votar cada ley.', 'Elegir representantes es más práctico.', 'La República romana es más parecida.']
+        },
+        quickCheck: {
+          q: '¿En qué sistema votan los ciudadanos DIRECTAMENTE cada ley?',
+          options: ['Democracia directa (Atenas)', 'República representativa (Roma)', 'Monarquía absoluta'],
+          note: 'Los ciudadanos atenienses votaban directamente en la Asamblea.'
+        }
+      },
+      'soc-industrial': {
+        duration: '6 min',
+        title: 'La Revolución Industrial',
+        summary: 'Descubre cómo el vapor, las fábricas y el tren transformaron el trabajo y las ciudades.',
+        concepts: [
+          'Inició en Gran Bretaña a fines del siglo XVIII gracias al carbón, ríos y comercio.',
+          'La máquina de vapor impulsó fábricas, ferrocarriles y barcos.',
+          'Urbanización: millones se mudaron del campo a las ciudades buscando empleo.',
+          'Las difíciles condiciones laborales dieron origen a sindicatos y leyes de protección.'
+        ],
+        diagramReplacements: [
+          ['Steam &amp; Coal', 'Vapor y carbón'],
+          ['Factories', 'Fábricas'],
+          ['Mass goods', 'Prod. masiva'],
+          ['Urbanization', 'Urbanización'],
+          ['Cities grow', 'Crecen ciudades'],
+          ['Reforms', 'Reformas'],
+          ['Labor laws', 'Leyes laborales']
+        ],
+        example: {
+          prompt: '¿Cómo cambiaron los ferrocarriles la economía?',
+          steps: ['Llevaban materias primas rápido a las fábricas.', 'Distribuían productos más baratos.', 'Impulsaron el crecimiento urbano.']
+        },
+        quickCheck: {
+          q: '¿Qué significa "urbanización"?',
+          options: ['Volver al campo', 'Crecimiento rápido de las ciudades por migración laboral', 'Construir barcos de vapor'],
+          note: 'Es el paso de población rural hacia ciudades en crecimiento.'
+        }
       }
     }
   };
@@ -1450,7 +1926,19 @@
       'fc-h3': { front: '三权制衡（Checks & Balances）', back: '让美国政府三个分支相互限制权力的制度。', example: '总统可以否决国会通过的法案。' },
       'fc-h4': { front: '一手史料（Primary Source）', back: '在所研究的历史事件发生当时创作的第一手记录。', example: '日记、老照片、信件或演讲稿。' },
       'fc-h5': { front: '机会成本（Opportunity Cost）', back: '做出选择时所放弃的次优替代选项的价值。', example: '选择参加足球训练而不是去看电影。' },
-      'fc-h6': { front: '供给与需求（Supply & Demand）', back: '供给是卖方愿意提供的量，需求是买方想要的量，二者共同决定价格。', example: '高需求 + 低供给通常会推高价格。' }
+      'fc-h6': { front: '供给与需求（Supply & Demand）', back: '供给是卖方愿意提供的量，需求是买方想要的量，二者共同决定价格。', example: '高需求 + 低供给通常会推高价格。' },
+      'fc-m7': { front: '绝对值 |n|', back: '一个数在数轴上距离零点的距离——结果永远大于或等于 0。', example: '|−9| = 9 且 |9| = 9。' },
+      'fc-m8': { front: '圆柱体积', back: '圆形底面积乘以高：V = πr²h。', example: '等底等高的圆锥体积是圆柱的 1/3。' },
+      'fc-m9': { front: '分配律（Distributive Property）', back: '把括号外的数分别乘以括号内的每一项：a(b + c) = ab + ac。', example: '3(x + 4) = 3x + 12。' },
+      'fc-s7': { front: '动能 vs. 势能', back: '势能是由位置储存的能量；动能是运动能量（KE = ½mv²）。', example: '山顶静止的自行车（势能）滑下山（动能）。' },
+      'fc-s8': { front: '显性 vs. 隐性等位基因', back: '同时存在时，显性（B）掩盖隐性（b）。', example: 'Bb 表现显性性状；只有 bb 表现隐性性状。' },
+      'fc-s9': { front: '能量守恒定律', back: '能量既不能被创造也不能被消灭，只能从一种形式转化为另一种。', example: '手电筒：电池化学能 → 光能和热能。' },
+      'fc-e7': { front: '独立分句 vs. 从属分句', back: '独立分句可单独成句；从属分句必须依附主句。', example: '从句：“Because it rained”（意思不完整）。' },
+      'fc-e8': { front: '并列句（FANBOYS）', back: '两个独立分句用逗号 + For/And/Nor/But/Or/Yet/So 连接。', example: '"I studied hard, so I felt confident."' },
+      'fc-e9': { front: '作者意图（PIE）', back: 'Persuade（说服）、Inform（告知）或 Entertain（娱乐）。', example: '课本 = 告知；评论文章 = 说服。' },
+      'fc-h7': { front: '直接民主 vs. 共和制', back: '直接民主：公民亲自投票立法；共和制：公民选举代表立法。', example: '雅典 = 直接民主；罗马 = 共和制。' },
+      'fc-h8': { front: '城市化（Urbanization）', back: '人们从农村涌向城市寻找工厂工作，导致城市迅速扩张。', example: '工业革命期间急剧加速。' },
+      'fc-h9': { front: '工业革命', back: '18 世纪末从手工农耕转向蒸汽动力机器与工厂的变革。', example: '始于英国的纺织业、煤炭与铁路。' }
     },
     es: {
       'fc-m1': { front: 'Tasa unitaria', back: 'Razón que compara una cantidad con exactamente 1 unidad de otra.', example: 'Ej.: 120 millas en 2 horas = 60 millas por hora.' },
@@ -1479,7 +1967,19 @@
       'fc-h3': { front: 'Frenos y contrapesos', back: 'Sistema que permite a cada poder de EE. UU. limitar a los otros dos.', example: 'El Presidente puede vetar una ley del Congreso.' },
       'fc-h4': { front: 'Fuente primaria', back: 'Relato de primera mano creado en la misma época estudiada.', example: 'Diarios, fotografías, cartas o discursos.' },
       'fc-h5': { front: 'Costo de oportunidad', back: 'Valor de la mejor alternativa que dejas pasar al tomar una decisión.', example: 'Ir a entrenar fútbol en vez de ver una película.' },
-      'fc-h6': { front: 'Oferta y demanda', back: 'La oferta es lo disponible y la demanda lo que quieren los compradores; fijan el precio.', example: 'Alta demanda + poca oferta suele subir precios.' }
+      'fc-h6': { front: 'Oferta y demanda', back: 'La oferta es lo disponible y la demanda lo que quieren los compradores; fijan el precio.', example: 'Alta demanda + poca oferta suele subir precios.' },
+      'fc-m7': { front: 'Valor absoluto |n|', back: 'Distancia de un número al cero en la recta; nunca es negativo.', example: '|−9| = 9 y |9| = 9.' },
+      'fc-m8': { front: 'Volumen de un cilindro', back: 'Área de la base circular por altura: V = πr²h.', example: 'Un cono igual mide 1/3 del cilindro.' },
+      'fc-m9': { front: 'Propiedad distributiva', back: 'Multiplica el número externo por cada término dentro: a(b + c) = ab + ac.', example: '3(x + 4) = 3x + 12.' },
+      'fc-s7': { front: 'Energía cinética vs. potencial', back: 'Potencial es almacenada; cinética es movimiento (EC = ½mv²).', example: 'Bici quieta arriba (EP) bajando la colina (EC).' },
+      'fc-s8': { front: 'Alelo dominante vs. recesivo', back: 'El dominante (B) oculta al recesivo (b) si ambos están presentes.', example: 'Bb muestra el rasgo dominante; bb el recesivo.' },
+      'fc-s9': { front: 'Conservación de la energía', back: 'La energía no se crea ni se destruye; solo cambia de forma.', example: 'Pila química → luz y calor en una linterna.' },
+      'fc-e7': { front: 'Cláusula ind. vs. dependiente', back: 'La independiente funciona sola; la dependiente necesita cláusula principal.', example: 'Dependiente: "Porque llovió".' },
+      'fc-e8': { front: 'Oración compuesta (FANBOYS)', back: 'Dos independientes unidas por coma + For, And, Nor, But, Or, Yet o So.', example: '"Estudié mucho, así que me sentí seguro."' },
+      'fc-e9': { front: 'Propósito del autor (PIE)', back: 'Persuadir (convencer), Informar (dar datos) o Entretener (historia).', example: 'Libro = Informar; editorial = Persuadir.' },
+      'fc-h7': { front: 'Democracia directa vs. República', back: 'Directa: todos votan cada ley. República: eligen representantes.', example: 'Atenas = directa; Roma = república.' },
+      'fc-h8': { front: 'Urbanización', back: 'Crecimiento rápido de las ciudades por migración desde el campo.', example: 'Aumentó en la Revolución Industrial.' },
+      'fc-h9': { front: 'Revolución Industrial', back: 'Paso de herramientas manuales a máquinas de vapor y fábricas (siglo XVIII).', example: 'Comenzó en Gran Bretaña.' }
     }
   };
 
@@ -1511,7 +2011,19 @@
       'q-h3': { q: '你选择复习考试而不是去打篮球。打篮球是你的：', options: ['供给', '机会成本', '关税', '均衡'], exp: '机会成本就是你做出选择时放弃的次优选项。' },
       'q-h4': { q: '当一场演唱会门票需求极高但座位有限时，票价通常会：', options: ['下降', '上涨', '保持 $0', '消失'], exp: '稀缺（低供给）+ 高需求会推高价格。' },
       'q-h5': { q: '美国政府的哪一个分支负责制定联邦法律？', options: ['行政分支', '立法分支', '司法分支', '国务院'], exp: '国会（立法分支）负责起草和通过联邦法律。' },
-      'q-h6': { q: '下列哪一项是美国独立战争的“一手史料”？', options: ['2024 年历史教科书章节', '百科全书词条', '1776 年一名士兵写的家书', '去年拍摄的纪录片'], exp: '事件发生当时写下的信件属于一手史料。' }
+      'q-h6': { q: '下列哪一项是美国独立战争的“一手史料”？', options: ['2024 年历史教科书章节', '百科全书词条', '1776 年一名士兵写的家书', '去年拍摄的纪录片'], exp: '事件发生当时写下的信件属于一手史料。' },
+      'q-m7': { q: '|−12| + |5| 的值是多少？', options: ['−7', '7', '17', '−17'], exp: '绝对值把每个数变为非负数：12 + 5 = 17。' },
+      'q-m8': { q: '用分配律化简：4(2x + 3)', options: ['8x + 3', '8x + 12', '6x + 7', '8x − 12'], exp: '把 4 分别乘以括号内的两项：8x + 12。' },
+      'q-m9': { q: '圆柱体积是 120 cm³，等底等高的圆锥体积是多少？', options: ['30 cm³', '40 cm³', '60 cm³', '360 cm³'], exp: '圆锥体积是等底等高圆柱的 1/3：120 ÷ 3 = 40 cm³。' },
+      'q-s7': { q: '一个球静止在高处时，主要拥有什么能量？', options: ['动能', '势能', '声能', '热能'], exp: '高度使静止的球储存重力势能。' },
+      'q-s8': { q: '根据能量守恒定律，能量：', options: ['使用后会消失', '可在电池中凭空产生', '会转化形式但总量不变', '只存在于生物中'], exp: '能量既不能产生也不会消失，只会转化。' },
+      'q-s9': { q: '在 Bb × Bb 的旁氏表中，后代基因型为 bb 的百分比是多少？', options: ['0%', '25%', '50%', '75%'], exp: '4 种结果是 BB、Bb、Bb、bb，其中 1/4（25%）为 bb。' },
+      'q-e7': { q: '哪一句是并列句（Compound sentence）？', options: ['After lunch, we went to gym.', 'The rain stopped, so we walked home.', 'Maya laughed loudly.', 'Because she practiced daily'], exp: '两个独立分句由逗号 + so（FANBOYS）连接。' },
+      'q-e8': { q: '以下哪一项是独立分句？', options: ['When the movie started', 'Although it was cold', 'The team celebrated its win.', 'Since he forgot his umbrella'], exp: '有主语和谓语，能独立表达完整意思。' },
+      'q-e9': { q: '一篇论证青少年需要更多睡眠的评论文章，写作目的是：', options: ['娱乐', '说服', '仅告知', '令人困惑'], exp: '提出观点并试图说服读者属于说服（Persuade）。' },
+      'q-h7': { q: '罗马共和国与雅典直接民主的主要区别是？', options: ['罗马没有法律', '公民选举代表而不是亲自对每项法律投票', '只有国王能发言', '雅典有参议院和总统'], exp: '共和制通过选举代表制定法律。' },
+      'q-h8': { q: '工业革命期间为什么城市化迅速加剧？', options: ['农田全部消失', '工人迁往城市寻找工厂工作', '铁路被禁止', '城市关闭工厂'], exp: '工厂集中在城市，吸引了大量农村劳动力。' },
+      'q-h9': { q: '哪项发明驱动了工业革命中的工厂、火车和轮船？', options: ['指南针', '蒸汽机', '印刷术', '星盘'], exp: '燃煤蒸汽机推动了大规模生产和高速运输。' }
     },
     es: {
       'q-m1': { q: 'Una impresora imprime 48 páginas en 4 minutos. ¿Cuál es su tasa unitaria?', options: ['10 pág/min', '12 pág/min', '16 pág/min', '24 pág/min'], exp: '48 ÷ 4 = 12 páginas por minuto.' },
@@ -1540,7 +2052,19 @@
       'q-h3': { q: 'Eliges estudiar en vez de jugar básquetbol. Jugar básquetbol es tu:', options: ['Oferta', 'Costo de oportunidad', 'Arancel', 'Equilibrio'], exp: 'Es la mejor alternativa a la que renuncias.' },
       'q-h4': { q: 'Si la demanda de boletos es muy alta y hay pocos asientos, el precio suele:', options: ['Bajar', 'Subir', 'Quedarse en $0', 'Desaparecer'], exp: 'Poca oferta y alta demanda suben el precio.' },
       'q-h5': { q: '¿Qué poder del gobierno de EE. UU. crea las leyes federales?', options: ['Ejecutivo', 'Legislativo', 'Judicial', 'Departamento de Estado'], exp: 'El Congreso (poder Legislativo) crea las leyes.' },
-      'q-h6': { q: '¿Cuál es una fuente PRIMARIA de la Revolución Americana?', options: ['Libro de texto de 2024', 'Artículo de enciclopedia', 'Carta escrita por un soldado en 1776', 'Documental del año pasado'], exp: 'Una carta escrita durante el evento es de primera mano.' }
+      'q-h6': { q: '¿Cuál es una fuente PRIMARIA de la Revolución Americana?', options: ['Libro de texto de 2024', 'Artículo de enciclopedia', 'Carta escrita por un soldado en 1776', 'Documental del año pasado'], exp: 'Una carta escrita durante el evento es de primera mano.' },
+      'q-m7': { q: '¿Cuál es el valor de |−12| + |5|?', options: ['−7', '7', '17', '−17'], exp: 'El valor absoluto vuelve positivos ambos: 12 + 5 = 17.' },
+      'q-m8': { q: 'Aplica la propiedad distributiva: 4(2x + 3)', options: ['8x + 3', '8x + 12', '6x + 7', '8x − 12'], exp: 'Multiplica 4 por ambos términos: 8x + 12.' },
+      'q-m9': { q: 'Un cilindro mide 120 cm³. ¿Volumen de un cono igual?', options: ['30 cm³', '40 cm³', '60 cm³', '360 cm³'], exp: '120 ÷ 3 = 40 cm³.' },
+      'q-s7': { q: 'Una pelota quieta en lo alto tiene principalmente energía:', options: ['Cinética', 'Potencial', 'Sonora', 'Térmica'], exp: 'La altura almacena energía potencial gravitacional.' },
+      'q-s8': { q: 'Según la conservación de la energía, la energía:', options: ['Desaparece', 'Se crea en pilas', 'Cambia de forma pero el total es igual', 'Solo vive en plantas'], exp: 'Solo se transforma.' },
+      'q-s9': { q: 'En el cruce Bb × Bb, ¿qué % tiene genotipo bb?', options: ['0%', '25%', '50%', '75%'], exp: '1 de 4 resultados (25%) es bb.' },
+      'q-e7': { q: '¿Cuál es una oración COMPUESTA?', options: ['After lunch, we went to gym.', 'The rain stopped, so we walked home.', 'Maya laughed loudly.', 'Because she practiced daily'], exp: 'Dos cláusulas independientes unidas por ", so".' },
+      'q-e8': { q: '¿Cuál es una cláusula independiente?', options: ['When the movie started', 'Although it was cold', 'The team celebrated its win.', 'Since he forgot his umbrella'], exp: 'Tiene sujeto + verbo y sentido completo.' },
+      'q-e9': { q: 'Un editorial que defiende dormir más busca principalmente:', options: ['Entretener', 'Persuadir', 'Solo informar', 'Confundir'], exp: 'Argumentar una postura es persuadir.' },
+      'q-h7': { q: '¿En qué se diferenciaba Roma de la democracia directa ateniense?', options: ['Roma no tenía leyes', 'Los ciudadanos elegían representantes', 'Solo reyes hablaban', 'Atenas tenía presidente'], exp: 'La república usa representantes electos.' },
+      'q-h8': { q: '¿Por qué creció la urbanización en la Revolución Industrial?', options: ['No había suelo', 'La gente se mudó a ciudades por empleos en fábricas', 'Se prohibieron trenes', 'Cerraron fábricas'], exp: 'Las fábricas atrajeron millones de trabajadores.' },
+      'q-h9': { q: '¿Qué invento impulsó fábricas, trenes y barcos de vapor?', options: ['Brújula', 'Máquina de vapor', 'Imprenta', 'Astrolabio'], exp: 'El motor de vapor de carbón transformó industria y transporte.' }
     }
   };
 
@@ -1678,6 +2202,111 @@
     return { ...base, q: loc.q, options: loc.options, exp: loc.exp };
   }
 
+  const KEY_KNOWLEDGE = {
+    en: {
+      math: [
+        'Unit Rate: quantity ÷ 1 unit',
+        'Pythagorean Theorem: a² + b² = c²',
+        'Slope-Intercept: y = mx + b',
+        'Cylinder Vol.: V = πr²h  ·  Cone: ⅓πr²h',
+        'Distributive: a(b + c) = ab + ac',
+        'Absolute Value: |−n| = n  ·  a − (−b) = a + b'
+      ],
+      science: [
+        'Plant cell only: Cell Wall, Chloroplasts, Large Vacuole',
+        'Newton’s 2nd Law: F = m × a (Newtons)',
+        'Kinetic Energy: KE = ½mv²  ·  Energy is conserved',
+        'Atomic # = Protons  ·  Mass # = Protons + Neutrons',
+        'Water cycle: Evaporation → Condensation → Precipitation',
+        'Genetics: Dominant (B) masks Recessive (b)'
+      ],
+      ela: [
+        'Thesis = Arguable Claim + Because + Reasons',
+        'RACE: Restate · Answer · Cite Quote · Explain',
+        'Plot: Exposition → Rising → Climax → Falling → Resolution',
+        'PIE Purpose: Persuade · Inform · Entertain',
+        'Compound sentence: Ind., + FANBOYS + Ind.',
+        'Simile uses "like/as"; Metaphor says A IS B'
+      ],
+      social: [
+        '3 Branches: Legislative (makes) · Executive (enforces) · Judicial (interprets)',
+        'River Valleys: Mesopotamia (Tigris/Euphrates) · Egypt (Nile)',
+        'Athens: Direct democracy  ·  Rome: Representative republic',
+        'Latitude 0° = Equator (Tropical → Temperate → Polar)',
+        'Economics: High demand + low supply → prices rise',
+        'Opportunity Cost: Next best option you give up'
+      ]
+    },
+    zh: {
+      math: [
+        '单位比率：数量 ÷ 1 单位',
+        '勾股定理：a² + b² = c²',
+        '斜截式直线方程：y = mx + b',
+        '圆柱体积：V = πr²h  ·  圆锥：⅓πr²h',
+        '分配律：a(b + c) = ab + ac',
+        '绝对值：|−n| = n  ·  a − (−b) = a + b'
+      ],
+      science: [
+        '植物细胞特有：细胞壁、叶绿体、中央大液泡',
+        '牛顿第二定律：F = m × a（单位：牛顿 N）',
+        '动能：KE = ½mv²  ·  总能量守恒',
+        '原子序数 = 质子数  ·  质量数 = 质子数 + 中子数',
+        '水循环：蒸发 → 凝结 → 降水',
+        '遗传：显性（B）掩盖隐性（b）'
+      ],
+      ela: [
+        '中心论点 = 可争辩观点 + 因为 + 核心理由',
+        'RACE 策略：重述 · 回答 · 引用 · 解释',
+        '情节：开端 → 发展 → 高潮 → 回落 → 结局',
+        'PIE 意图：说服 · 告知 · 娱乐',
+        '并列句：独立句, + FANBOYS + 独立句',
+        '明喻用 like/as；暗喻直接说 A 是 B'
+      ],
+      social: [
+        '三权分立：立法（制定）· 行政（执行）· 司法（解释）',
+        '大河文明：美索不达米亚（两河）· 古埃及（尼罗河）',
+        '雅典：直接民主  ·  罗马：代议制共和',
+        '0° 纬线 = 赤道（热带 → 温带 → 寒带）',
+        '供需关系：供不应求时价格通常上涨',
+        '机会成本：做选择时放弃的次优选项'
+      ]
+    },
+    es: {
+      math: [
+        'Tasa unitaria: cantidad ÷ 1 unidad',
+        'Pitágoras: a² + b² = c²',
+        'Pendiente-ordenada: y = mx + b',
+        'Cilindro: V = πr²h  ·  Cono: ⅓πr²h',
+        'Distributiva: a(b + c) = ab + ac',
+        'Valor absoluto: |−n| = n  ·  a − (−b) = a + b'
+      ],
+      science: [
+        'Solo célula vegetal: pared celular, cloroplastos, vacuola central',
+        '2.ª Ley de Newton: F = m × a (Newtons)',
+        'Energía cinética: EC = ½mv²  ·  Conservación total',
+        'N.º atómico = protones  ·  Masa = protones + neutrones',
+        'Ciclo del agua: evaporación → condensación → precipitación',
+        'Genética: dominante (B) oculta a recesivo (b)'
+      ],
+      ela: [
+        'Tesis = afirmación debatible + porque + razones',
+        'RACE: reformular · responder · citar · explicar',
+        'Trama: inicio → desarrollo → clímax → descenso → desenlace',
+        'PIE: persuadir · informar · entretener',
+        'Compuesta: ind., + FANBOYS + ind.',
+        'Símil usa "como"; metáfora dice A ES B'
+      ],
+      social: [
+        '3 Poderes: Legislativo (crea) · Ejecutivo (aplica) · Judicial (interpreta)',
+        'Valles fluviales: Mesopotamia (Tigris/Éufrates) · Egipto (Nilo)',
+        'Atenas: democracia directa  ·  Roma: república representativa',
+        'Latitud 0° = Ecuador (tropical → templado → polar)',
+        'Economía: alta demanda + poca oferta → suben precios',
+        'Costo de oportunidad: mejor opción que dejas pasar'
+      ]
+    }
+  };
+
   window.StudySparkI18n = {
     LANG_META,
     t,
@@ -1694,6 +2323,11 @@
     getTaskTitle,
     getLesson,
     getFlashcard,
-    getQuizQuestion
+    getQuizQuestion,
+    getKeyKnowledge: (subId) => {
+      const byLang = KEY_KNOWLEDGE[currentLang] || KEY_KNOWLEDGE.en;
+      if (subId && subId !== 'all') return byLang[subId] || [];
+      return [...byLang.math.slice(0, 2), ...byLang.science.slice(0, 2), ...byLang.ela.slice(0, 2), ...byLang.social.slice(0, 2)];
+    }
   };
 })();
