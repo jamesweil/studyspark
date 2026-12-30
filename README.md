@@ -1,6 +1,6 @@
 # StudySpark — Middle School Study Hub
 
-Self-contained web service for Grades 6–8 featuring 16 illustrated lessons, 24 interactive flashcards, a 24-question practice quiz engine, a focus timer, a homework checklist, and a light/dark theme toggle.
+Self-contained multi-language web service for Grades 6–8 (**English**, **简体中文**, **Español**) featuring 16 illustrated lessons, 24 interactive flashcards, a 24-question practice quiz engine, a focus timer, a homework checklist, and a light/dark theme toggle.
 
 Zero external runtime dependencies — works both as a **static site** (`public/`) and as a **containerized Node.js web service** (`server.js`).
 
